@@ -30,6 +30,13 @@ public final class ModArmorMaterials {
                     List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "voidweave"))),
                     0.0F, 0.0F));
 
+    // Exo-Tech: Create-manufactured, top-tier defense, caster/skirmisher hybrid
+    public static final Holder<ArmorMaterial> EXO_TECH = ARMOR_MATERIALS.register("exo_tech", () ->
+            new ArmorMaterial(defense(4, 9, 7, 4), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.of(ModItems.EXO_ALLOY_INGOT.get()),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "exo_tech"))),
+                    3.0F, 0.1F));
+
     private static EnumMap<ArmorItem.Type, Integer> defense(int boots, int chest, int legs, int helmet) {
         EnumMap<ArmorItem.Type, Integer> map = new EnumMap<>(ArmorItem.Type.class);
         map.put(ArmorItem.Type.BOOTS, boots);

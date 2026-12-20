@@ -51,6 +51,16 @@ public final class GearAttributeHandler {
         else if (item == ModItems.ASHEN_PLATE_BOOTS.get())
             add(event, Attributes.MOVEMENT_SPEED, "ashen_plate_boots_speed", -0.02, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET);
 
+        // Exo-Tech: lightning-caster / skirmisher
+        else if (item == ModItems.EXO_TECH_HELMET.get())
+            add(event, AttributeRegistry.MAX_MANA, "exo_helmet_mana", 50, Operation.ADD_VALUE, EquipmentSlotGroup.HEAD);
+        else if (item == ModItems.EXO_TECH_CHESTPLATE.get())
+            add(event, AttributeRegistry.LIGHTNING_SPELL_POWER, "exo_chest_lightning", 0.10, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.CHEST);
+        else if (item == ModItems.EXO_TECH_LEGGINGS.get())
+            add(event, Attributes.MOVEMENT_SPEED, "exo_legs_speed", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.LEGS);
+        else if (item == ModItems.EXO_TECH_BOOTS.get())
+            add(event, AttributeRegistry.COOLDOWN_REDUCTION, "exo_boots_cdr", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET);
+
         // Hexbound Scepter (mainhand caster weapon)
         else if (item == ModItems.HEXBOUND_SCEPTER.get()) {
             add(event, AttributeRegistry.SPELL_POWER, "scepter_power", 0.15, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.MAINHAND);
@@ -69,6 +79,16 @@ public final class GearAttributeHandler {
     private static final ResourceLocation VOID_BONUS_POWER = id("set_voidweave_power");
     private static final ResourceLocation VOID_BONUS_MANA = id("set_voidweave_mana");
 
+    private static final ResourceLocation EXO_BONUS_POWER = id("set_exo_power");
+    private static final ResourceLocation EXO_BONUS_CDR = id("set_exo_cdr");
+    private static final ResourceLocation EXO_BONUS_SPEED = id("set_exo_speed");
+
+    /** Exo-Tech set bonus, part 2: the suit's dampeners halve fall damage. */
+    @SubscribeEvent
+    public static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        if (event.getEntity() instanceof Player p && ExoSet.isWearing(p)) event.setDamageMultiplier(event.getDamageMultiplier() * 0.5F);
+    }
+
     @SubscribeEvent
     public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
@@ -78,6 +98,11 @@ public final class GearAttributeHandler {
                 ModItems.ASHEN_PLATE_LEGGINGS.get(), ModItems.ASHEN_PLATE_BOOTS.get());
         boolean voidweave = hasSet(player, ModItems.VOIDWEAVE_HOOD.get(), ModItems.VOIDWEAVE_ROBE.get(),
                 ModItems.VOIDWEAVE_TROUSERS.get(), ModItems.VOIDWEAVE_BOOTS.get());
+
+        boolean exo = ExoSet.isWearing(player);
+        toggle(player, AttributeRegistry.SPELL_POWER, EXO_BONUS_POWER, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
+        toggle(player, AttributeRegistry.COOLDOWN_REDUCTION, EXO_BONUS_CDR, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
+        toggle(player, Attributes.MOVEMENT_SPEED, EXO_BONUS_SPEED, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
 
         toggle(player, Attributes.ATTACK_DAMAGE, PLATE_BONUS_DMG, 2.0, Operation.ADD_VALUE, plate);
         toggle(player, Attributes.KNOCKBACK_RESISTANCE, PLATE_BONUS_KB, 0.15, Operation.ADD_VALUE, plate);

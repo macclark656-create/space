@@ -2,6 +2,7 @@ package com.ashenremnants;
 
 import com.ashenremnants.registry.ModArmorMaterials;
 import com.ashenremnants.registry.ModItems;
+import com.ashenremnants.registry.ModSpells;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -13,5 +14,6 @@ public class AshenRemnants {
         ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModItems.TABS.register(modBus);
+        ModSpells.SPELLS.register(modBus);
     }
 }
