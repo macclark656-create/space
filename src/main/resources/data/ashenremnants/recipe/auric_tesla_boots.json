@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "ashenremnants:auric_alloy"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "pattern": [
+    "P G P",
+    "PCGCP"
+  ],
+  "result": {
+    "id": "ashenremnants:auric_tesla_boots"
+  },
+  "show_notification": false
+}

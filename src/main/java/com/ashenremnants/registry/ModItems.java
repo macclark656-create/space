@@ -62,6 +62,13 @@ public final class ModItems {
     public static final DeferredItem<ArmorItem> EXO_TECH_LEGGINGS = tab(armor("exo_tech_leggings", ModArmorMaterials.EXO_TECH, ArmorItem.Type.LEGGINGS, 45));
     public static final DeferredItem<ArmorItem> EXO_TECH_BOOTS = tab(armor("exo_tech_boots", ModArmorMaterials.EXO_TECH, ArmorItem.Type.BOOTS, 45));
 
+    // ---- Auric Tesla (golden lightning-focused armor; visual reference: user-circled gold set) ----
+    public static final DeferredItem<Item> AURIC_ALLOY = tab(ITEMS.registerSimpleItem("auric_alloy"));
+    public static final DeferredItem<ArmorItem> AURIC_TESLA_HELMET = tab(armor("auric_tesla_helmet", ModArmorMaterials.AURIC_TESLA, ArmorItem.Type.HELMET, 45));
+    public static final DeferredItem<ArmorItem> AURIC_TESLA_CHESTPLATE = tab(armor("auric_tesla_chestplate", ModArmorMaterials.AURIC_TESLA, ArmorItem.Type.CHESTPLATE, 45));
+    public static final DeferredItem<ArmorItem> AURIC_TESLA_LEGGINGS = tab(armor("auric_tesla_leggings", ModArmorMaterials.AURIC_TESLA, ArmorItem.Type.LEGGINGS, 45));
+    public static final DeferredItem<ArmorItem> AURIC_TESLA_BOOTS = tab(armor("auric_tesla_boots", ModArmorMaterials.AURIC_TESLA, ArmorItem.Type.BOOTS, 45));
+
     // ---- weapons ----
     public static final DeferredItem<EmberfangRapierItem> EMBERFANG_RAPIER =
             tab(ITEMS.register("emberfang_rapier", () -> new EmberfangRapierItem(ModTiers.ASHEN, new Item.Properties())));
@@ -102,6 +109,11 @@ public final class ModItems {
                         for (int lvl = 1; lvl <= 5; lvl++) {
                             ItemStack scroll = new ItemStack(ItemRegistry.SCROLL.get());
                             ISpellContainer.createScrollContainer(ModSpells.EXO_DISCHARGE.get(), lvl, scroll);
+                            out.accept(scroll);
+                        }
+                        for (int lvl = 1; lvl <= 5; lvl++) {
+                            ItemStack scroll = new ItemStack(ItemRegistry.SCROLL.get());
+                            ISpellContainer.createScrollContainer(ModSpells.AURIC_TESLA_SURGE.get(), lvl, scroll);
                             out.accept(scroll);
                         }
                     })

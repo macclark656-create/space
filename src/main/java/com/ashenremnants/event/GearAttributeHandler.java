@@ -61,6 +61,16 @@ public final class GearAttributeHandler {
         else if (item == ModItems.EXO_TECH_BOOTS.get())
             add(event, AttributeRegistry.COOLDOWN_REDUCTION, "exo_boots_cdr", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET);
 
+        // Auric Tesla: lightning-oriented armor attributes.
+        else if (item == ModItems.AURIC_TESLA_HELMET.get())
+            add(event, AttributeRegistry.MAX_MANA, "auric_helmet_mana", 75, Operation.ADD_VALUE, EquipmentSlotGroup.HEAD);
+        else if (item == ModItems.AURIC_TESLA_CHESTPLATE.get())
+            add(event, AttributeRegistry.LIGHTNING_SPELL_POWER, "auric_chest_lightning", 0.15, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.CHEST);
+        else if (item == ModItems.AURIC_TESLA_LEGGINGS.get())
+            add(event, Attributes.MOVEMENT_SPEED, "auric_legs_speed", 0.04, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.LEGS);
+        else if (item == ModItems.AURIC_TESLA_BOOTS.get())
+            add(event, AttributeRegistry.COOLDOWN_REDUCTION, "auric_boots_cdr", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET);
+
         // Hexbound Scepter (mainhand caster weapon)
         else if (item == ModItems.HEXBOUND_SCEPTER.get()) {
             add(event, AttributeRegistry.SPELL_POWER, "scepter_power", 0.15, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.MAINHAND);
@@ -82,6 +92,8 @@ public final class GearAttributeHandler {
     private static final ResourceLocation EXO_BONUS_POWER = id("set_exo_power");
     private static final ResourceLocation EXO_BONUS_CDR = id("set_exo_cdr");
     private static final ResourceLocation EXO_BONUS_SPEED = id("set_exo_speed");
+    private static final ResourceLocation AURIC_BONUS_LIGHTNING = id("set_auric_lightning");
+    private static final ResourceLocation AURIC_BONUS_SPEED = id("set_auric_speed");
 
     /** Exo-Tech set bonus, part 2: the suit's dampeners halve fall damage. */
     @SubscribeEvent
@@ -98,6 +110,11 @@ public final class GearAttributeHandler {
                 ModItems.ASHEN_PLATE_LEGGINGS.get(), ModItems.ASHEN_PLATE_BOOTS.get());
         boolean voidweave = hasSet(player, ModItems.VOIDWEAVE_HOOD.get(), ModItems.VOIDWEAVE_ROBE.get(),
                 ModItems.VOIDWEAVE_TROUSERS.get(), ModItems.VOIDWEAVE_BOOTS.get());
+
+        boolean auric = hasSet(player, ModItems.AURIC_TESLA_HELMET.get(), ModItems.AURIC_TESLA_CHESTPLATE.get(),
+                ModItems.AURIC_TESLA_LEGGINGS.get(), ModItems.AURIC_TESLA_BOOTS.get());
+        toggle(player, AttributeRegistry.LIGHTNING_SPELL_POWER, AURIC_BONUS_LIGHTNING, 0.20, Operation.ADD_MULTIPLIED_BASE, auric);
+        toggle(player, Attributes.MOVEMENT_SPEED, AURIC_BONUS_SPEED, 0.08, Operation.ADD_MULTIPLIED_BASE, auric);
 
         boolean exo = ExoSet.isWearing(player);
         toggle(player, AttributeRegistry.SPELL_POWER, EXO_BONUS_POWER, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
