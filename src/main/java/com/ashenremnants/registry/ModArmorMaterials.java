@@ -37,6 +37,13 @@ public final class ModArmorMaterials {
                     List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "exo_tech"))),
                     3.0F, 0.1F));
 
+    // Auric Tesla: high-tier golden armor with a lightning affinity.
+    public static final Holder<ArmorMaterial> AURIC_TESLA = ARMOR_MATERIALS.register("auric_tesla", () ->
+            new ArmorMaterial(defense(4, 9, 7, 4), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.of(ModItems.AURIC_ALLOY.get()),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "auric_tesla"))),
+                    3.0F, 0.10F));
+
     private static EnumMap<ArmorItem.Type, Integer> defense(int boots, int chest, int legs, int helmet) {
         EnumMap<ArmorItem.Type, Integer> map = new EnumMap<>(ArmorItem.Type.class);
         map.put(ArmorItem.Type.BOOTS, boots);

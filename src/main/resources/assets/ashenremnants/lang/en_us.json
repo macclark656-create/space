@@ -50,5 +50,10 @@
   "item.ashenremnants.exo_tech_boots": "Exo-Tech Treads",
   "spell.ashenremnants.exo_discharge": "Exo Discharge",
   "spell.ashenremnants.exo_discharge.guide": "Dump the suit's stored charge in a ring around you, shocking and briefly slowing nearby enemies. Stronger when the full Exo-Tech set is worn.",
-  "spell.ashenremnants.exo_discharge.set_bonus": "+25% damage with the full Exo-Tech set"
+  "spell.ashenremnants.exo_discharge.set_bonus": "+25% damage with the full Exo-Tech set",
+  "item.ashenremnants.auric_alloy": "Auric Alloy",
+  "item.ashenremnants.auric_tesla_helmet": "Auric Tesla Helm",
+  "item.ashenremnants.auric_tesla_chestplate": "Auric Tesla Cuirass",
+  "item.ashenremnants.auric_tesla_leggings": "Auric Tesla Greaves",
+  "item.ashenremnants.auric_tesla_boots": "Auric Tesla Sabatons"
 }
