@@ -7,7 +7,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21 target.
 - GitHub Actions build run **#50** completed successfully on commit `1baf882`: resource validation, exact dependency fetch, Java/Gradle setup, JAR build, and artifact upload all passed. The uploaded `ashen-remnants-jar` artifact is available from the run.
 - CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded.
-- Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, full-set modifiers, and four Create mechanical-crafting recipes are present.
+- Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, and full-set modifiers are present. The four Create mechanical-crafting recipes now require an `Exo Mechs Core` in addition to the existing Exo components and precision mechanism. The core item is registered, but its boss-drop acquisition is not yet implemented.
 - Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
 - Boss progression enum, world-wide progression data, generic summon-item class, and a debug command are present as foundations.
 
@@ -24,7 +24,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 | Exo-Tech detailed custom 3D equipped model | Not implemented; current armor uses the vanilla humanoid armor layer |
 | Reference-matched Exo-Tech textures and inventory art | Existing assets are tiny/basic and need replacement |
 | Four distinct player-facing Exo-Tech piece abilities | Not complete; existing per-piece attributes are not the requested complete abilities |
-| Exo-Tech progression gate | Not complete; recipes are not gated by an Exo Mechs drop |
+| Exo-Tech progression gate | Partially implemented: all four Create recipes require `ashenremnants:exo_mechs_core`; item registration and name are present, but the Exo Mechs boss does not yet exist to drop it |
 | Exo Discharge survival acquisition | Not complete; current scroll access is creative-tab testing only |
 | Auric Tesla and Demonshade sets | Not implemented |
 | Other reference-matched armor sets and custom models | Not implemented |
@@ -36,7 +36,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 
 ## Next implementation sequence
 
-1. Finish Exo-Tech as a playable set: detailed original 3D model/rendering, faithful newly authored textures, four actual piece abilities, Create-only recipes, Exo Mechs progression gate, and survival spell acquisition.
+1. Finish Exo-Tech as a playable set: detailed original 3D model/rendering, faithful newly authored textures, four actual piece abilities, implement an Exo Mechs encounter drop for `exo_mechs_core`, and add survival spell acquisition.
 2. Implement the remaining armor sets in the approved order, preserving the reference appearances while implementing approved ability redesigns for Auric Tesla and Demonshade.
 3. Implement the eight approved boss encounters end-to-end, beginning with Desert Scourge, then following the approved progression order.
 4. Recreate the approved spell and weapon behaviors, then complete recipes, loot, sounds, particles, and progression.
