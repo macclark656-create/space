@@ -3,12 +3,31 @@
   "accept_mirrored": false,
   "category": "equipment",
   "key": {
-    "P": { "item": "ashenremnants:exo_plating" },
-    "C": { "item": "ashenremnants:exo_circuit" },
-    "I": { "item": "ashenremnants:exo_alloy_ingot" },
-    "M": { "item": "create:precision_mechanism" }
+    "P": {
+      "item": "ashenremnants:exo_plating"
+    },
+    "C": {
+      "item": "ashenremnants:exo_circuit"
+    },
+    "I": {
+      "item": "ashenremnants:exo_alloy_ingot"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "X": {
+      "item": "ashenremnants:exo_mechs_core"
+    }
   },
-  "pattern": ["PPPPP","PCMCP","PI IP","P   P","PP PP"],
-  "result": { "id": "ashenremnants:exo_tech_leggings" },
+  "pattern": [
+    "PPMPP",
+    "PCXCP",
+    "PI IP",
+    "P   P",
+    "PP PP"
+  ],
+  "result": {
+    "id": "ashenremnants:exo_tech_leggings"
+  },
   "show_notification": false
 }
