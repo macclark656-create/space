@@ -1,34 +1,39 @@
-# PROGRESS
+# Ashen Remnants — implementation status
 
-Status labels: Planned / Written (source only) / Compiled / Tested / Verified in-game.
+Last checked: 2026-12-20. This file distinguishes source presence, CI compilation, and actual in-game verification.
 
-The existing repository previously produced a successful CI build. The foundation files in this commit are newly added and have not yet been compiled or tested in-game.
+## Verified repository state
 
-| Area | Status |
+- Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21 target.
+- GitHub Actions build run **#38** completed successfully: dependency fetch, Java/Gradle setup, JAR build, and artifact upload all passed.
+- CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded.
+- Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, full-set modifiers, and four Create mechanical-crafting recipes are present.
+- Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
+- Boss progression enum, world-wide progression data, generic summon-item class, and a debug command are present as foundations.
+
+## Remaining work — not complete
+
+| Area | Current state |
 |---|---|
-| Existing materials, armor, weapons, accessories and CI build | Previously compiled successfully |
-| Boss registry (BossType), stages and prerequisites | Written; validation pending |
-| World-wide boss defeat tracking (BossProgressData) and death hook | Written; validation pending |
-| Generic summon item (BossSummonItem) | Written; no boss entities or summon items are registered yet |
-| /ashenremnants bosses debug command | Written; validation pending |
-| Boss entities, models, animations and AI | Planned |
-| Remaining boss encounters | Planned |
-| Exo-Tech armor set (4 pieces, stats, set bonus, original item icons + armor-layer textures) | Written (source only); not compiled or tested |
-| Create Exo-Tech manufacturing chain (superheated mixing -> pressing -> sequenced-assembly circuit -> mechanical crafting) | Written (recipe JSON checked against Create source); not loaded in-game |
-| Exo Discharge spell (Iron's Spells lightning school, scroll in creative tab) | Written against Iron's Spells v1.21.1-3.16.5 source; not compiled or tested |
-| Remnants-inspired armor, Auric Tesla-style and Demonshade-style armor | Planned |
-| Boss-material gating of Exo-Tech (needs the Exo boss) | Planned |
-| Sounds, particles and boss bars | Planned |
+| Exo-Tech detailed custom 3D equipped model | Not implemented; current armor uses the vanilla humanoid armor layer |
+| Reference-matched Exo-Tech textures and inventory art | Existing assets are tiny/basic and need replacement |
+| Four distinct player-facing Exo-Tech piece abilities | Not complete; existing per-piece attributes are not the requested complete abilities |
+| Exo-Tech progression gate | Not complete; recipes are not gated by an Exo Mechs drop |
+| Exo Discharge survival acquisition | Not complete; current scroll access is creative-tab testing only |
+| Auric Tesla and Demonshade sets | Not implemented |
+| Other reference-matched armor sets and custom models | Not implemented |
+| Eight boss entity types, models, animations, AI, attacks, phases, boss bars, sounds, loot | Not implemented |
+| Registered boss summon items linked to real entity types | Not implemented |
+| Multiplayer encounter scaling and gameplay validation | Not tested |
+| Optional Create/Accessories compatibility | Not complete; both are currently declared required in mod metadata |
+| Automated gameplay tests | None; Gradle test task has no test sources |
 
-## Exo-Tech test checklist (first in-game pass)
-1. Build passes in CI (fix any API errors first).
-2. Creative tab: Exo items + 5 Exo Discharge scrolls exist; armor renders with the exo_tech layer textures.
-3. Survival chain: Create superheated mix (2 brass + ash ingot + iron) -> 2 Exo Alloy; press -> Exo Plating; brass plate + 2 loops (electron tube, redstone, press) -> Exo Circuit; mechanical crafter -> armor pieces.
-4. Full set: +10% spell power, +10% cooldown reduction, +10% move speed, 50% fall damage; Exo Discharge does +25%.
-5. Cast Exo Discharge from a scroll; check mana, cooldown, damage, slow effect.
+## Next implementation sequence
 
-## Next
-1. Run the GitHub Actions build and fix any API or compile errors introduced by this foundation.
-2. Register boss summon items only after their entity types exist.
-3. Implement the first encounter end-to-end, including entity, model, animation, AI, drops and summoning.
-4. Reuse the verified implementation pattern for the remaining encounters.
+1. Finish Exo-Tech as a playable set: detailed original 3D model/rendering, faithful newly authored textures, four actual piece abilities, Create-only recipes, Exo Mechs progression gate, and survival spell acquisition.
+2. Implement the remaining armor sets in the approved order, preserving the reference appearances while implementing approved ability redesigns for Auric Tesla and Demonshade.
+3. Implement the eight approved boss encounters end-to-end, beginning with Desert Scourge, then following the approved progression order.
+4. Recreate the approved spell and weapon behaviors, then complete recipes, loot, sounds, particles, and progression.
+5. Validate resource loading, client/server startup, survival recipes, boss encounters, persistence, and 2–4 player multiplayer in-game.
+
+Do not label a feature complete merely because its registry entry, recipe JSON, or source class exists. Mark it **verified in-game** only after an actual game test.
