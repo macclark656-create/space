@@ -42,3 +42,16 @@ No supplied image identifies Demonshade. Its appearance must not be inferred fro
 - Auric Tesla screenshot identity confirmed by the user.
 - Supplied screenshots and video links are recorded as project reference material; no unsupported video-specific animation or combat behavior is asserted.
 - Demonshade has no supplied visual source.
+
+
+## Uploaded reference archive: roacw-1.2.4.jar
+
+The user supplied the Remnants of a Cruel World 1.2.4 JAR as an additional reference. Inspection confirms it contains Auric Tesla armor geometry, armor textures and a glow mask, item icons, an armor animation definition, Auric charge particle assets, and Auric dash/revival sound assets. Its animation definition includes an idle loop; the archive also contains Auric dash-related effect/resource names.
+
+Important boundary: the archive declares its contents **All Rights Reserved**. Use it only to understand broad design intent, visual hierarchy, presentation, and gameplay themes. Do not copy, extract into this project, or adapt its model geometry, textures, sounds, animations, recipes, Java bytecode, or other assets/code. Ashen Remnants must use independently authored assets and implementation.
+
+Reference implications for original Auric Tesla work:
+- Preserve the user-confirmed gold armor identity, cyan energy accents, and prominent helmet crest.
+- Build an original articulated armor silhouette with distinct helmet, torso, leg, and boot details.
+- Treat the dash/charge theme as a gameplay direction; implement a fresh ability with original timing, effects, balancing, and code.
+- The archive is an additional design reference, not a replacement for the user's screenshot confirmation or the project's Minecraft 1.21.1 / NeoForge target.
