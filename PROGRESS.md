@@ -13,10 +13,19 @@ The existing repository previously produced a successful CI build. The foundatio
 | /ashenremnants bosses debug command | Written; validation pending |
 | Boss entities, models, animations and AI | Planned |
 | Remaining boss encounters | Planned |
-| Remnants-inspired armor, Auric Tesla, Demonshade and Exo-Tech | Planned |
-| Create Exo-Tech manufacturing | Planned |
-| Iron's Spells materials/spells integration | Planned |
+| Exo-Tech armor set (4 pieces, stats, set bonus, original item icons + armor-layer textures) | Written (source only); not compiled or tested |
+| Create Exo-Tech manufacturing chain (superheated mixing -> pressing -> sequenced-assembly circuit -> mechanical crafting) | Written (recipe JSON checked against Create source); not loaded in-game |
+| Exo Discharge spell (Iron's Spells lightning school, scroll in creative tab) | Written against Iron's Spells v1.21.1-3.16.5 source; not compiled or tested |
+| Remnants-inspired armor, Auric Tesla-style and Demonshade-style armor | Planned |
+| Boss-material gating of Exo-Tech (needs the Exo boss) | Planned |
 | Sounds, particles and boss bars | Planned |
+
+## Exo-Tech test checklist (first in-game pass)
+1. Build passes in CI (fix any API errors first).
+2. Creative tab: Exo items + 5 Exo Discharge scrolls exist; armor renders with the exo_tech layer textures.
+3. Survival chain: Create superheated mix (2 brass + ash ingot + iron) -> 2 Exo Alloy; press -> Exo Plating; brass plate + 2 loops (electron tube, redstone, press) -> Exo Circuit; mechanical crafter -> armor pieces.
+4. Full set: +10% spell power, +10% cooldown reduction, +10% move speed, 50% fall damage; Exo Discharge does +25%.
+5. Cast Exo Discharge from a scroll; check mana, cooldown, damage, slow effect.
 
 ## Next
 1. Run the GitHub Actions build and fix any API or compile errors introduced by this foundation.

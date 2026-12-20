@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "ashenremnants:void_thread"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:voidweave_boots",
+    "count": 1
+  }
+}

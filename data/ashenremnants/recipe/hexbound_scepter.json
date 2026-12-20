@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " TA",
+    " ST",
+    "S  "
+  ],
+  "key": {
+    "T": {
+      "item": "ashenremnants:void_thread"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:hexbound_scepter",
+    "count": 1
+  }
+}

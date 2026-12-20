@@ -1,0 +1,24 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": { "tag": "c:plates/brass" },
+  "loops": 2,
+  "results": [ { "id": "ashenremnants:exo_circuit" } ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [ { "item": "ashenremnants:incomplete_exo_circuit" }, { "item": "create:electron_tube" } ],
+      "results": [ { "id": "ashenremnants:incomplete_exo_circuit" } ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [ { "item": "ashenremnants:incomplete_exo_circuit" }, { "item": "minecraft:redstone" } ],
+      "results": [ { "id": "ashenremnants:incomplete_exo_circuit" } ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [ { "item": "ashenremnants:incomplete_exo_circuit" } ],
+      "results": [ { "id": "ashenremnants:incomplete_exo_circuit" } ]
+    }
+  ],
+  "transitional_item": { "id": "ashenremnants:incomplete_exo_circuit" }
+}

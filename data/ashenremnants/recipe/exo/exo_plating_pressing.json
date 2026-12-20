@@ -1,0 +1,5 @@
+{
+  "type": "create:pressing",
+  "ingredients": [ { "item": "ashenremnants:exo_alloy_ingot" } ],
+  "results": [ { "id": "ashenremnants:exo_plating" } ]
+}

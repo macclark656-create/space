@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ASA",
+    " S "
+  ],
+  "key": {
+    "A": {
+      "item": "ashenremnants:ash_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:ashen_warhammer",
+    "count": 1
+  }
+}
