@@ -53,6 +53,8 @@ public final class ModItems {
     public static final DeferredItem<Item> EXO_ALLOY_INGOT = tab(ITEMS.registerSimpleItem("exo_alloy_ingot"));
     public static final DeferredItem<Item> EXO_PLATING = tab(ITEMS.registerSimpleItem("exo_plating"));
     public static final DeferredItem<Item> EXO_CIRCUIT = tab(ITEMS.registerSimpleItem("exo_circuit"));
+    // Exo Mechs progression material; the encounter drop is wired when its boss entity is implemented.
+    public static final DeferredItem<Item> EXO_MECHS_CORE = tab(ITEMS.registerSimpleItem("exo_mechs_core"));
     // Transitional item used only inside the Exo Circuit sequenced-assembly recipe (not in the creative tab).
     public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_EXO_CIRCUIT =
             ITEMS.register("incomplete_exo_circuit", () -> new SequencedAssemblyItem(new Item.Properties()));
