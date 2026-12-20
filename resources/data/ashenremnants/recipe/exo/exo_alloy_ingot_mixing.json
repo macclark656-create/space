@@ -1,0 +1,11 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    { "tag": "c:ingots/brass" },
+    { "tag": "c:ingots/brass" },
+    { "item": "ashenremnants:ash_ingot" },
+    { "tag": "c:ingots/iron" }
+  ],
+  "results": [ { "id": "ashenremnants:exo_alloy_ingot", "count": 2 } ]
+}
