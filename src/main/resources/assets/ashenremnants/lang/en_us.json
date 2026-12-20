@@ -55,5 +55,8 @@
   "item.ashenremnants.auric_tesla_helmet": "Auric Tesla Helm",
   "item.ashenremnants.auric_tesla_chestplate": "Auric Tesla Cuirass",
   "item.ashenremnants.auric_tesla_leggings": "Auric Tesla Greaves",
-  "item.ashenremnants.auric_tesla_boots": "Auric Tesla Sabatons"
+  "item.ashenremnants.auric_tesla_boots": "Auric Tesla Sabatons",
+  "spell.ashenremnants.auric_tesla_surge": "Auric Tesla Surge",
+  "spell.ashenremnants.auric_tesla_surge.guide": "Release stored Auric charge in a golden shockwave, damaging and slowing nearby enemies. Stronger while wearing the complete Auric Tesla set.",
+  "spell.ashenremnants.auric_tesla_surge.set_bonus": "+25% damage with the full Auric Tesla set"
 }

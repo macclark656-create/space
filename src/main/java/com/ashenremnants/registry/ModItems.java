@@ -111,6 +111,11 @@ public final class ModItems {
                             ISpellContainer.createScrollContainer(ModSpells.EXO_DISCHARGE.get(), lvl, scroll);
                             out.accept(scroll);
                         }
+                        for (int lvl = 1; lvl <= 5; lvl++) {
+                            ItemStack scroll = new ItemStack(ItemRegistry.SCROLL.get());
+                            ISpellContainer.createScrollContainer(ModSpells.AURIC_TESLA_SURGE.get(), lvl, scroll);
+                            out.accept(scroll);
+                        }
                     })
                     .build());
 
