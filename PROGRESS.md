@@ -5,7 +5,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 ## Verified repository state
 
 - Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21 target.
-- GitHub Actions build run **#38** completed successfully: dependency fetch, Java/Gradle setup, JAR build, and artifact upload all passed.
+- GitHub Actions build run **#50** completed successfully on commit `1baf882`: resource validation, exact dependency fetch, Java/Gradle setup, JAR build, and artifact upload all passed. The uploaded `ashen-remnants-jar` artifact is available from the run.
 - CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded.
 - Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, full-set modifiers, and four Create mechanical-crafting recipes are present.
 - Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
@@ -14,7 +14,9 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 ## Recent code maintenance
 
 - Boss summon environment checks compare the dimension resource key by value rather than relying on object identity.
-- Armor set bonuses are reconciled on the server each player tick as well as on equipment changes, so transient bonuses are restored after player data loads. This has been committed; CI for the latest commit is pending.
+- Armor set bonuses are reconciled on the server once per second as well as immediately on equipment changes, reducing repeated attribute lookups while still restoring transient bonuses after player data loads.
+- Added `scripts/validate_resources.py` and made CI run it. It checks all packaged JSON for syntax errors and duplicate keys, validates language file values and recipe type IDs, and checks local item-model texture references. The check passed in build run #50.
+- Added `MODPACK_COMPATIBILITY.md` documenting the uploaded `create test 1.0.0` profile inventory and integration risks.
 ## Remaining work — not complete
 
 | Area | Current state |
