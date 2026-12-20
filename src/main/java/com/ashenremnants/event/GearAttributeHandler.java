@@ -105,7 +105,9 @@ public final class GearAttributeHandler {
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (!player.level().isClientSide()) applySetBonuses(player);
+        // Reconcile once per second rather than performing attribute lookups every tick.
+        // Equipment changes still apply immediately through LivingEquipmentChangeEvent.
+        if (!player.level().isClientSide() && player.tickCount % 20 == 0) applySetBonuses(player);
     }
 
     private static void applySetBonuses(Player player) {
