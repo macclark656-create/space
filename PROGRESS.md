@@ -7,7 +7,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21 target.
 - GitHub Actions build run **#50** completed successfully on commit `1baf882`: resource validation, exact dependency fetch, Java/Gradle setup, JAR build, and artifact upload all passed. The uploaded `ashen-remnants-jar` artifact is available from the run.
 - CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded.
-- Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, and full-set modifiers are present. The four Create mechanical-crafting recipes now require an `Exo Mechs Core` in addition to the existing Exo components and precision mechanism. The core item is registered, but its boss-drop acquisition is not yet implemented.
+- Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, and full-set modifiers are present. A new server-side armor ability handler now grants a distinct passive subsystem per equipped piece: visor night vision, cuirass resistance, greaves jump boost, and treads slow falling. The four Create mechanical-crafting recipes require an `Exo Mechs Core`; the core item is registered, but its boss-drop acquisition is not yet implemented.
 - Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
 - Boss progression enum, world-wide progression data, generic summon-item class, and a debug command are present as foundations.
 
@@ -23,7 +23,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 |---|---|
 | Exo-Tech detailed custom 3D equipped model | Not implemented; current armor uses the vanilla humanoid armor layer |
 | Reference-matched Exo-Tech textures and inventory art | Existing assets are tiny/basic and need replacement |
-| Four distinct player-facing Exo-Tech piece abilities | Not complete; existing per-piece attributes are not the requested complete abilities |
+| Four distinct player-facing Exo-Tech piece abilities | First implementation added as passive per-piece effects (night vision, resistance, jump boost, slow falling); requires in-game balance/UX verification and may be refined |
 | Exo-Tech progression gate | Partially implemented: all four Create recipes require `ashenremnants:exo_mechs_core`; item registration and name are present, but the Exo Mechs boss does not yet exist to drop it |
 | Exo Discharge survival acquisition | Not complete; current scroll access is creative-tab testing only |
 | Auric Tesla and Demonshade sets | Not implemented |
