@@ -18,6 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Adds Iron's Spells attributes to our gear at runtime (so we never touch the
@@ -94,6 +95,20 @@ public final class GearAttributeHandler {
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
         if (event.getSlot().getType() != EquipmentSlot.Type.HUMANOID_ARMOR) return;
 
+        applySetBonuses(player);
+    }
+
+    /**
+     * Transient attribute modifiers are not persisted with player saves. Reconcile
+     * the set bonuses after login/respawn as well as on equipment changes.
+     */
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (!player.level().isClientSide()) applySetBonuses(player);
+    }
+
+    private static void applySetBonuses(Player player) {
         boolean plate = hasSet(player, ModItems.ASHEN_PLATE_HELMET.get(), ModItems.ASHEN_PLATE_CHESTPLATE.get(),
                 ModItems.ASHEN_PLATE_LEGGINGS.get(), ModItems.ASHEN_PLATE_BOOTS.get());
         boolean voidweave = hasSet(player, ModItems.VOIDWEAVE_HOOD.get(), ModItems.VOIDWEAVE_ROBE.get(),
