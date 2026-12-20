@@ -10,9 +10,12 @@ This document turns the owner's Issue #3 and `PROJECT_REQUIREMENTS.md` into an i
 2. Preserve the eight approved encounters and seven named armor sets. Do not add or rename bosses.
 3. Keep The Leviathan + Anahita as one combined encounter containing two entities.
 4. Each boss needs its own unique summon item. Bosses spawn in the world; no special arenas.
-5. Use the reference JAR, screenshots, and videos to reproduce appearance and behavior. Reuse source files only where the owner has the necessary redistribution rights; otherwise author original assets that closely match the references. Never transplant proprietary source code.
-6. Keep implementation, successful compilation, and in-game verification as separate status levels.
-7. Work on `main`, as the owner requested. Keep changes small and buildable.
+5. Use the original Remnants of a Cruel World 1.2.4 JAR as the primary implementation reference, alongside the owner's screenshots and videos. Inspect the JAR before implementing a feature or creating an asset.
+6. Reuse matching JAR models, textures, animations, sounds, and other suitable assets wherever permitted. Create replacements only when the JAR has no suitable match or reuse is not authorized. Never transplant proprietary source code.
+7. Audit Ashen Remnants for duplicate or overlapping files, registrations, items, recipes, features, and systems. Keep one authoritative implementation for each intended feature; remove duplicates only after checking references and dependencies. Do not delete source-JAR contents as part of this cleanup.
+8. Do not add unapproved content, replacement designs, or unrelated redesigns.
+9. Keep implementation, successful compilation, and in-game verification as separate status levels.
+10. Work on `main`, as the owner requested. Keep changes small and buildable.
 
 ## Current verified baseline
 
@@ -25,8 +28,9 @@ This document turns the owner's Issue #3 and `PROJECT_REQUIREMENTS.md` into an i
 
 ## Implementation order and acceptance checks
 
-### 1. Exo-Tech — finish the first playable vertical slice
+### 1. Audit duplicates, then finish Exo-Tech
 
+- First inspect existing registrations, recipes, assets, and systems to identify duplicate or overlapping implementations. Resolve references before removing anything.
 - Replace flat item presentation with four reference-matched inventory icons and detailed Minecraft-style 3D armor geometry.
 - Implement the matching equipped renderer; verify armor positioning and visibility in first- and third-person.
 - Create detailed textures and supported emissive/animated effects.
