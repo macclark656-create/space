@@ -1,0 +1,17 @@
+package com.ashenremnants;
+
+import com.ashenremnants.registry.ModArmorMaterials;
+import com.ashenremnants.registry.ModItems;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+
+@Mod(AshenRemnants.MODID)
+public class AshenRemnants {
+    public static final String MODID = "ashenremnants";
+
+    public AshenRemnants(IEventBus modBus) {
+        ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        ModItems.TABS.register(modBus);
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "ashenremnants:ash_ingot"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:ashen_plate_boots",
+    "count": 1
+  }
+}
