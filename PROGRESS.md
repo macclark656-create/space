@@ -2,7 +2,7 @@
 
 Status labels: Planned / Written (source only) / Compiled / Tested / Verified in-game.
 
-The existing repository previously produced a successful CI build. The foundation files in this commit are newly added and have not yet been compiled or tested in-game.
+The latest checked CI build for commit 158e57b5d1ddac3586239ca88c73d3535105ca28 succeeded. This confirms compilation and packaging for that commit only; it does not verify in-game behavior. See SOURCE_REFERENCE_MAP.md for the supplied visual/video references and the source-fidelity rules.
 
 | Area | Status |
 |---|---|
@@ -16,9 +16,15 @@ The existing repository previously produced a successful CI build. The foundatio
 | Exo-Tech armor set (4 pieces, stats, set bonus, original item icons + armor-layer textures) | Written (source only); not compiled or tested |
 | Create Exo-Tech manufacturing chain (superheated mixing -> pressing -> sequenced-assembly circuit -> mechanical crafting) | Written (recipe JSON checked against Create source); not loaded in-game |
 | Exo Discharge spell (Iron's Spells lightning school, scroll in creative tab) | Written against Iron's Spells v1.21.1-3.16.5 source; not compiled or tested |
-| Remnants-inspired armor, Auric Tesla-style and Demonshade-style armor | Planned |
+| Remnants-inspired armor, Auric Tesla-style and Demonshade-style armor | Planned; source-reference audit recorded in SOURCE_REFERENCE_MAP.md; visual details still need transcription before implementation |
 | Boss-material gating of Exo-Tech (needs the Exo boss) | Planned |
 | Sounds, particles and boss bars | Planned |
+
+## Source fidelity audit (2026-12-20)
+- Added SOURCE_REFERENCE_MAP.md to record the four supplied image files and both video URLs, and to define a source-to-asset traceability rule.
+- The two video URLs could not be retrieved by the available source viewer; no details from those clips are claimed or guessed.
+- The uploaded images are conversation attachments and are not yet tracked in the repository. Their exact visual details must be transcribed before any source-matched model or texture is authored.
+- No boss entity, boss model, animation, or armor feature is being marked complete by this documentation pass.
 
 ## Exo-Tech test checklist (first in-game pass)
 1. Build passes in CI (fix any API errors first).
