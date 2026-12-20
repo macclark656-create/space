@@ -52,7 +52,7 @@ for path in json_files:
                     namespace, texture_path = "minecraft", texture
                 if namespace == "minecraft":
                     continue
-                texture_file = ASSETS / namespace / (texture_path + ".png")
+                texture_file = ASSETS / namespace / "textures" / (texture_path + ".png")
                 if not texture_file.is_file():
                     errors.append(
                         f"{path.relative_to(ROOT)}: texture {texture!r} does not exist "
