@@ -29,7 +29,9 @@ public enum BossType {
         OVERWORLD, OVERWORLD_DAY, OVERWORLD_NIGHT, DESERT, OCEAN, JUNGLE;
 
         public boolean allows(ServerLevel level, BlockPos pos) {
-            if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return false;
+            // Compare resource keys by value, not object identity. This keeps the
+            // environment check correct even if an equivalent key instance is supplied.
+            if (!level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) return false;
             return switch (this) {
                 case OVERWORLD -> true;
                 case OVERWORLD_DAY -> level.isDay();
