@@ -11,6 +11,10 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
 - Boss progression enum, world-wide progression data, generic summon-item class, and a debug command are present as foundations.
 
+## Recent code maintenance
+
+- Boss summon environment checks compare the dimension resource key by value rather than relying on object identity.
+- Armor set bonuses are reconciled on the server each player tick as well as on equipment changes, so transient bonuses are restored after player data loads. This has been committed; CI for the latest commit is pending.
 ## Remaining work — not complete
 
 | Area | Current state |
