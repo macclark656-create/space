@@ -1,7 +1,7 @@
 package com.ashenremnants.item;
 
 import io.wispforest.accessories.api.AccessoryItem;
-import io.wispforest.accessories.api.SlotReference;
+import io.wispforest.accessories.api.slot.SlotReference;
 import io.wispforest.accessories.api.attributes.AccessoryAttributeBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -29,7 +29,7 @@ public class AttributeAccessoryItem extends AccessoryItem {
     }
 
     @Override
-    public void getModifiers(ItemStack stack, SlotReference reference, AccessoryAttributeBuilder builder) {
+    public void getDynamicModifiers(ItemStack stack, SlotReference reference, AccessoryAttributeBuilder builder) {
         for (Mod m : mods) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath("ashenremnants", m.id() + "/" + reference.slotName() + reference.slot());
             builder.addStackable(m.attribute().get(), id, m.amount(), m.op());
