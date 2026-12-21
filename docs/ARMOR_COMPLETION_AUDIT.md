@@ -24,7 +24,7 @@ The uploaded RoACW 1.2.4 JAR was inspected directly. Its armor geometry resource
 
 Related armor textures exist for Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer.
 
-**Ashen Plate and Voidweave are not present in the JAR.** A direct archive inventory found no matching armor geometry, texture, animation, or item resource names for either. They are removed from the active armor lineup. The earlier statement that these two sets had four-piece project registrations was not supported by the current code search; no matching AshenPlate or Voidweave identifiers were found in the repository search. Do not create or restore them unless the owner separately requests original non-JAR armor concepts.
+**Ashen Plate and Voidweave are not present in the JAR.** A direct archive inventory found no matching armor geometry, texture, animation, or item resource names for either. They have been removed from the active armor lineup. The earlier repository audit was wrong to say no registrations existed: four item registrations, two materials, item models, textures, and recipes were present. Those registrations and their associated item/model/recipe/armor-layer resources have now been deleted. Do not restore them unless the owner separately requests original non-JAR armor concepts.
 
 The JAR's source filenames are not automatically one-to-one mappings to every planned Ashen Remnants armor name. Keep unverified mappings unassigned.
 
@@ -33,10 +33,17 @@ The JAR's source filenames are not automatically one-to-one mappings to every pl
 | Planned set | Current repository state | Remaining work |
 |---|---|---|
 | Exo-Tech | Four armor items, material, Create recipes, passive per-piece effects, Mars-based GeckoLib renderer, original idle animation, and glow-mask layer are present. | Validate equipped rendering and animation in-game; verify alignment and emissive output; finish inventory presentation; verify survival progression and final piece abilities. |
-| Auric Tesla | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Confirm approved project identity/source mapping; author original model, texture, renderer, item registrations, animation, and progression. |
+| Auric Tesla | Existing independently authored Blockbench geometry and 128×128 texture were staged under `src/main/resources/assets/ashenremnants/geo/armor/` and `textures/armor/`. | Runtime item/material registrations and GeckoLib renderer are not yet connected; validate UV alignment and equipped rendering, then implement approved progression. |
 | Demonshade | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Use the owner's supplied reference; preserve the recognizable flame-like headpiece; author original geometry, texture, renderer, registrations, and progression. |
 | Catastrophe | No complete playable armor item set found in the inspected project tree. | Confirm its approved requirements and source mapping before authoring. |
 | Cataclysm | No complete playable armor item set found in the inspected project tree. | Confirm its approved requirements and source mapping before authoring. |
+
+## Auric Tesla asset staging — 2026-12-21
+
+- Reused the existing independently authored `assets/blockbench/auric_tesla/auric_tesla_armor.geo.json` and `auric_tesla_armor.png` already in the repository.
+- Added copies to the runtime resource paths `src/main/resources/assets/ashenremnants/geo/armor/auric_tesla_armor.geo.json` and `src/main/resources/assets/ashenremnants/textures/armor/auric_tesla_armor.png`.
+- Geometry, bone pivots, cube positions, and UVs were not modified. Texture is 128×128.
+- This is asset staging only: no Auric Tesla item registration, material, renderer, recipe, animation, or in-game verification has been added yet.
 
 ## Existing Exo-Tech technical state
 
