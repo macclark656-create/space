@@ -100,7 +100,7 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 
 - Four armor items and a GeckoLib renderer are now registered, but the integration has not yet passed Gradle/CI or client testing. Confirm correct bone binding, slot visibility, texture UV alignment, and dedicated-server safety.
 - Repair ingredient is `Ingredient.EMPTY`; no survival recipe/progression path exists. Source recipe dependencies are not confirmed in the project.
-- Item icons currently reuse the full armor atlas. No dedicated emissive layer or visible animation is implemented.
+- Item icons currently use vanilla golden armor sprites as temporary placeholders. Dedicated Auric Tesla icons, emissive layer, and visible animation are not implemented.
 - The runtime geometry adapter preserves all 19 cubes and their transforms/UVs while renaming six root bones and inserting six standard armor child bones. Validate visual alignment in-game before considering the model finished.
 
 
