@@ -107,3 +107,6 @@ The runtime hookup exists, but a direct visual inspection of the existing 128×1
 
 
 Reference comparison: the JAR's Auric Tesla geometry is 41 bones/74 cubes at 256×256; the current independent draft is 13 bones/19 cubes at 128×128. Visual-detail pass should add original articulated armor forms and an independently painted gold/brass, charcoal, red/orange, and restrained cool-highlight palette. Do not copy protected source geometry or texture files.
+
+
+- Auric Tesla inventory models now use vanilla golden-armor icons as temporary placeholders instead of showing the full 128×128 swatch atlas. Original per-piece inventory icons remain outstanding.
