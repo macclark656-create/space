@@ -37,6 +37,25 @@ The current Ashen Remnants resource tree already contains the Mars geometry, bas
 
 Do not select the capeless variant for a slot without checking the source's intended use.
 
+
+## Full armor geometry inventory (9 files)
+
+The archive has nine armor geometry JSON files (including the capeless Auric Tesla variant), not only the Mars and Auric Tesla models discussed above:
+
+| Source geometry | Texture dimensions | Bones | Cubes |
+|---|---:|---:|---:|
+| `arsenal_t1_armor.geo.json` | 128×128 | 25 | 24 |
+| `arsenal_t1_armor_alt.geo.json` | 128×128 | 25 | 24 |
+| `auric_tesla_armor.geo.json` | 256×256 | 41 | 74 |
+| `auric_tesla_armor_capeless.geo.json` | 256×256 | 40 | 73 |
+| `distorted_envoy_armor.geo.json` | 128×128 | 32 | 43 |
+| `earthen_paladin_armor.geo.json` | 128×128 | 46 | 73 |
+| `fearmonger_armor.geo.json` | 128×128 | 40 | 59 |
+| `mars_armor.geo.json` | 256×256 | 53 | 132 |
+| `plaguebringer_armor.geo.json` | 128×128 | 62 | 101 |
+
+Matching armor texture files are under `assets/roacw/textures/item/armor/`. Base/glow pairs are present for Arsenal T1, Auric Tesla, Earthen Paladin, Fearmonger, Mars, and Plaguebringer. Distorted Envoy has a base texture in this folder but no matching glow-mask PNG was found in this path listing. Do not assume these source armor sets map one-to-one to the seven Ashen Remnants armor sets; verify approved mapping first.
+
 ## Weapon references
 
 All 12 source weapon geometry files are present:
