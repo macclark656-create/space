@@ -20,7 +20,7 @@
 
 - No crafting recipes or survival progression path have been added. Source recipes depend on Cataclysm items and a source-specific tag that are not confirmed as project dependencies.
 - No dedicated glow-mask layer has been added; the staged independent Blockbench texture is the renderer's base texture.
-- Item inventory icons currently use the existing armor texture atlas as a temporary shared icon source.
+- Item inventory icons use vanilla golden armor sprites as temporary placeholders; dedicated original Auric Tesla icons remain outstanding.
 - No Gradle build, CI pass, client startup, dedicated-server startup, or in-game equipped-rendering test has completed at this checkpoint. The latest CI run was queued.
 - Demonshade remains deferred and untouched. Accessories remain paused.
 
