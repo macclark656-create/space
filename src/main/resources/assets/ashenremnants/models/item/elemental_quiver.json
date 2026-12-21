@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/elemental_quiver"
+    "layer0": "roacw:item/elemental_quiver_gui"
   }
 }
