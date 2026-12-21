@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "AVA",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "V": {
+      "item": "ashenremnants:void_thread"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:ethereal_talisman",
+    "count": 1
+  }
+}
