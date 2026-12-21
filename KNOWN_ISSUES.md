@@ -142,3 +142,7 @@ The prior Auric Tesla visual pass did not match the user-provided circled armor 
 ## Inventory icon repair — 2026-12-21
 
 A broad non-weapon inventory icon redraw is committed. The 16x16 sprites are original interpretations of the JAR reference designs; confirm their appearance in a running client at normal GUI scale and at enlarged inventory scale. Exo Prism texture is based on the user-supplied image; it is not in the creative tab. Only one plating item is registered: `exo_plating`, displayed as Dubious Plating. Verify the Create pressing recipe in-game. Exo-Tech 3D armor assets remain untouched. Current icon asset presence does not prove the icons render correctly in-game.
+
+## Follow-up inventory sprite verification — 2026-12-21
+
+The Auric Tesla item icons were restored from the prior commit after the latest redraw changed their appearance. Exo Circuit now uses the supplied circuitry sprite and Exo Mechs Core uses the supplied Exo Prism sprite. Verify these two supplied images render correctly at inventory scale; Exo Prism retains its source aspect ratio when converted to PNG. Build and in-game checks pending.
