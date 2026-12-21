@@ -84,6 +84,8 @@ Shared boss requirements:
 - [x] CI resource validation checks JSON syntax, duplicate keys, language entries, recipe type IDs, and local item-model texture references.
 - [x] CI build run #50 succeeded (compilation/package validation only).
 - [ ] Review Create and Accessories dependency handling; make compatibility optional where feasible and approved.
+- [x] Add GeckoLib 4.9.6 to the Gradle runtime classpath and declare it in NeoForge mod metadata.
+- [ ] Implement and register the client-side GeckoLib armor renderer.
 - [ ] Verify client startup and rendering.
 - [ ] Verify dedicated-server startup and server-side behavior.
 - [ ] Verify world save/reload and boss progression persistence.
