@@ -55,3 +55,14 @@ Status refreshed 2026-12-20 against current source and `PROGRESS.md`. Re-check a
 - Auric Tesla's source animation JSON is an empty looping idle with no bone channels. It is not connected to a project renderer, and Auric Tesla is still not implemented as a playable set.
 - Recent CI runs are queued/in progress at the time of this checkpoint. Wait for a successful run before calling the new Java/resource changes build-verified.
 - Continue to refresh this file whenever a fix or new limitation is found. See `docs/change-notes/2026-12-20-accessory-tooltip-and-freshness.md` for the standing documentation/verification rule.
+
+
+## RoACW-inspired accessories — 2026-12-20
+
+- Fourteen accessory items are now registered and have recipes, names, and item model JSONs. Their attribute values are initial placeholders and require in-game balance review.
+- Confirm the Accessories slot system exposes compatible slots for these items and that modifiers activate/deactivate correctly on equip/unequip. No slot-specific item tags or dedicated wearable renderers have been verified yet.
+- The 14 item models currently point to vanilla Minecraft textures. Custom item art and wearable 3D visuals are still missing.
+- The five Affinity Rings use available passive spell/utility attributes as original implementations; they do not reproduce the source JAR's internal behavior.
+- Auric Codex and Wings of Rebirth require Exo Mechs Core in their recipes, but a survival source for that core is not yet implemented.
+- Burst Sheath, Elemental Gauntlet, Elemental Quiver, and High Ruler Shield were intentionally excluded from this slice because they are weapon/shield-associated accessories.
+- See `docs/change-notes/2026-12-20-roacw-accessories.md`. Await the current GitHub Actions run and test crafting/equipping in-game before marking this work verified.
