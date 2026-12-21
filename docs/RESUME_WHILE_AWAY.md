@@ -1,12 +1,12 @@
 # Resume Note — Ashen Remnants
 
-Last updated: 2026-12-21
-Repository: https://github.com/macclark656-create/space
+Last updated: 2026-12-21  
+Repository: https://github.com/macclark656-create/space  
 Branch: `main` only
 
 ## Owner's latest instruction
 
-The owner asked to use the supplied RoACW 1.2.4 JAR as the basis for the remaining armor, spell, weapon, and animation work, and asked that this note be left because they will be away for a while. Preserve the source designs and pairings; do not substitute generic designs or make unapproved creative changes.
+The owner asked to use the supplied RoACW 1.2.4 JAR as the basis for the remaining armor, spell, weapon, and animation work, and asked that changes be documented so work can resume cleanly. Preserve the source designs and pairings; do not substitute generic designs or make unapproved creative changes.
 
 ## How to use the source JAR (owner clarification)
 
@@ -23,9 +23,11 @@ The owner clarified: **use the JAR as a reference**. Treat it as the visual and 
 
 ## Current checkpoint
 
-- Latest known main checkpoint before this note: `61dd9ca02308755ff98d9d56ff917952d0ce8636`.
-- Latest known CI run #109 passed resource validation, Java 21 setup, Gradle JAR build, and artifact upload. This verifies build/package only, not in-game behavior.
+- Latest implementation commit: `feea121bfde5d8574c910ec9b85991a987e31e52` (Exo-Tech renderer factory marked client-only).
+- Documentation commits after it: `5d7da0e60c95de5491088c58c5d6faa83d38652c` (per-change note), `8715180cf71b1dd63e6459e9c98bb7f661d1e095` (progress), and `d2d1923eaa652b20f95226fdc7032884c65fdb36` (known issues).
+- Latest known successful CI run #109 belongs to an earlier commit. The new renderer change has not yet had a CI run returned for it.
 - Exo-Tech currently has four registered armor pieces and a first-pass GeckoLib renderer referencing the Mars model. The renderer returns no animation resource; the item controller returns STOP; glow-mask emissive rendering is not implemented. No in-game equipped-player verification is recorded.
+- The renderer factory now has `@OnlyIn(Dist.CLIENT)` as a classloading-safety measure. This does not prove dedicated-server safety; verify the actual target environment.
 - The Exo-Tech item sprites still need a proper approved solution. The source JAR's 16x16 Mars and Auric Tesla item icons are reference material only unless redistribution permission is confirmed.
 - The JAR inventory is recorded in `docs/source-jar-asset-inventory.md`; armor details are in `docs/source-armor-asset-inventory.md`; the latest extraction audit, selected animation identifiers, and implementation gaps are in `docs/roacw-reference-extraction-audit.md`.
 
@@ -33,14 +35,14 @@ The owner clarified: **use the JAR as a reference**. Treat it as the visual and 
 
 - Work only on `main`; fetch the latest branch head before each Git write.
 - Keep commits focused and buildable. Do not claim a whole category is finished because files are registered or copied.
+- **Write a separate change note for every meaningful code, asset, configuration, or gameplay change** under `docs/change-notes/`. Include date, exact files changed, why, reference-JAR paths or findings used, verification performed, and what remains unverified.
+- Update `PROGRESS.md`, `KNOWN_ISSUES.md`, and this note after meaningful changes.
 - Do not invent mappings, abilities, attacks, recipes, or boss behavior that have not been approved.
 - Do not overwrite the original Mars geometry, base texture, or glow mask already in the repository.
-- Update `PROGRESS.md`, `KNOWN_ISSUES.md`, and this note after meaningful changes.
-
 
 ## Latest source extraction checkpoint — 2026-12-21
 
-The supplied JAR was inspected and 550 resource files were extracted into the temporary local inspection area (245 JSON, 230 PNG, 35 .mcmeta, 40 OGG). The extracted source resources were not bulk-added to GitHub. The new audit at `docs/roacw-reference-extraction-audit.md` records the exact checked source paths, 12 weapon geometry names, spell/projectile texture groups, 22 animation JSON paths, and selected animation identifiers.
+The supplied JAR was inspected and 550 resource files were extracted into the temporary local inspection area (245 JSON, 230 PNG, 35 .mcmeta, 40 OGG). The extracted source resources were not bulk-added to GitHub. The audit at `docs/roacw-reference-extraction-audit.md` records the exact checked source paths, 12 weapon geometry names, spell/projectile texture groups, 22 animation JSON paths, and selected animation identifiers.
 
 Important implementation findings:
 - Mars armor's `idle` animation has no bone channels; connecting that identifier alone will not animate the armor.
