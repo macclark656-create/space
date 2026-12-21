@@ -77,3 +77,8 @@ Do not call the armor program finished until all remaining approved sets have th
 ## Auric Tesla runtime integration and visual follow-up — 2026-12-21
 
 The runtime bone adapter, renderer, material, and four item registrations are now present. The independent geometry remains a 13-bone/19-cube blockout and the 128×128 texture is a flat swatch/motif atlas; these are not final detailed armor art. Temporary inventory icons use vanilla golden armor sprites. The next armor task is visual detailing and client validation, not another registration pass. Full details and commits are in `docs/change-notes/2026-12-21-auric-tesla-runtime-integration.md`.
+
+
+## User screenshot target and required correction — 2026-12-20
+
+The central gold/brass Minecraft-style armor circled in the user's new screenshot is the target reference. It has a tall helmet crest, stepped brow/cheek plates, dark face recess with cyan eyes, layered gold/brass plates, dark joint gaps, and a pale cyan chest focal accent. Confirm exact set identity against the JAR before implementation. The previous generic geometry/texture pass was rejected and is not complete. Follow the detailed JAR rule and comparison workflow in `docs/reference-notes/2026-12-20-jar-rule-and-armor-reference-direction.md`.
