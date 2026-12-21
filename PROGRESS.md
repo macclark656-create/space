@@ -14,12 +14,14 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 ## Recent code maintenance
 
 - Fixed the Exo-Tech `exoArmor(...)` switch to explicitly reject `ArmorItem.Type.BODY`, resolving the non-exhaustive switch compile error found in CI run #106. Subsequent CI runs #107–#109 passed; latest known checkpoint is `61dd9ca02308755ff98d9d56ff917952d0ce8636`.
+- **2026-12-21, commit `feea121bfde5d8574c910ec9b85991a987e31e52`:** marked `ExoTechArmorItem.createGeoRenderer(...)` as `@OnlyIn(Dist.CLIENT)` and documented the intent to keep renderer construction on the physical client. This is a classloading-safety improvement only; dedicated-server startup, client startup, and in-game rendering remain unverified. Detailed note: `docs/change-notes/2026-12-21-exotech-client-renderer-boundary.md`.
 - The reference RoACW 1.2.4 JAR declares `All Rights Reserved`. Its bundled binary assets must not be copied into the repository or distributable build without rights-holder permission; continue using it as a local reference and create authorized replacements when needed.
 
 - Boss summon environment checks compare the dimension resource key by value rather than relying on object identity.
 - Armor set bonuses are reconciled on the server once per second as well as immediately on equipment changes, reducing repeated attribute lookups while still restoring transient bonuses after player data loads.
 - Added `scripts/validate_resources.py` and made CI run it. It checks packaged JSON syntax and duplicate keys, language-file values, recipe type IDs, local item-model texture references, imported Bedrock geometry structure and duplicate bone names, plus Mars base/glow PNG dimensions against the geometry texture dimensions. The expanded checks are included in the latest successful CI run #109.
 - Added `MODPACK_COMPATIBILITY.md` documenting the uploaded `create test 1.0.0` profile inventory and integration risks.
+
 ## Armor runtime integration — first asset package milestone
 
 - Added the original Mars armor Bedrock geometry to the actual Gradle resource tree at `src/main/resources/assets/ashenremnants/geo/armor/mars_armor.geo.json`.
@@ -55,17 +57,15 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 
 Do not label a feature complete merely because its registry entry, recipe JSON, or source class exists. Mark it **verified in-game** only after an actual game test.
 
-
 ## Owner handoff — 2026-12-21
 
 The owner asked to use the supplied RoACW 1.2.4 archive as the reference basis for all remaining armor, spell, weapon, and animation work, and will be away for a while. See `docs/RESUME_WHILE_AWAY.md` for the full ordered continuation checklist. The archive declares `All Rights Reserved`; do not bulk-copy or redistribute its remaining assets without rights-holder permission. Continue asset mapping, implementation against already-authorized repository resources, and build verification.
 
 Current Exo-Tech renderer inspection confirms:
 - `ExoTechArmorRenderer` returns no animation resource.
-- `ExoTechArmorItem` registers an idle controller that always returns `PlayState.STOP`.
+- The Exo-Tech item controller returns `PlayState.STOP`; source animation playback is not connected.
 - No glow-mask emissive pass exists.
-- The referenced equipped model has not been verified in-game.
-
+- The first-pass renderer has not been verified in-game.
 
 ## RoACW reference extraction audit — 2026-12-21
 
