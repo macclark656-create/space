@@ -36,6 +36,12 @@ public final class ExoTechArmorItem extends ArmorItem implements GeoItem {
         return this.cache;
     }
 
+    /**
+     * GeckoLib asks for the armor renderer on the physical client only.
+     * Keep the renderer construction inside a client-only method so dedicated-server
+     * startup does not need to resolve the client renderer class.
+     */
+    @OnlyIn(Dist.CLIENT)
     @Override
     public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
         consumer.accept(new GeoRenderProvider() {
