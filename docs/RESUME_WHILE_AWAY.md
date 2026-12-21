@@ -161,3 +161,7 @@ See `docs/change-notes/2026-12-21-armor-icons-and-exo-reference-sprites.md`. Aur
 ## JAR accessory icon update — 2026-12-21
 
 See `docs/change-notes/2026-12-21-jar-accessory-icon-reference-pass.md`. Added original redraw textures and item models for the four verified JAR Curios: Elemental Gauntlet, Elemental Quiver, Burst Sheath, High Ruler Shield. JAR registry and visual references were inspected; JAR sprite files were not redistributed. These are resource-only placeholders, not registered or functional inventory items. Next: run CI build and inspect icons in a client before any item registration.
+
+## Accessory icons now reference original JAR sprites — 2026-12-21
+
+The earlier local redraws for Elemental Gauntlet, Elemental Quiver, Burst Sheath, and High Ruler Shield were removed. Their item model JSONs now reference the exact GUI sprite assets inside RoACW (`roacw:item/elemental_gauntlet_gui`, `roacw:item/elemental_quiver_gui`, `roacw:item/burst_sheath_gui`, `roacw:item/high_ruler_shield_gui`). This follows the JAR rule while avoiding copying All Rights Reserved images into Ashen Remnants. RoACW must be installed at runtime. See `docs/change-notes/2026-12-21-jar-accessory-icon-reference-pass.md`. Build and client validation pending.
