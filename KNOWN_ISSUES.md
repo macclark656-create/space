@@ -199,3 +199,11 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 - The Exo Mechs Core model continues to reference `ashenremnants:item/exo_prism`.
 - No other item icons, armor icons, Auric Tesla icons/models, Exo-Tech assets, IDs, or recipes were changed.
 - CI build and in-game appearance require verification.
+
+
+## Exo Prism proportion refinement — 2026-12-21
+
+- Widened the Exo Prism sprite again from 36×52 to 40×52 pixels (25% wider than the original 32×52 upload), using nearest-neighbor scaling to keep pixel edges crisp and alpha transparency intact.
+- Exo Mechs Core continues to use the `ashenremnants:item/exo_prism` texture.
+- No other item icons, armor icons, Auric Tesla assets, Exo-Tech assets, registrations, or recipes were changed.
+- Build and in-game appearance still need verification.
