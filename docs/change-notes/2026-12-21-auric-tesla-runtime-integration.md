@@ -44,3 +44,5 @@ A visual inspection of the actual 128×128 PNG shows that the current texture is
 - Detail-pass targets: a more articulated helmet/crest, segmented shoulder plates, layered torso/chest focal structure, readable belt/back silhouette, separated thigh and boot armor, and a coherent emissive accent treatment. Keep the current geometry and texture as a preserved draft until the new independent art is reviewed.
 
 - The source archive also includes both caped and capeless Auric Tesla geometry variants. The current independent Ashen Remnants draft has no cape; confirm the intended presentation against the supplied visual reference before adding one. The source hierarchy includes additional helmet plume/mask, chest, shoulder, and boot segmentation that the current compact draft does not yet represent.
+
+- Localized the four pieces with the source-facing names Royal Helm, Cuirass, Cuisses, and Boots; the resource validator now checks all four localization keys. Registry IDs remain slot-oriented for the current Ashen Remnants implementation.
