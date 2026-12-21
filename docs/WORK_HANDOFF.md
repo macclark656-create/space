@@ -14,12 +14,12 @@ Working branch: `main` only
 
 ## Current repository checkpoint
 
-Latest repository checkpoint: `3ff63033b7788de15c28390714388fed99488e8c` (fixes the exhaustive `ArmorItem.Type` switch in `ModItems.java`).
+Latest repository checkpoint before the new handoff documentation: `61dd9ca02308755ff98d9d56ff917952d0ce8636`. The handoff documentation itself has since been updated on `main`.
 
 GitHub Actions history:
 - Run **#106** (commit `3093111cc622ee40bd1b06e26d1b82fb13777fdb`) failed at Java compilation because the `ArmorItem.Type` switch omitted `BODY`.
 - Fixed by adding an explicit unsupported `BODY` case in commit `3ff63033b7788de15c28390714388fed99488e8c`.
-- Build run **#107** (ID `50708673131`) was queued when this note was updated. Check its result before claiming the current commit builds.
+- GitHub Actions run **#109** completed successfully for `61dd9ca02308755ff98d9d56ff917952d0ce8636`; resource validation, Java 21 setup, Gradle JAR build, and artifact upload passed. This is build/package verification only, not in-game verification.
 
 ### Exo-Tech equipped armor renderer — first pass, not verified in-game
 
@@ -47,7 +47,7 @@ Renderer status:
 
 ## Immediate next actions
 
-1. Check GitHub Actions run #104 for commit `cbd1c0f8b19ea13892b485b82ee40b69aa4b5328`; inspect failed job logs if it fails.
+1. Start with `docs/RESUME_WHILE_AWAY.md` and fetch the latest `main` head before any edits.
 2. Resolve Java/NeoForge/GeckoLib 4.9.6 compile or runtime issues before adding more renderer features.
 3. Confirm client-only renderer registration does not cause dedicated-server classloading failures.
 4. Test all four armor slots on a player model in-game and correct alignment/visibility.
@@ -99,3 +99,16 @@ Keep these states distinct:
 - **Multiplayer verified**: tested with the intended 2–4 player setup.
 
 Never promote a feature to a stronger state without the corresponding evidence.
+
+
+## Latest owner handoff
+
+The owner explicitly asked to use the supplied RoACW 1.2.4 archive as the basis for all remaining armor, spell, weapon, and animation integration, and said they will be away for a while. The detailed continuation checklist is in `docs/RESUME_WHILE_AWAY.md`.
+
+The JAR declares `All Rights Reserved`. The request is recorded, but does not itself establish rights-holder permission to redistribute the archive's assets. Do not bulk-copy geometry, textures, icons, animations, sounds, or other protected resources without that permission. Continue mapping the source files, using assets already present/authorized in the repository, and implementing compatible registration/rendering/gameplay code.
+
+Fresh renderer inspection:
+- `ExoTechArmorRenderer.getAnimationResource(...)` returns `null`.
+- The Exo-Tech item controller returns `PlayState.STOP`; source animation playback is not connected.
+- Glow-mask emissive rendering is not implemented.
+- The first-pass renderer has not been verified in-game.
