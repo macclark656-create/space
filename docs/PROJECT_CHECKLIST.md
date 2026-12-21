@@ -14,7 +14,7 @@ This checklist tracks implementation separately from compilation and in-game ver
 - [x] User approved the source geometry as-is.
 - [x] User approved the source textures as-is.
 - [ ] Audit source-to-working-copy mappings and record provenance for every reused asset.
-- [x] Resource validation is included in CI.
+- [x] Resource validation is included in CI, including Bedrock geometry structure and imported Mars texture-dimension checks.
 - [ ] Verify clean client and dedicated-server startup in the target environment.
 
 ## 2. Armor sets
