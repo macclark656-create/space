@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "VAV",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "V": {
+      "item": "ashenremnants:void_thread"
+    },
+    "A": {
+      "item": "minecraft:clock"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:statis_curse",
+    "count": 1
+  }
+}
