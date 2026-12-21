@@ -104,3 +104,6 @@ The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implemen
 ## Auric Tesla art quality note — 2026-12-21
 
 The runtime hookup exists, but a direct visual inspection of the existing 128×128 PNG shows a flat color-swatch/geometric-motif atlas rather than finished armor texturing. The 13-bone/19-cube geometry is also a compact draft. Continue with a dedicated detail pass against an approved reference before considering Auric Tesla's visuals complete. The current renderer hookup is not in-game verified.
+
+
+Reference comparison: the JAR's Auric Tesla geometry is 41 bones/74 cubes at 256×256; the current independent draft is 13 bones/19 cubes at 128×128. Visual-detail pass should add original articulated armor forms and an independently painted gold/brass, charcoal, red/orange, and restrained cool-highlight palette. Do not copy protected source geometry or texture files.
