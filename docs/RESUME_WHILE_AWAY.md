@@ -126,3 +126,11 @@ Reference comparison: the JAR's Auric Tesla geometry is 41 bones/74 cubes at 256
 - Corrected the first Exo-Tech attribute condition to `if` in commit `776f3e841c4ca061934b915c99cabb51219f9d83`.
 - Change note: `docs/change-notes/2026-12-21-ci-conditional-fix.md`.
 - Recheck the workflow triggered by this commit. Compilation/package success is not yet verified.
+
+## Owner visual quality direction — 2026-12-21
+
+- Treat Auric Tesla and Exo-Tech as a quality-focused armor milestone: the owner wants detailed, polished, reference-faithful results they can be proud of, not placeholder-looking models or a renderer-only implementation.
+- Build Auric Tesla from the existing GitHub geometry/texture and replace its four temporary golden-armor inventory icons with correct individual art. Compare Exo-Tech's actual equipped appearance to the detailed reference and fix gaps in model, texture, alignment, icons, glow, and animation.
+- Check helmet, chestplate, leggings, and boots individually in inventory and equipped, including front/side/back and full-set appearance. Do not treat a successful build as visual verification.
+- Use the JAR as a reference, but do not redistribute its protected PNGs without authorization; author original matching item art if permission is not established.
+- Full acceptance criteria: `docs/change-notes/2026-12-21-armor-pride-quality-target.md`.
