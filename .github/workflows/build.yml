@@ -3,7 +3,7 @@ name: Build mod JAR
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'feature/source-armor-integration']
 
 permissions:
   contents: read
@@ -25,6 +25,9 @@ jobs:
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.10.2'
+
+      - name: Extract source armor inventory icons
+        run: python scripts/extract_source_armor_icons.py
 
       - name: Generate Arsenal resources
         run: gradle generateArsenalIcons generateArsenalTextures --no-daemon
