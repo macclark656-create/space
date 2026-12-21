@@ -36,7 +36,7 @@ public final class ModArmorMaterials {
     public static final Holder<ArmorMaterial> ARSENAL_T1 = ARMOR_MATERIALS.register("arsenal_t1", () ->
             new ArmorMaterial(defense(3, 8, 6, 3), 18, SoundEvents.ARMOR_EQUIP_CHAIN,
                     () -> Ingredient.EMPTY,
-                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "arsenal_t1"))),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.withDefaultNamespace("iron"))),
                     0.0F, 0.0F));
 
     private static EnumMap<ArmorItem.Type, Integer> defense(int boots, int chest, int legs, int helmet) {
