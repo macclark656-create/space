@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " V ",
+    "EAE",
+    " V "
+  ],
+  "key": {
+    "V": {
+      "item": "ashenremnants:void_thread"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:eldritch_soul_artifact",
+    "count": 1
+  }
+}
