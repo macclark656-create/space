@@ -53,3 +53,13 @@ Continue implementing the remaining armor sets, spell visuals/animations, and Ac
 - Record exact commit SHAs and CI run IDs/conclusions. Distinguish resource validation, build/package, client startup, dedicated-server startup, in-game rendering, and multiplayer verification.
 - Re-check live source and CI before resuming after a pause; do not rely on stale notes where current code disagrees.
 - Never mark a feature complete merely because it has a registry entry or resource file.
+
+
+## Latest accessory milestone — 2026-12-20
+
+- Added 14 JAR-identified non-weapon accessories as original Ashen Remnants implementations: five Affinity Rings, Alchemical Decanter, Auric Codex, Earthen Paladin Oath, Eldritch Soul Artifact, Ethereal Talisman, Evasion Scarf, Nightmare Tome, Statis Curse, and Wings of Rebirth.
+- Registered them in the creative tab, gave them passive attribute modifiers, localized names, item model JSONs, and shaped crafting recipes.
+- Their current item models use vanilla textures as temporary stand-ins. Custom art, wearable 3D renderers, slot validation, balance, and in-game testing remain outstanding.
+- Excluded Burst Sheath, Elemental Gauntlet, Elemental Quiver, and High Ruler Shield because they are weapon/shield-associated.
+- See `docs/change-notes/2026-12-20-roacw-accessories.md`; `PROGRESS.md` and `KNOWN_ISSUES.md` were refreshed.
+- Do not call this milestone build-verified until the latest GitHub Actions run completes successfully. Then test crafting, Accessories slot compatibility, and modifier equip/unequip behavior in a running game.
