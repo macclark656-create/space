@@ -138,3 +138,7 @@ The existing owner-provided Geo model now has layered helmet, cuirass, shoulder,
 ## Reference fidelity and scope guard — 2026-12-20
 
 The prior Auric Tesla visual pass did not match the user-provided circled armor reference and must not be treated as complete. Inspect current repository state before rollback/rework. Do not touch Exo-Tech 3D model, Geo, armor texture, renderer, or animation. Only four Exo-Tech inventory icons are in scope. Follow the JAR-first verification and rights rules in `docs/reference-notes/2026-12-20-jar-rule-and-armor-reference-direction.md`.
+
+## Inventory icon repair — 2026-12-21
+
+A broad non-weapon inventory icon redraw is committed. The 16x16 sprites are original interpretations of the JAR reference designs; confirm their appearance in a running client at normal GUI scale and at enlarged inventory scale. Exo Prism texture is based on the user-supplied image; it is not in the creative tab. Only one plating item is registered: `exo_plating`, displayed as Dubious Plating. Verify the Create pressing recipe in-game. Exo-Tech 3D armor assets remain untouched. Current icon asset presence does not prove the icons render correctly in-game.
