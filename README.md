@@ -7,7 +7,7 @@ The supplied reference JAR, screenshots, and videos are the design and behavior 
 ## Approved scope
 
 - Eight encounters: Desert Scourge; Calamitas Clone; The Leviathan + Anahita (one combined encounter); Providence; Devourer of Gods; Yharon; Exo Mechs; Supreme Witch, Calamitas.
-- Seven armor sets: Catastrophe, Cataclysm, Auric Tesla, Demonshade, Exo-Tech, Ashen Plate, and Voidweave.
+- Five active armor sets: Catastrophe, Cataclysm, Auric Tesla, Demonshade, and Exo-Tech. Ashen Plate and Voidweave were removed after checking the supplied reference JAR; neither has matching source armor resources.
 - Unique summoning item per boss; bosses spawn in the world without special arenas.
 - Detailed Minecraft-style 3D models, recognizable source silhouettes, distinct attacks and effects, and 2–4 player multiplayer support.
 - Create automation and Exo Mechs progression gating for Exo-Tech; retain the specified Iron's Spells integration.
@@ -16,8 +16,8 @@ See [Issue #3](https://github.com/macclark656-create/space/issues/3) and `PROJEC
 
 ## Current foundation
 
-- Ashen Plate and Voidweave armor sets with attribute modifiers and set bonuses.
 - Four Exo-Tech armor items, Create mechanical-crafting recipes, Exo Mechs Core item, and an Iron's Spells Exo Discharge spell.
+- Auric Tesla has four registered armor items, a material, a GeckoLib renderer, and an independently authored 3D geometry/texture. Its survival recipes, repair ingredient, final inventory art, and in-game rendering checks remain outstanding.
 - Server-side Exo-Tech passive effects currently exist: visor night vision, cuirass resistance, greaves jump boost, and treads slow falling.
 - Boss progression enum, persistent progression data, generic summon-item foundation, and debug command.
 - Resource validation for JSON syntax, duplicate keys, language entries, recipe type IDs, and local item-model texture references.
