@@ -35,7 +35,7 @@ def png_size(path: Path):
     try:
         with path.open("rb") as stream:
             header = stream.read(24)
-        if len(header) != 24 or header[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or header[12:16] != b"IHDR":
+        if len(header) != 24 or header[:8] != bytes.fromhex("89504e470d0a1a0a") or header[12:16] != b"IHDR":
             raise ValueError("not a valid PNG header")
         return struct.unpack(">II", header[16:24])
     except (OSError, ValueError, struct.error) as exc:
