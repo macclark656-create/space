@@ -14,6 +14,8 @@ public final class ExoTechArmorRenderer extends GeoArmorRenderer<ExoTechArmorIte
                     "ashenremnants", "geo/armor/mars_armor.geo.json");
             private final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
                     "ashenremnants", "textures/armor/mars_armor.png");
+            private final ResourceLocation animation = ResourceLocation.fromNamespaceAndPath(
+                    "ashenremnants", "animations/mars_armor.animation.json");
 
             @Override
             public ResourceLocation getModelResource(ExoTechArmorItem animatable) {
@@ -27,11 +29,11 @@ public final class ExoTechArmorRenderer extends GeoArmorRenderer<ExoTechArmorIte
 
             @Override
             public ResourceLocation getAnimationResource(ExoTechArmorItem animatable) {
-                return null;
+                return animation;
             }
         });
-        // GeckoLib 4's layer resolves the sibling *_glowmask.png texture and renders
-        // only its marked pixels at full brightness. Keep the source mask separate.
+        // GeckoLib resolves the sibling *_glowmask.png texture and renders its
+        // marked pixels at full brightness. Keep the original mask separate.
         this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 }
