@@ -184,3 +184,8 @@ Current Exo-Tech renderer inspection confirms:
 - Inspect each piece (helmet, chestplate, leggings, boots) both in inventory and equipped; review front/side/back silhouettes and the full set together. Build success alone is not visual verification.
 - The reference JAR declares All Rights Reserved: use it to identify/understand source art, but do not redistribute its protected PNGs without authorization; create original matching item art if permission is not established.
 - Detailed acceptance criteria: `docs/change-notes/2026-12-21-armor-pride-quality-target.md`.
+
+
+## Auric Tesla Geo/texture refinement — 2026-12-20
+
+The existing owner-provided Geo model now has layered helmet, cuirass, shoulder, arm, knee, shin, and boot details. Its flat 128×128 swatch atlas was replaced with original gold/brass and cyan-enamel pixel art. Blockbench source and runtime copies were both updated. Build and in-game rendering remain unverified. See `docs/change-notes/2026-12-20-auric-tesla-geo-texture-refinement.md`.

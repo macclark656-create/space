@@ -134,3 +134,13 @@ Reference comparison: the JAR's Auric Tesla geometry is 41 bones/74 cubes at 256
 - Check helmet, chestplate, leggings, and boots individually in inventory and equipped, including front/side/back and full-set appearance. Do not treat a successful build as visual verification.
 - Use the JAR as a reference, but do not redistribute its protected PNGs without authorization; author original matching item art if permission is not established.
 - Full acceptance criteria: `docs/change-notes/2026-12-21-armor-pride-quality-target.md`.
+
+
+## Auric Tesla Geo/texture refinement — 2026-12-20
+
+The existing owner-provided Geo model now has layered helmet, cuirass, shoulder, arm, knee, shin, and boot details. Its flat 128×128 swatch atlas was replaced with original gold/brass and cyan-enamel pixel art. Blockbench source and runtime copies were both updated. Build and in-game rendering remain unverified. See `docs/change-notes/2026-12-20-auric-tesla-geo-texture-refinement.md`.
+
+
+## Owner priority clarification — 2026-12-20
+
+Armor model and texture work is first priority. Improve the supplied Geo/texture assets directly, then improve the safe non-weapon inventory icons visible in the owner's screenshot. Safe spell visuals follow after armor and item presentation. Accessories remain paused.

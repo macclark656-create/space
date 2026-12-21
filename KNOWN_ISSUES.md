@@ -128,3 +128,8 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 - Auric Tesla's existing GitHub geometry and texture must be used as the starting point; its four temporary golden-armor inventory icons need individual replacements. Exo-Tech needs an actual comparison against its detailed reference, with model/texture/alignment/icon/glow/animation issues corrected.
 - Inspect all four pieces in inventory and equipped, from front/side/back and as a complete set. Do not claim visual completion without in-game evidence.
 - JAR PNGs are not to be redistributed without rights-holder permission; make original equivalent item art if permission is not established. See `docs/change-notes/2026-12-21-armor-pride-quality-target.md`.
+
+
+## Auric Tesla Geo/texture refinement — 2026-12-20
+
+The existing owner-provided Geo model now has layered helmet, cuirass, shoulder, arm, knee, shin, and boot details. Its flat 128×128 swatch atlas was replaced with original gold/brass and cyan-enamel pixel art. Blockbench source and runtime copies were both updated. Build and in-game rendering remain unverified. See `docs/change-notes/2026-12-20-auric-tesla-geo-texture-refinement.md`.
