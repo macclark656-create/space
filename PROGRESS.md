@@ -34,7 +34,7 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 
 | Area | Current state |
 |---|---|
-| Exo-Tech detailed custom 3D equipped model | First-pass GeckoLib renderer integration added against the Mars source model; build and in-game rendering still unverified |
+| Exo-Tech detailed custom 3D equipped model | First-pass GeckoLib renderer uses Mars geometry; emissive glow layer attached; build and in-game rendering still unverified |
 | Reference-matched Exo-Tech textures and inventory art | Existing assets are tiny/basic and need replacement |
 | Four distinct player-facing Exo-Tech piece abilities | First implementation added as passive per-piece effects (night vision, resistance, jump boost, slow falling); requires in-game balance/UX verification and may be refined |
 | Exo-Tech progression gate | Partially implemented: all four Create recipes require `ashenremnants:exo_mechs_core`; item registration and name are present, but the Exo Mechs boss does not yet exist to drop it |
@@ -64,7 +64,7 @@ The owner asked to use the supplied RoACW 1.2.4 archive as the reference basis f
 Current Exo-Tech renderer inspection confirms:
 - `ExoTechArmorRenderer` returns no animation resource.
 - The Exo-Tech item controller returns `PlayState.STOP`; source animation playback is not connected.
-- No glow-mask emissive pass exists.
+- The renderer now attaches `AutoGlowingGeoLayer`; its in-game result is not yet verified.
 - The first-pass renderer has not been verified in-game.
 
 ## RoACW reference extraction audit — 2026-12-21
