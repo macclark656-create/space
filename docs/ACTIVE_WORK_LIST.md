@@ -79,7 +79,7 @@ See `docs/ARMOR_COMPLETION_AUDIT.md` for the current repository/source inventory
 
 ## Next implementation task
 
-Start with the Exo-Tech equipped-rendering and animation validation path, then move to Auric Tesla as the next new armor set. Keep the work incremental, original, and verifiable.
+Start with Exo-Tech equipped-rendering and animation validation, then finish Auric Tesla's detailed independent model/texture pass and validate its connected renderer. Keep Demonshade deferred until explicitly resumed; implement Catastrophe and Cataclysm only after confirming their approved references. Keep the work incremental, original, and verifiable.
 
 
 ## Auric Tesla preflight result — 2026-12-21
