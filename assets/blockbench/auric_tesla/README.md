@@ -7,3 +7,9 @@ This is the first one-at-a-time armor model task for Ashen Remnants.
 - Visual reference checked against the Auric Tesla armor entries in the user-provided RoACW 1.2.4 archive.
 
 **Status:** model/texture staging draft only. It is not wired into the Minecraft runtime renderer yet, and it has not been verified in-game. The geometry and UV layout need a Blockbench visual pass before runtime integration.
+
+## Runtime integration preflight — 2026-12-21
+
+The geometry currently has 13 bones, with six top-level body-part bones named `head`, `body`, `rightArm`, `leftArm`, `rightLeg`, and `leftLeg`. The existing Exo-Tech GeckoLib armor renderer's Mars geometry uses `bipedHead`, `bipedBody`, `bipedRightArm`, `bipedLeftArm`, `bipedRightLeg`, and `bipedLeftLeg` roots and corresponding armor bones. Do not wire this draft directly into that renderer pattern without a compatibility pass. Preserve the visible armor design and 128×128 texture while checking bone names, pivots, and per-slot geometry in Blockbench. The source JAR's Auric Tesla idle animation has no bone channels and is not a visible animation.
+
+See `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md` for the source/project checks and decision.
