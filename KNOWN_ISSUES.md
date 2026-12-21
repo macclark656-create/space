@@ -33,6 +33,6 @@ Status cross-checked against `PROGRESS.md` and the source tree notes on 2026-12-
 
 - `deps.tsv` and `scripts/fetch-deps.sh` provide pinned compile-time jars, and `build.gradle` currently declares them with `compileOnly`. Confirm the correct development/runtime arrangement before relying on local game launches.
 - Create and Accessories are declared as required mod dependencies in `META-INF/neoforge.mods.toml`; optional-compatibility behavior still needs review against the requirement to preserve compatibility without making optional integrations mandatory.
-- CI build run #50 passed, including resource validation and JAR artifact upload. No successful in-game or multiplayer test is recorded.
+- CI build run #50 passed, including the original resource validation and JAR artifact upload. The expanded geometry/bone/PNG-dimension checks were added afterward and are awaiting their first CI result. No successful in-game or multiplayer test is recorded.
 - Automated gameplay tests are absent.
 - The repository contains `Create-Cosmonautics-main.zip` at its root; review whether it is still needed before removing it.
