@@ -17,19 +17,7 @@ public final class ModArmorMaterials {
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
             DeferredRegister.create(Registries.ARMOR_MATERIAL, AshenRemnants.MODID);
 
-    // helmet, chestplate, leggings, boots
-    public static final Holder<ArmorMaterial> ASHEN_PLATE = ARMOR_MATERIALS.register("ashen_plate", () ->
-            new ArmorMaterial(defense(3, 7, 6, 3), 12, SoundEvents.ARMOR_EQUIP_IRON,
-                    () -> Ingredient.of(ModItems.ASH_INGOT.get()),
-                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "ashen_plate"))),
-                    2.0F, 0.05F));
-
-    public static final Holder<ArmorMaterial> VOIDWEAVE = ARMOR_MATERIALS.register("voidweave", () ->
-            new ArmorMaterial(defense(1, 4, 3, 1), 25, SoundEvents.ARMOR_EQUIP_LEATHER,
-                    () -> Ingredient.of(ModItems.VOID_THREAD.get()),
-                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "voidweave"))),
-                    0.0F, 0.0F));
-
+    // Exo-Tech: Create-manufactured, top-tier defense, caster/skirmisher hybrid
     // Exo-Tech: Create-manufactured, top-tier defense, caster/skirmisher hybrid
     public static final Holder<ArmorMaterial> EXO_TECH = ARMOR_MATERIALS.register("exo_tech", () ->
             new ArmorMaterial(defense(4, 9, 7, 4), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
