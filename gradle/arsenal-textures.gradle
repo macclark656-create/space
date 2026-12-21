@@ -38,9 +38,9 @@ tasks.register('generateArsenalIcons') {
             visor: [
                 '................','.....eeeeee.....','....esssssss....','...essssssssd...','...essssssssd...','...daaaaasssd...','...dgggassssd...','...dsssssdsdd...','...dsssssdsd....','....dssssd......','.....dddd.......','................','................','................','................','................'],
             cloak: [
-                '................','......dddd......','.....esssse.....','...eesssssee....','..esssaaassse...','..ssssaagassd...','..dssssassssd...','...dsssssssd....','...dsssssssd....','...dsssssssd....','..dsssssssssd...','..dsssssssssd...','.dssessssesssd..','.dddddddddddddd..','................','................'],
+                '................','......dddd......','.....esssse.....','...eesssssee....','..esssaaassse...','..ssssaagassd...','..dssssassssd...','...dsssssssd....','...dsssssssd....','...dsssssssd....','..dsssssssssd...','..dsssssssssd...','.dssessssesssd..','.ddddddddddddd..','................','................'],
             pants: [
-                '................','................','...eeeeeeeeee...','...saaaaaaaa s..'.replace(' ', 's'),'...dssssssssd...','...dssssssssd...','...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dddd ddddd..'.replace(' ', 'd'),'................','................','................'],
+                '................','................','...eeeeeeeeee...','...saaaaaaaa s..'.replace(' ', 's'),'...dssssssssd...','...dssssssssd...','...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dddd..dddd...','................','................','................'],
             boots: [
                 '................','................','................','................','...eeee..eeee...','...ssss..ssss...','...ssss..ssss...','...aaaa..aaaa...','...ssss..ssss...','...ssss..ssss...','..sssss..sssss..','.essssd..essssd.','.sssssd..sssssd.','.dddddd..dddddd.','................','................']
         ]
