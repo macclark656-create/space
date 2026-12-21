@@ -7,6 +7,7 @@ import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import com.ashenremnants.item.AttributeAccessoryItem;
 import com.ashenremnants.item.AttributeAccessoryItem.Mod;
 import com.ashenremnants.item.EmberfangRapierItem;
+import com.ashenremnants.item.ExoTechArmorItem;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -59,10 +60,10 @@ public final class ModItems {
     public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_EXO_CIRCUIT =
             ITEMS.register("incomplete_exo_circuit", () -> new SequencedAssemblyItem(new Item.Properties()));
 
-    public static final DeferredItem<ArmorItem> EXO_TECH_HELMET = tab(armor("exo_tech_helmet", ModArmorMaterials.EXO_TECH, ArmorItem.Type.HELMET, 45));
-    public static final DeferredItem<ArmorItem> EXO_TECH_CHESTPLATE = tab(armor("exo_tech_chestplate", ModArmorMaterials.EXO_TECH, ArmorItem.Type.CHESTPLATE, 45));
-    public static final DeferredItem<ArmorItem> EXO_TECH_LEGGINGS = tab(armor("exo_tech_leggings", ModArmorMaterials.EXO_TECH, ArmorItem.Type.LEGGINGS, 45));
-    public static final DeferredItem<ArmorItem> EXO_TECH_BOOTS = tab(armor("exo_tech_boots", ModArmorMaterials.EXO_TECH, ArmorItem.Type.BOOTS, 45));
+    public static final DeferredItem<ArmorItem> EXO_TECH_HELMET = tab(exoArmor(ArmorItem.Type.HELMET, 45));
+    public static final DeferredItem<ArmorItem> EXO_TECH_CHESTPLATE = tab(exoArmor(ArmorItem.Type.CHESTPLATE, 45));
+    public static final DeferredItem<ArmorItem> EXO_TECH_LEGGINGS = tab(exoArmor(ArmorItem.Type.LEGGINGS, 45));
+    public static final DeferredItem<ArmorItem> EXO_TECH_BOOTS = tab(exoArmor(ArmorItem.Type.BOOTS, 45));
 
     // ---- weapons ----
     public static final DeferredItem<EmberfangRapierItem> EMBERFANG_RAPIER =
@@ -109,7 +110,7 @@ public final class ModItems {
                     })
                     .build());
 
-    private static DeferredItem<ArmorItem> armor(String name, net.minecraft.core.Holder<ArmorMaterial> mat, ArmorItem.Type type, int durabilityMult) {
+    private static DeferredItem<ExoTechArmorItem> exoArmor(ArmorItem.Type type, int durabilityMult) {\n        String name = switch (type) {\n            case HELMET -> "exo_tech_helmet";\n            case CHESTPLATE -> "exo_tech_chestplate";\n            case LEGGINGS -> "exo_tech_leggings";\n            case BOOTS -> "exo_tech_boots";\n        };\n        return ITEMS.register(name, () -> new ExoTechArmorItem(ModArmorMaterials.EXO_TECH, type,\n                new Item.Properties().durability(type.getDurability(durabilityMult))));\n    }\n\n    private static DeferredItem<ArmorItem> armor(String name, net.minecraft.core.Holder<ArmorMaterial> mat, ArmorItem.Type type, int durabilityMult) {
         return ITEMS.register(name, () -> new ArmorItem(mat, type, new Item.Properties().durability(type.getDurability(durabilityMult))));
     }
 
