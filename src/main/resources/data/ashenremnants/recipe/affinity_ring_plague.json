@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "VAV",
+    " F "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:gold_ingot"
+    },
+    "F": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "V": {
+      "item": "ashenremnants:void_thread"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:affinity_ring_plague",
+    "count": 1
+  }
+}
