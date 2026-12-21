@@ -1,6 +1,6 @@
 # Ashen Remnants — implementation status
 
-Last checked: 2026-12-21. This file distinguishes source presence, CI compilation, and actual in-game verification.
+Last checked: 2026-12-20 (freshness pass after Exo-Tech animation and accessory tooltip commits). This file distinguishes source presence, CI compilation, and actual in-game verification.
 
 ## Verified repository state
 
@@ -15,7 +15,7 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 
 - Fixed the Exo-Tech `exoArmor(...)` switch to explicitly reject `ArmorItem.Type.BODY`, resolving the non-exhaustive switch compile error found in CI run #106. Subsequent CI runs #107–#109 passed; latest known checkpoint is `61dd9ca02308755ff98d9d56ff917952d0ce8636`.
 - **2026-12-21, commit `feea121bfde5d8574c910ec9b85991a987e31e52`:** marked `ExoTechArmorItem.createGeoRenderer(...)` as `@OnlyIn(Dist.CLIENT)` and documented the intent to keep renderer construction on the physical client. This is a classloading-safety improvement only; dedicated-server startup, client startup, and in-game rendering remain unverified. Detailed note: `docs/change-notes/2026-12-21-exotech-client-renderer-boundary.md`.
-- The reference RoACW 1.2.4 JAR declares `All Rights Reserved`. Its bundled binary assets must not be copied into the repository or distributable build without rights-holder permission; continue using it as a local reference and create authorized replacements when needed.
+- The reference RoACW 1.2.4 JAR declares `All Rights Reserved`. Its bundled binary assets must not be copied into the repository or distributable build without rights-holder permission; use it as local reference only and create original/authorized replacements.
 
 - Boss summon environment checks compare the dimension resource key by value rather than relying on object identity.
 - Armor set bonuses are reconciled on the server once per second as well as immediately on equipment changes, reducing repeated attribute lookups while still restoring transient bonuses after player data loads.
@@ -27,14 +27,14 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 - Added the original Mars armor Bedrock geometry to the actual Gradle resource tree at `src/main/resources/assets/ashenremnants/geo/armor/mars_armor.geo.json`.
 - Added byte-for-byte source copies of `mars_armor.png` and `mars_armor_glowmask.png` to `src/main/resources/assets/ashenremnants/textures/armor/`. Their Git blob SHAs match the original source files, confirming exact copies. The earlier root-level `assets/ashenremnants/` archive copies are not relied on for runtime packaging.
 - The geometry and both textures are now in `src/main/resources`, so Gradle can package them as mod resources. This does **not** mean the model is rendered by the game yet.
-- GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. A first-pass GeckoLib-backed Exo-Tech armor item/renderer integration has since been added (`ExoTechArmorItem.java`, `ExoTechArmorRenderer.java`, and the Exo-Tech registrations in `ModItems.java`). It is not yet build-verified or in-game verified; confirm the current CI run and exact GeckoLib 4.9.6 API compatibility before treating it as complete. The glow-mask emissive pass and source animation hookup remain unfinished.
+- GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. The Exo-Tech renderer now references the Mars geometry, base texture, separate glow-mask layer, and a newly authored idle animation. The item controller is connected to that animation. The latest changes are committed, but their CI build and in-game rendering remain unverified.
 - The new resource validator now guards the imported geometry and texture dimensions against accidental corruption. Next: confirm the source-model-to-armor-item mapping, implement a client-side GeoArmorRenderer with a verified GeckoLib 4.9.6 API, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
 
 ## Remaining work — not complete
 
 | Area | Current state |
 |---|---|
-| Exo-Tech detailed custom 3D equipped model | First-pass GeckoLib renderer uses Mars geometry; emissive glow layer attached; build and in-game rendering still unverified |
+| Exo-Tech detailed custom 3D equipped model | GeckoLib renderer uses Mars geometry; glow-mask layer and original idle animation are connected; build and in-game rendering still unverified |
 | Reference-matched Exo-Tech textures and inventory art | Existing assets are tiny/basic and need replacement |
 | Four distinct player-facing Exo-Tech piece abilities | First implementation added as passive per-piece effects (night vision, resistance, jump boost, slow falling); requires in-game balance/UX verification and may be refined |
 | Exo-Tech progression gate | Partially implemented: all four Create recipes require `ashenremnants:exo_mechs_core`; item registration and name are present, but the Exo Mechs boss does not yet exist to drop it |
@@ -75,3 +75,13 @@ Current Exo-Tech renderer inspection confirms:
 - Important animation finding: the source Mars armor animation JSON contains an `idle` entry with no bone channels. The current Exo-Tech controller is still STOP/no-op, so no visible armor animation can be claimed.
 - Current spell code includes Exo Discharge registration and radial lightning behavior, but survival acquisition remains unfinished. No source spell geometry is connected to an Ashen Remnants projectile renderer yet.
 - No new armor/weapon/spell runtime feature is marked complete by this audit. The next code milestone is to resolve Exo-Tech client-safe renderer lifecycle and glow-mask rendering, then map Auric Tesla and individual weapon/spell assets to approved implementations.
+
+
+## Freshness checkpoint — 2026-12-20
+
+- Commits `230f7819ca3ce368d8a37fe37bc29a9f2461cdf8`, `d5fce44cf0f4f7a7e275b1dcb515f88bbdf929f5`, and `bc2002945c6d33866406476be295c40b294d64bc` add and connect an original Exo-Tech idle animation. It uses the existing Mars geometry's `antennaLeft`, `antennaRight`, and `core` bones. This is authored motion, not animation copied from the reference JAR.
+- Commits `4c7b9637230a56ad5d5f669f9a80d6eb8df48649` and `c99abe6b5ff071e7e53a5a41c5cfbceb31d7eb9a` add localized Accessories-slot and effect-count tooltips to the four attribute accessory items. Their attribute values and slot behavior were not changed.
+- Change notes: `docs/change-notes/2026-12-20-exotech-idle-animation.md` and `docs/change-notes/2026-12-20-accessory-tooltip-and-freshness.md`.
+- The reference Auric Tesla animation file was inspected and contains only an empty looping idle entry. It has no bone channels, so it does not provide usable movement as-is. Auric Tesla's model is not yet integrated into this repository.
+- CI runs triggered by the recent pushes were queued/in progress at the time of this update. Do not mark these changes build-passed until the relevant run completes successfully.
+- Freshness policy: update this file and `KNOWN_ISSUES.md` when implementation or verification changes; add a dated change note for each meaningful code/asset/config/gameplay change; record exact commit and CI status; keep in-game and dedicated-server verification separate from compilation.
