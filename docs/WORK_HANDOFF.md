@@ -1,6 +1,6 @@
 # Ashen Remnants — Work Handoff
 
-Last updated: 2026-12-20  
+Last updated: 2026-12-21  
 Repository: https://github.com/macclark656-create/space  
 Working branch: `main` only
 
@@ -14,13 +14,12 @@ Working branch: `main` only
 
 ## Current repository checkpoint
 
-Latest known renderer checkpoint: `cbd1c0f8b19ea13892b485b82ee40b69aa4b5328`.
+Latest repository checkpoint: `3ff63033b7788de15c28390714388fed99488e8c` (fixes the exhaustive `ArmorItem.Type` switch in `ModItems.java`).
 
-A GitHub Actions build for this commit was found:
-- Workflow: **Build mod JAR**
-- Run: **#104** (ID `50704879848`)
-- At handoff time: `in_progress`
-- Do not claim this commit builds until the run concludes successfully.
+GitHub Actions history:
+- Run **#106** (commit `3093111cc622ee40bd1b06e26d1b82fb13777fdb`) failed at Java compilation because the `ArmorItem.Type` switch omitted `BODY`.
+- Fixed by adding an explicit unsupported `BODY` case in commit `3ff63033b7788de15c28390714388fed99488e8c`.
+- Build run **#107** (ID `50708673131`) was queued when this note was updated. Check its result before claiming the current commit builds.
 
 ### Exo-Tech equipped armor renderer — first pass, not verified in-game
 
@@ -36,7 +35,7 @@ Current renderer references the Mars source geometry and base texture:
 - `ashenremnants:geo/armor/mars_armor.geo.json`
 - `ashenremnants:textures/armor/mars_armor.png`
 
-The four Exo-Tech registry fields are typed as `DeferredItem<ExoTechArmorItem>` and use the `exoArmor(...)` helper. The current `ModItems.java` was fetched directly from `main` during this handoff and its helper is ordinary Java source with actual line breaks; no literal escaped-newline corruption was present in the fetched file.
+The four Exo-Tech registry fields are typed as `DeferredItem<ExoTechArmorItem>` and use the `exoArmor(...)` helper. The helper now handles all `ArmorItem.Type` enum values; `BODY` is explicitly rejected because Exo-Tech only defines helmet, chestplate, leggings, and boots.
 
 Renderer status:
 - GeckoLib-backed armor renderer/item integration has been added in the latest commits.
@@ -64,6 +63,12 @@ Renderer status:
 - Exo-Tech is the current priority. Each armor piece needs a distinct ability. Create automation is intended for every Exo-Tech piece. Exo Mechs Core is the progression gate; Exo Discharge needs a survival acquisition path.
 - Do not invent unapproved content or assume a source model maps to an armor set without evidence/approval.
 - Tesla and Demonshade references and the user's supplied project instructions must be followed when those sets are implemented.
+
+## Additional user verification notes
+
+- User reports six source armor models, all 12 weapon models, and the spell/projectile test pack import correctly in Blockbench using geometry first and matching texture second. This verifies Blockbench import only, not runtime rendering, emissive behavior, animation playback, or gameplay.
+- Demonshade draft 03 exists but is not approved or Blockbench-tested; its supplied sprite remains the visual source of truth. Previous bear-like draft was rejected.
+- User reports the six tested armor models should retain their original geometry, pivots, and UVs. Keep glow masks separate from base textures.
 
 ## Source asset facts
 
