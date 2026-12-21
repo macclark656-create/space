@@ -36,6 +36,10 @@ public final class ModItems {
     }
 
     // ---- materials ----
+    public static final DeferredItem<Item> EXO_PRISM = tab(ITEMS.registerSimpleItem("exo_prism"));
+    public static final DeferredItem<Item> DUBIOUS_PLATING = tab(ITEMS.registerSimpleItem("dubious_plating"));
+    public static final DeferredItem<Item> MYSTERIOUS_CIRCUITRY = tab(ITEMS.registerSimpleItem("mysterious_circuitry"));
+
     // ---- Exo-Tech (manufactured with Create machinery; see data/ashenremnants/recipe/exo) ----
     public static final DeferredItem<Item> EXO_ALLOY_INGOT = tab(ITEMS.registerSimpleItem("exo_alloy_ingot"));
     public static final DeferredItem<Item> EXO_PLATING = tab(ITEMS.registerSimpleItem("exo_plating"));
