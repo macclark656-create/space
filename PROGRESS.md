@@ -1,5 +1,7 @@
 # Ashen Remnants — implementation status
 
+Last refreshed: 2026-12-21 after armor repository/source audit. Accessories remain paused. See `docs/ACTIVE_WORK_LIST.md` and `docs/ARMOR_COMPLETION_AUDIT.md` for the current armor-first work order.
+
 Last checked: 2026-12-20 (freshness pass after RoACW-inspired accessory registration and recipe commits). This file distinguishes source presence, CI compilation, and actual in-game verification.
 
 ## Verified repository state
@@ -96,3 +98,13 @@ Current Exo-Tech renderer inspection confirms:
 - Weapon-associated Curios (Burst Sheath, Elemental Gauntlet, Elemental Quiver, High Ruler Shield) were not added in this slice.
 - Change note: `docs/change-notes/2026-12-20-roacw-accessories.md`.
 - Build, Accessories slot availability, equipped modifier behavior, crafting, and in-game visuals remain unverified pending CI and game testing.
+
+
+## Armor audit checkpoint — 2026-12-21
+
+- Added `docs/ARMOR_COMPLETION_AUDIT.md` after inspecting the current armor Java/resource tree and the source JAR's armor geometry inventory.
+- Exo-Tech is currently the only planned set with a connected custom GeckoLib renderer and animation resource. Its equipped appearance, animation playback, alignment, and emissive output remain unverified in-game.
+- Ashen Plate and Voidweave have basic four-piece armor registrations and materials, but still need detailed custom equipped models, authored textures, effects/presentation, and in-game validation.
+- Auric Tesla, Demonshade, Catastrophe, and Cataclysm do not yet have complete playable armor-set implementations in the inspected project tree.
+- Source JAR geometry inventory contains Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer resources. These source names are not assumed to map one-to-one to the planned Ashen Remnants sets.
+- No armor gameplay or asset implementation was claimed complete in this audit. Next code task remains Exo-Tech equipped-rendering validation, followed by original Auric Tesla implementation once its project mapping is confirmed.
