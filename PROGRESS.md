@@ -199,3 +199,7 @@ The user supplied a Minecraft armor-display screenshot. The red-circled central 
 ## Auric Tesla fit correction — 2026-12-21
 
 Aligned the leg plate origins with their respective leg pivots and shortened the oversized crest in both source and runtime Geo. This is a partial correction, not a completed reference match. Texture, visor, chest and arm detail work remains; build and in-game rendering are unverified. Exo-Tech 3D assets were not changed. See `docs/change-notes/2026-12-21-auric-tesla-fit-correction.md`.
+
+## Inventory icon repair — 2026-12-21
+
+Completed an icon-only pass for the red-marked non-weapon inventory items: five affinity rings, Alchemical Decanter, Auric Codex, Earthen Paladin Oath, Eldritch Soul Artifact, Ethereal Talisman, Evasion Scarf, Nightmare Tome, Statis Curse, Wings of Rebirth, Auric Tesla armor inventory pieces, Exo Mechs Core, Exo Circuit, and Exo Alloy Ingot. These are original 16x16 redraws informed by the uploaded RoACW JAR; the JAR's protected sprite files are not distributed as project textures. The user-supplied Exo Prism image, Dubious Plating image and Mysterious Circuitry image remain as references/assets. The single `exo_plating` registry item displays as Dubious Plating; the Create pressing recipe still consumes `exo_alloy_ingot` and outputs `exo_plating`. Exo-Tech wearable Geo, texture, renderer and animation were not changed. Build and in-game icon review are pending.
