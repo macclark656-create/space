@@ -1,55 +1,55 @@
 # Resume Note — Ashen Remnants
 
-Last updated: 2026-12-21  
+Last updated: 2026-12-20  
 Repository: https://github.com/macclark656-create/space  
 Branch: `main` only
 
-## Owner's latest instruction
+## Current owner direction
 
-The owner asked to use the supplied RoACW 1.2.4 JAR as the basis for the remaining armor, spell, weapon, and animation work, and asked that changes be documented so work can resume cleanly. Preserve the source designs and pairings; do not substitute generic designs or make unapproved creative changes.
+Continue implementing the remaining armor sets, spell visuals/animations, and Accessories integration. Keep project notes current so implementation state, source mappings, and CI results do not go stale.
 
-## How to use the source JAR (owner clarification)
+## Reference and asset rules
 
-The owner clarified: **use the JAR as a reference**. Treat it as the visual and technical reference for appearance, model proportions, UV/texture layout, animation intent, effects, weapon/spell identity, and source-to-feature mapping. Inspect the archive deeply and use it to guide faithful, newly authored Ashen Remnants implementations. Do not treat the JAR as a source to bulk-extract and redistribute exact protected files: it declares `license="All Rights Reserved"`, and no separate redistribution permission has been provided. Preserve the reference's recognizable design language and behavior as closely as practical while authoring original project assets/code. Do not invent unrelated redesigns.
+- The supplied RoACW 1.2.4 JAR is a visual/technical reference for model proportions, UV layout, effects, and animation intent.
+- The JAR declares `All Rights Reserved`. Do not copy its protected assets into distributable project resources without explicit redistribution permission. Create original or otherwise authorized assets.
+- Preserve the Mars geometry/base texture/glow mask already in the repository.
+- Do not invent source-to-project armor or spell mappings. Record unknown mappings as unassigned until verified.
+- Auric Tesla's source animation file was inspected and contains only an empty looping idle entry; it has no bone channels. Do not claim it provides visible animation.
 
-## Work scope to resume
+## Work completed in the latest slice
 
-1. **Armor:** finish Exo-Tech rendering first; preserve the current Mars geometry/texture already in the repository. Verify GeckoLib 4.9.6 API compatibility, client/server classloading, armor slot alignment, animation hookup, and separate glow-mask rendering. Then map the remaining source armor models to the seven approved Ashen Remnants sets only where the mapping is supported by project instructions; do not guess.
-2. **Weapons:** inventory all 12 source weapon geometries and their matching base textures, glow masks, item icons, and animations. Map each only to an approved Ashen Remnants weapon or explicitly mark it as an unassigned source reference. Implement item registrations, renderers, behaviors, recipes, sounds, and progression in small buildable steps.
-3. **Spells/projectiles:** map the source spell and projectile models, textures, animation definitions, particles, and sounds. Connect them to approved Iron's Spells registrations and projectile/entity behavior. Keep creative-only test access distinct from survival acquisition.
-4. **Animations:** inventory animation files and exact controller/animation identifiers for armor, weapons, spells, summons, and entities. Connect only verified compatible definitions; do not use a STOP/no-op controller as a completed animation integration.
-5. **Bosses and progression:** implement the approved encounters and their unique summoning items, drops, loot, progression gates, and 2–4 player scaling. Leviathan and Anahita remain one combined encounter with two entities.
-6. **Verification:** after each coherent slice, run the resource validator and GitHub Actions build. Keep source-present, build-verified, in-game-verified, and multiplayer-verified statuses separate.
+- Exo-Tech: added an original looping idle animation using the existing Mars geometry's `antennaLeft`, `antennaRight`, and `core` bones. Connected the animation resource and controller. The existing glow-mask render layer remains attached.
+- Accessories: added localized tooltips to attribute accessory items explaining the compatible-slot requirement and number of attribute effects. Modifier values and application logic were not changed.
+- Updated `PROGRESS.md` and `KNOWN_ISSUES.md` with the new state.
+- Exact commits:
+  - Animation resource: `230f7819ca3ce368d8a37fe37bc29a9f2461cdf8`
+  - Animation controller: `d5fce44cf0f4f7a7e275b1dcb515f88bbdf929f5`
+  - Renderer animation resource: `bc2002945c6d33866406476be295c40b294d64bc`
+  - Accessory tooltip: `4c7b9637230a56ad5d5f669f9a80d6eb8df48649`
+  - Accessory translations: `c99abe6b5ff071e7e53a5a41c5cfbceb31d7eb9a`
+  - Progress refresh: `3adf5d4b7a67d5cbfc3990893692cff1b43aab69`
+  - Known-issues refresh: `45f3517d27b20bfd1c8d1f6af7f111137151b269`
+- Change notes: `docs/change-notes/2026-12-20-exotech-idle-animation.md` and `docs/change-notes/2026-12-20-accessory-tooltip-and-freshness.md`.
 
-## Current checkpoint
+## Verification status
 
-- Latest implementation commit: `feea121bfde5d8574c910ec9b85991a987e31e52` (Exo-Tech renderer factory marked client-only).
-- Documentation commits after it: `5d7da0e60c95de5491088c58c5d6faa83d38652c` (per-change note), `8715180cf71b1dd63e6459e9c98bb7f661d1e095` (progress), and `d2d1923eaa652b20f95226fdc7032884c65fdb36` (known issues).
-- Latest known successful CI run #109 belongs to an earlier commit. The new renderer change has not yet had a CI run returned for it.
-- Exo-Tech currently has four registered armor pieces and a first-pass GeckoLib renderer referencing the Mars model. The renderer returns no animation resource; the item controller returns STOP; glow-mask emissive rendering is not implemented. No in-game equipped-player verification is recorded.
-- The renderer factory now has `@OnlyIn(Dist.CLIENT)` as a classloading-safety measure. This does not prove dedicated-server safety; verify the actual target environment.
-- The Exo-Tech item sprites still need a proper approved solution. The source JAR's 16x16 Mars and Auric Tesla item icons are reference material only unless redistribution permission is confirmed.
-- The JAR inventory is recorded in `docs/source-jar-asset-inventory.md`; armor details are in `docs/source-armor-asset-inventory.md`; the latest extraction audit, selected animation identifiers, and implementation gaps are in `docs/roacw-reference-extraction-audit.md`.
+- Earlier CI run #109 passed for its own earlier commit only.
+- CI run #133 was in progress after the accessory changes at the time of this update. Check its final conclusion and the run triggered by the latest documentation commit before reporting a pass.
+- The new animation has not been verified in a running Minecraft client. Dedicated-server startup, armor alignment, emissive appearance, and Accessories slot/modifier behavior still require runtime testing.
+- A successful Gradle build verifies compilation/packaging only; it does not prove visual or gameplay correctness.
 
-## Rules while resuming
+## Next safe implementation sequence
 
-- Work only on `main`; fetch the latest branch head before each Git write.
-- Keep commits focused and buildable. Do not claim a whole category is finished because files are registered or copied.
-- **Write a separate change note for every meaningful code, asset, configuration, or gameplay change** under `docs/change-notes/`. Include date, exact files changed, why, reference-JAR paths or findings used, verification performed, and what remains unverified.
-- Update `PROGRESS.md`, `KNOWN_ISSUES.md`, and this note after meaningful changes.
-- Do not invent mappings, abilities, attacks, recipes, or boss behavior that have not been approved.
-- Do not overwrite the original Mars geometry, base texture, or glow mask already in the repository.
+1. Continue other armor work by checking approved mappings, repository assets, and distributable rights before adding a renderer or model. Auric Tesla currently lacks an integrated project renderer/model resource.
+2. Improve spell presentation and animation only within safe, non-weapon functionality; do not expand combat/damaging behavior.
+3. Continue Accessories usability and compatibility work, checking the actual Accessories API and dependency arrangement before changing slot behavior.
+4. After each focused change, run resource validation and GitHub Actions. Test client/server and gameplay separately when possible.
 
-## Latest source extraction checkpoint — 2026-12-21
+## Freshness rules
 
-The supplied JAR was inspected and 550 resource files were extracted into the temporary local inspection area (245 JSON, 230 PNG, 35 .mcmeta, 40 OGG). The extracted source resources were not bulk-added to GitHub. The audit at `docs/roacw-reference-extraction-audit.md` records the exact checked source paths, 12 weapon geometry names, spell/projectile texture groups, 22 animation JSON paths, and selected animation identifiers.
-
-Important implementation findings:
-- Mars armor's `idle` animation has no bone channels; connecting that identifier alone will not animate the armor.
-- The current Exo-Tech item controller still returns STOP and the renderer returns no animation resource.
-- Mars glow-mask texture is present in mod resources, but no emissive render pass exists.
-- Exo Discharge is implemented and registered, but its survival acquisition path is still missing.
-- No spell geometry is yet connected to an Ashen Remnants projectile renderer.
-- Do not map all 12 source weapons to existing project items by name similarity alone; check approved content and source behavior first.
-
-Continue on `main`, starting with the Exo-Tech renderer lifecycle/client-server boundary and glow-mask pass, then Auric Tesla, weapons, spells/projectiles, and their exact animation pairings. Update the audit and progress after each verified slice. A successful CI build does not substitute for in-game verification.
+- Before each Git write, fetch the latest `main` file and its current SHA.
+- Add one dated file under `docs/change-notes/` for every meaningful code, asset, recipe, configuration, or gameplay change.
+- Update `PROGRESS.md`, `KNOWN_ISSUES.md`, and this resume note when implementation state or verification changes.
+- Record exact commit SHAs and CI run IDs/conclusions. Distinguish resource validation, build/package, client startup, dedicated-server startup, in-game rendering, and multiplayer verification.
+- Re-check live source and CI before resuming after a pause; do not rely on stale notes where current code disagrees.
+- Never mark a feature complete merely because it has a registry entry or resource file.
