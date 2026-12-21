@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ashenremnants:affinity_ring_brimstone",
+    "ashenremnants:affinity_ring_dragonfire",
+    "ashenremnants:affinity_ring_earthen",
+    "ashenremnants:affinity_ring_exo",
+    "ashenremnants:affinity_ring_plague"
+  ]
+}
