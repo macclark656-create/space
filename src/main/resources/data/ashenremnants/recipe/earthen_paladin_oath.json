@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "A A",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "A": {
+      "item": "ashenremnants:ash_ingot"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:earthen_paladin_oath",
+    "count": 1
+  }
+}
