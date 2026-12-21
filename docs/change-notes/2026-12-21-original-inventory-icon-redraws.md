@@ -1,0 +1,3 @@
+# Original inventory icon redraws
+
+Replaced temporary reference sprite copies with original Ashen Remnants 16x16 pixel-art icons informed by the user-provided JAR and wiki references. Updated affinity rings, Alchemical Decanter, Auric Codex, Earthen Paladin Oath, Eldritch Soul Artifact, Ethereal Talisman, Evasion Scarf, Nightmare Tome, Statis Curse, Wings of Rebirth, Auric Tesla inventory pieces, Exo Mechs Core and Exo Circuit. Added a custom silver/cyan Exo Alloy Ingot sprite. The user-provided Exo Prism image and supplied plating/circuitry references remain unchanged. No item IDs, recipes, or Exo-Tech wearable geometry/textures changed. This is an icon-only exception to the paused accessory feature work. Build and in-game verification pending.
