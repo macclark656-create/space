@@ -22,8 +22,8 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Added the original Mars armor Bedrock geometry to `assets/ashenremnants/geo/armor/mars_armor.geo.json`.
 - Added byte-for-byte source copies of `mars_armor.png` and `mars_armor_glowmask.png` under `assets/ashenremnants/textures/armor/`. The original files in the reference folders remain untouched.
 - Source geometry and texture files are now inside the mod resource tree, but this does **not** mean the model is rendered by the game yet.
-- GeckoLib 4.9.6 is pinned in `deps.tsv` and is available to the compile classpath through the existing `libs/` file tree. It is not yet declared as a runtime mod dependency, and no GeckoLib armor renderer/client extension is registered.
-- Next: add and verify the GeckoLib runtime dependency, implement a client-side GeoArmorRenderer for the intended armor item, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
+- GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. No GeckoLib armor renderer/client extension is registered yet.
+- Next: implement a client-side GeoArmorRenderer for the confirmed armor item, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
 
 ## Remaining work — not complete
 
