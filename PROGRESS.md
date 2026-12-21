@@ -15,7 +15,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 
 - Boss summon environment checks compare the dimension resource key by value rather than relying on object identity.
 - Armor set bonuses are reconciled on the server once per second as well as immediately on equipment changes, reducing repeated attribute lookups while still restoring transient bonuses after player data loads.
-- Added `scripts/validate_resources.py` and made CI run it. It checks all packaged JSON for syntax errors and duplicate keys, validates language file values and recipe type IDs, and checks local item-model texture references. The check passed in build run #50.
+- Added `scripts/validate_resources.py` and made CI run it. It checks packaged JSON syntax and duplicate keys, language-file values, recipe type IDs, local item-model texture references, imported Bedrock geometry structure and duplicate bone names, plus Mars base/glow PNG dimensions against the geometry texture dimensions. The expanded checks were committed on 2026-12-20; their CI result is pending.
 - Added `MODPACK_COMPATIBILITY.md` documenting the uploaded `create test 1.0.0` profile inventory and integration risks.
 ## Armor runtime integration — first asset package milestone
 
@@ -23,7 +23,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Added byte-for-byte source copies of `mars_armor.png` and `mars_armor_glowmask.png` to `src/main/resources/assets/ashenremnants/textures/armor/`. Their Git blob SHAs match the original source files, confirming exact copies. The earlier root-level `assets/ashenremnants/` archive copies are not relied on for runtime packaging.
 - The geometry and both textures are now in `src/main/resources`, so Gradle can package them as mod resources. This does **not** mean the model is rendered by the game yet.
 - GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. No GeckoLib armor renderer/client extension is registered yet.
-- Next: confirm the source-model-to-armor-item mapping, implement a client-side GeoArmorRenderer with a verified GeckoLib 4.9.6 API, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
+- The new resource validator now guards the imported geometry and texture dimensions against accidental corruption. Next: confirm the source-model-to-armor-item mapping, implement a client-side GeoArmorRenderer with a verified GeckoLib 4.9.6 API, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
 
 ## Remaining work — not complete
 
