@@ -158,3 +158,7 @@ The four accessory models now reference the original RoACW GUI textures by names
 ## JAR texture dependency coverage — 2026-12-21
 
 A larger set of Ashen Remnants item models now references original RoACW texture resources directly. The RoACW mod must be installed for these icons to resolve. Build and client validation are pending; check resource resolution for all `roacw:` model texture references. Custom items without exact JAR matches were intentionally not remapped.
+
+## Runtime compatibility warning — 2026-12-21
+
+The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while this Ashen Remnants project targets NeoForge 1.21.1. The current `roacw:` item-model texture references are therefore source-accurate references but are **not proven resolvable in the project's target modpack**. The resource validator now permits this explicitly external namespace so it can proceed with the build; it does not claim those textures are bundled or runtime-loadable. Do not mark inventory rendering complete until a compatible RoACW asset provider/version is confirmed. Do not copy the All Rights Reserved JAR sprites into the project without redistribution permission.
