@@ -173,3 +173,11 @@ Expanded the RoACW reference pass to the five affinity rings, Alchemical Decante
 ## Runtime compatibility warning — 2026-12-21
 
 The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while this Ashen Remnants project targets NeoForge 1.21.1. The current `roacw:` item-model texture references are therefore source-accurate references but are **not proven resolvable in the project's target modpack**. The resource validator now permits this explicitly external namespace so it can proceed with the build; it does not claim those textures are bundled or runtime-loadable. Do not mark inventory rendering complete until a compatible RoACW asset provider/version is confirmed. Do not copy the All Rights Reserved JAR sprites into the project without redistribution permission.
+
+
+## Plating and circuitry icon repair — 2026-12-21
+
+- The exo_plating item model now uses local ashenremnants:item/dubious_plating; the exo_circuit item model uses local ashenremnants:item/mysterious_circuitry.
+- Original 16×16 pixel-art textures were added. The official Calamity Wiki pages were used as naming/theme references; exact third-party sprites were not copied.
+- Item IDs and existing recipes are unchanged. One plating item only; its display name remains Dubious Plating.
+- Recheck CI, then inspect both icons in the Minecraft creative inventory. Do not claim rendering verified until a client test confirms it.

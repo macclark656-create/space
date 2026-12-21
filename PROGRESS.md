@@ -223,3 +223,11 @@ Extended the original-RoACW-sprite pass to all remaining exact matches: five aff
 ## Build validator and runtime caveat — 2026-12-21
 
 Updated `scripts/validate_resources.py` to recognize `roacw:` as an external texture namespace instead of incorrectly treating it as a missing local PNG. This is only a namespace validation allowance, not proof of runtime resolution. The supplied JAR identifies as Forge 1.20.1; this project targets NeoForge 1.21.1, so the direct texture references remain unverified/incompatible until a compatible asset provider is confirmed. See `KNOWN_ISSUES.md` and `docs/RESUME_WHILE_AWAY.md`.
+
+
+## Plating and circuitry icon repair — 2026-12-21
+
+- Added local 16×16 original pixel-art textures for Dubious Plating and Mysterious Circuitry, using the official Calamity Wiki item pages as naming/theme references.
+- Changed exo_plating and exo_circuit item models from unavailable roacw: namespace textures to local ashenremnants: textures.
+- Preserved existing item registry IDs, recipe connections, and the one-plating-item rule. Exo-Tech wearable assets were not touched.
+- Build and in-game inventory rendering remain unverified; check the next Actions run and inspect the client inventory.
