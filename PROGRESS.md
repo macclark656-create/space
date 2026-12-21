@@ -1,5 +1,10 @@
 # Ashen Remnants — implementation status
 
+## Arsenal T1 build checkpoint — 2026-12-21
+
+- [CI run 50880887841](https://github.com/macclark656-create/space/actions/runs/50880887841) completed successfully for `80ab1ba1419b9b00eba72b0212375c8c4df407f6`. Resource validation, Java 21 setup, dependency fetching, JAR build and artifact upload passed.
+- This confirms compilation and packaging only. Arsenal T1 still uses temporary iron visuals; independent 3D assets, glow rendering, individual icons, mana/spell-power bonuses and repair progression remain outstanding. No in-game or multiplayer verification is recorded.
+
 Last refreshed: 2026-12-20 after direct JAR recheck and armor scope correction. Accessories remain paused. See `docs/ACTIVE_WORK_LIST.md` and `docs/ARMOR_COMPLETION_AUDIT.md` for the current armor-first work order.
 
 Last checked: 2026-12-20 (freshness pass after RoACW-inspired accessory registration and recipe commits). This file distinguishes source presence, CI compilation, and actual in-game verification.
