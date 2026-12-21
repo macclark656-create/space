@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/auric_tesla_helmet"
+    "layer0": "roacw:item/auric_tesla_royal_helm"
   }
 }
