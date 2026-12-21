@@ -203,3 +203,7 @@ Aligned the leg plate origins with their respective leg pivots and shortened the
 ## Inventory icon repair — 2026-12-21
 
 Completed an icon-only pass for the red-marked non-weapon inventory items: five affinity rings, Alchemical Decanter, Auric Codex, Earthen Paladin Oath, Eldritch Soul Artifact, Ethereal Talisman, Evasion Scarf, Nightmare Tome, Statis Curse, Wings of Rebirth, Auric Tesla armor inventory pieces, Exo Mechs Core, Exo Circuit, and Exo Alloy Ingot. These are original 16x16 redraws informed by the uploaded RoACW JAR; the JAR's protected sprite files are not distributed as project textures. The user-supplied Exo Prism image, Dubious Plating image and Mysterious Circuitry image remain as references/assets. The single `exo_plating` registry item displays as Dubious Plating; the Create pressing recipe still consumes `exo_alloy_ingot` and outputs `exo_plating`. Exo-Tech wearable Geo, texture, renderer and animation were not changed. Build and in-game icon review are pending.
+
+## Follow-up Exo inventory reference fixes — 2026-12-21
+
+Restored all four Auric Tesla inventory icons to the prior known-good sprites from commit `a51daf95cc1b41be5b8d6bb447d9637e3137903e`. Replaced the Exo Circuit icon with the user's supplied Mysterious Circuitry image and Exo Mechs Core icon with the user's Exo Prism image. No recipes, registry IDs, or wearable armor assets changed. Build and client-side rendering verification pending.
