@@ -60,7 +60,7 @@ Status refreshed 2026-12-20 against current source and `PROGRESS.md`. Re-check a
 ## RoACW-inspired accessories — 2026-12-20
 
 - Fourteen accessory items are now registered and have recipes, names, and item model JSONs. Their attribute values are initial placeholders and require in-game balance review.
-- Confirm the Accessories slot system exposes compatible slots for these items and that modifiers activate/deactivate correctly on equip/unequip. No slot-specific item tags or dedicated wearable renderers have been verified yet.
+- Accessories item tags now assign the items to built-in ring, belt, charm, necklace, and back slots. Confirm these tags load in the target runtime and modifiers activate/deactivate correctly on equip/unequip. Dedicated wearable renderers are not implemented.
 - The 14 item models currently point to vanilla Minecraft textures. Custom item art and wearable 3D visuals are still missing.
 - The five Affinity Rings use available passive spell/utility attributes as original implementations; they do not reproduce the source JAR's internal behavior.
 - Auric Codex and Wings of Rebirth require Exo Mechs Core in their recipes, but a survival source for that core is not yet implemented.
