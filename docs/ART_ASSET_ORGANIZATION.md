@@ -20,12 +20,11 @@ Do not move the existing source folders just to make the layout look neater. Exi
 
 ## Geometry approval and texture phase
 
-- User approval: all source geometry files are accepted as-is. Do not redesign, rebuild, or replace the approved geometry.
-- Preserve each original geometry file and its hierarchy, pivots, cube layout, and UV coordinates.
-- Next phase: match the existing geometry to its original PNG textures and glow masks, then verify UV alignment, color, transparency, and emissive regions.
-- Start with Auric Tesla, then continue through the remaining armor sets.
-- Keep any texture/material adaptations separate from the approved source geometry and record their source paths.
-- Runtime integration follows after texture matching and review.
+- User approval: all source geometry files and their original textures are accepted as-is. Do not redesign, rebuild, repaint, or replace them.
+- Preserve original geometry, hierarchy, pivots, cube layout, UV coordinates, PNG textures, and glow masks.
+- Treat the source geometry-to-texture pairings as approved references. Keep any Minecraft-specific material or renderer adaptations separate from the originals and record their source paths.
+- Next phase: runtime integration for Minecraft 1.21.1 NeoForge, starting with Auric Tesla and then the remaining armor sets.
+- Verify model loading, texture paths, transparency, emissive behavior, and in-game appearance without modifying the approved source assets.
 
 ## Auric Tesla source set
 
