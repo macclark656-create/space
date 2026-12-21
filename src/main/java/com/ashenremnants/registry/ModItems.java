@@ -110,7 +110,18 @@ public final class ModItems {
                     })
                     .build());
 
-    private static DeferredItem<ExoTechArmorItem> exoArmor(ArmorItem.Type type, int durabilityMult) {\n        String name = switch (type) {\n            case HELMET -> "exo_tech_helmet";\n            case CHESTPLATE -> "exo_tech_chestplate";\n            case LEGGINGS -> "exo_tech_leggings";\n            case BOOTS -> "exo_tech_boots";\n        };\n        return ITEMS.register(name, () -> new ExoTechArmorItem(ModArmorMaterials.EXO_TECH, type,\n                new Item.Properties().durability(type.getDurability(durabilityMult))));\n    }\n\n    private static DeferredItem<ArmorItem> armor(String name, net.minecraft.core.Holder<ArmorMaterial> mat, ArmorItem.Type type, int durabilityMult) {
+    private static DeferredItem<ExoTechArmorItem> exoArmor(ArmorItem.Type type, int durabilityMult) {
+        String name = switch (type) {
+            case HELMET -> "exo_tech_helmet";
+            case CHESTPLATE -> "exo_tech_chestplate";
+            case LEGGINGS -> "exo_tech_leggings";
+            case BOOTS -> "exo_tech_boots";
+        };
+        return ITEMS.register(name, () -> new ExoTechArmorItem(ModArmorMaterials.EXO_TECH, type,
+                new Item.Properties().durability(type.getDurability(durabilityMult))));
+    }
+
+    private static DeferredItem<ArmorItem> armor(String name, net.minecraft.core.Holder<ArmorMaterial> mat, ArmorItem.Type type, int durabilityMult) {
         return ITEMS.register(name, () -> new ArmorItem(mat, type, new Item.Properties().durability(type.getDurability(durabilityMult))));
     }
 
