@@ -36,3 +36,6 @@ tasks.withType(ProcessResources).configureEach {
     inputs.properties props
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
 }
+
+// Generate the original Arsenal T1 palette atlas and emissive mask.
+apply from: 'gradle/arsenal-textures.gradle'
