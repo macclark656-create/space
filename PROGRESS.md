@@ -104,7 +104,7 @@ Current Exo-Tech renderer inspection confirms:
 
 - Added `docs/ARMOR_COMPLETION_AUDIT.md` after inspecting the current armor Java/resource tree and the source JAR's armor geometry inventory.
 - Exo-Tech is currently the only planned set with a connected custom GeckoLib renderer and animation resource. Its equipped appearance, animation playback, alignment, and emissive output remain unverified in-game.
-- Ashen Plate and Voidweave are not source-JAR armor sets and are excluded from the active lineup. No matching AshenPlate or Voidweave identifiers were found in the current repository search.
+- Ashen Plate and Voidweave are not source-JAR armor sets and are excluded from the active lineup. The previous project tree did contain registrations and related assets; these have now been removed from the active runtime registry/resources.
 - Auric Tesla, Demonshade, Catastrophe, and Cataclysm do not yet have complete playable armor-set implementations in the inspected project tree.
 - Source JAR geometry inventory contains Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer resources. These source names are not assumed to map one-to-one to the planned Ashen Remnants sets.
 - No armor gameplay or asset implementation was claimed complete in this audit. Next code task remains Exo-Tech equipped-rendering validation, followed by original Auric Tesla implementation once its project mapping is confirmed.
@@ -114,7 +114,7 @@ Current Exo-Tech renderer inspection confirms:
 
 - Direct inspection of the uploaded RoACW 1.2.4 JAR found no Ashen Plate or Voidweave armor resources. Neither name appears in its armor geometry or texture inventory.
 - Repository code search also returned no matching AshenPlate or Voidweave identifiers. The earlier audit claim that both had four-piece registrations was incorrect and has been corrected.
-- Removed Ashen Plate and Voidweave from the active armor lineup and work list. No matching implementation files were found to delete. They may only return if the owner explicitly requests new, non-JAR armor concepts.
+- Removed Ashen Plate and Voidweave from the active lineup and deleted their four armor item registrations, two material registrations, item models, item textures, armor layer textures, and crafting recipes. They may only return if the owner explicitly requests new, non-JAR armor concepts.
 - Updated `docs/ARMOR_COMPLETION_AUDIT.md`, `docs/ACTIVE_WORK_LIST.md`, and `docs/RESUME_WHILE_AWAY.md`. Accessories remain paused.
 
 
@@ -125,3 +125,12 @@ Current Exo-Tech renderer inspection confirms:
 - Ashen Plate and Voidweave are therefore removed from the active armor lineup. This corrects the earlier progress paragraph that described them as registered sets; that statement was unsupported and should not be used as current status.
 - The active lineup is now Catastrophe, Cataclysm, Auric Tesla, Demonshade, and Exo-Tech. The master requirements in GitHub Issue #3 have been aligned.
 - This is a scope/documentation correction only. No armor code or assets were deleted or newly implemented by this change. The JAR remains a reference only; its All Rights Reserved restriction still applies.
+
+
+## Armor implementation checkpoint — 2026-12-21
+
+- **Auric Tesla asset staging:** reused the existing independently authored Blockbench geometry and 128×128 texture already in GitHub. Added runtime copies at `src/main/resources/assets/ashenremnants/geo/armor/auric_tesla_armor.geo.json` and `src/main/resources/assets/ashenremnants/textures/armor/auric_tesla_armor.png`. Geometry, pivots, cube positions, and UVs were not changed. Commit: `582110a19a65f030202363e10062ced5ec7828fa`.
+- Auric Tesla is **not yet a playable set**: item/material registration, GeckoLib renderer, recipes/progression, and in-game verification remain.
+- **Ashen Plate/Voidweave removal:** removed item registrations, material registrations, item models, item textures, armor layer textures, and eight recipes. Commits: `a660ddac33d82a00f6161a3d8064162da8461050`, `9994df6bf1e41b09fb55405f4a30601df5f5ed6f`, and `f83cbc4d3204ef782a3ea46953e06d1a8f39f77a`.
+- Demonshade was intentionally left untouched and deferred, per owner direction. No Demonshade assets were altered.
+- No build or in-game test has yet been run for these changes. The asset stage and removals are implementation changes, not a claim of armor completion.
