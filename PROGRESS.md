@@ -166,3 +166,11 @@ Current Exo-Tech renderer inspection confirms:
 
 
 - Replaced the Auric Tesla inventory model's unsuitable full texture-atlas swatch with temporary vanilla golden-armor icons for the four slots. This is explicitly a placeholder until original piece icons are authored; it does not change the equipped 3D renderer or texture.
+
+
+## CI failure and compile cleanup — 2026-12-21
+
+- GitHub Actions run #272 failed in `:compileJava` with 16 unresolved-symbol errors. The resource validation step passed. Errors were stale Ashen Plate/Voidweave references in `GearAttributeHandler`, plus missing `ASH_INGOT` references in `ModTiers` and the creative-tab icon.
+- Removed the obsolete armor attribute/set-bonus references; changed the Ashen tier repair ingredient to vanilla iron ingots; changed the creative-tab icon to the registered Exo Alloy Ingot.
+- Fix commits: `51846cc58dc33a33b273403becb88dbfe059a912`, `fcca4dfe72e696eeae2c76ede6997090cf7df3c4`, `340291ebeb560e628f88acf9d53ad0097eec6d77`; documentation commit: `625f0f4c3ae06a1dcce649c33ec7ba9912bd9646`.
+- CI runs #273 and #274 were queued after the first two fixes when last checked. No successful build is claimed yet. See `docs/change-notes/2026-12-21-ci-compile-reference-cleanup.md`.
