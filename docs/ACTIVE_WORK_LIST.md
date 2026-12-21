@@ -20,7 +20,7 @@ The active focus is armor, then safe spell presentation and animation work. Keep
 - [ ] Implement Auric Tesla armor: confirm its approved identity/mapping, then author original project geometry, textures, renderer, item registrations, animation, and progression. The source's empty idle animation must not be presented as visible motion.
 - [ ] Implement Demonshade armor from the owner's supplied reference. Preserve its recognizable flame-like headpiece; avoid generic replacement shapes. Author original geometry, textures, renderer, registrations, and progression.
 - [ ] Implement Catastrophe and Cataclysm after confirming their approved requirements and source mappings.
-- [ ] Finish Ashen Plate and Voidweave custom 3D models, textures, visual effects, and validation.
+- [x] Check Ashen Plate and Voidweave against the uploaded JAR; neither exists in the source archive, so both are removed from the active armor lineup. Do not add them unless the owner separately requests original non-JAR armor concepts.
 - [ ] Keep detailed Minecraft-style 3D modeling, distinct silhouettes, and the established in-game visual direction.
 - [ ] Validate resource loading, build, client rendering, armor alignment, animation, and emissive/glow appearance separately. Do not claim in-game completion without in-game verification.
 
