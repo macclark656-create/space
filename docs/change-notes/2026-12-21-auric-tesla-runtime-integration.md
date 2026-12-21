@@ -35,3 +35,10 @@
 ## Visual asset quality recheck
 
 A visual inspection of the actual 128×128 PNG shows that the current texture is a simple set of flat color swatches and geometric motifs, not a finished, detailed armor texture. The geometry is also a compact 13-bone/19-cube draft. Runtime registration is now connected, but this does **not** meet the intended detailed Minecraft-style final-art standard yet. Keep the existing model/texture as the current draft and schedule a dedicated visual-detail pass with an approved design reference; do not label the armor visually complete.
+
+
+## Reference comparison and visual-detail brief
+
+- The reference JAR's Auric Tesla armor geometry contains 41 bones and 74 cubes at 256×256 texture resolution; the independent Ashen Remnants draft currently contains 13 bones and 19 cubes at 128×128. This confirms the project asset is an early blockout, not a detailed equivalent.
+- The reference visual direction reads as warm gold/brass plating over dark charcoal structure, with red/orange energy accents and small cool blue/cyan highlights. Treat these as broad visual cues only; author new shapes, UVs, and pixel art independently rather than copying source geometry or textures.
+- Detail-pass targets: a more articulated helmet/crest, segmented shoulder plates, layered torso/chest focal structure, readable belt/back silhouette, separated thigh and boot armor, and a coherent emissive accent treatment. Keep the current geometry and texture as a preserved draft until the new independent art is reviewed.
