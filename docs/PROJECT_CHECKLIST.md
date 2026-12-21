@@ -23,6 +23,7 @@ This checklist tracks implementation separately from compilation and in-game ver
 - [x] Preserve approved source geometry without redesign or replacement.
 - [x] Preserve approved source textures and glow masks without repainting or replacement.
 - [ ] Map every armor model to its correct texture, glow mask, and material setup.
+- [x] Package the Mars armor source geometry, base texture, and glow mask under the mod resource tree without altering originals.
 - [ ] Verify UV alignment, transparency, and emissive rendering in-game.
 
 ### Exo-Tech
