@@ -8,24 +8,27 @@ Branch: `main`
 
 **Pause accessory implementation for now.** Do not delete or undo the accessories already registered in the project. Leave their current state intact, and do not spend the active work period adding accessory models, textures, effects, recipes, or slot features. Resume accessory work only when the user asks.
 
-The next active focus is armor, then safe spell presentation and animation work. Keep all work aligned with `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md`.
+The active focus is armor, then safe spell presentation and animation work. Keep all work aligned with `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md`.
 
 ## Work order
 
 ### 1. Armor — highest priority
 
-- [ ] Inspect the current repository armor code, assets, renderers, geometry, textures, and animation resources before editing.
-- [ ] Check the uploaded `roacw-1.2.4.jar` when source appearance or technical details need confirming. Do not guess source mappings.
-- [ ] Continue Exo-Tech armor: verify the existing idle animation and glow-mask setup, identify missing armor pieces or renderer issues, and test what can be tested.
-- [ ] Work on Auric Tesla armor: establish which original references correspond to current project files, author original project assets and renderer integration, and create visible animation only if supported by a real project model/bone structure. The source's empty idle animation must not be presented as visible motion.
-- [ ] Work on Demonshade armor: preserve the recognizable flame-like headpiece direction from the user's supplied reference; avoid generic replacement shapes. Check geometry, pivots, UVs, textures, and glow treatment.
-- [ ] Continue the remaining planned armor sets: Catastrophe, Cataclysm, Exo-Tech, Auric Tesla, Demonshade, Ashen Plate, and Voidweave. Verify exact source-to-project mappings before implementation.
-- [ ] Keep Minecraft-style detailed 3D modeling, appropriate differences in silhouette and scale, and the established in-game visual direction.
-- [ ] Validate resource loading, build, client rendering, armor alignment, and emissive/glow appearance separately. Do not claim in-game completion without in-game verification.
+- [x] Inspect the current repository armor code, assets, renderers, geometry, textures, and animation resources.
+- [x] Inspect the uploaded `roacw-1.2.4.jar` armor resource inventory and record source names without inventing mappings to Ashen Remnants set names.
+- [ ] Finish and validate Exo-Tech's equipped model, texture, animation, glow, and four-piece presentation. The renderer and authored idle animation are connected, but in-game rendering is not verified.
+- [ ] Implement Auric Tesla armor: confirm its approved identity/mapping, then author original project geometry, textures, renderer, item registrations, animation, and progression. The source's empty idle animation must not be presented as visible motion.
+- [ ] Implement Demonshade armor from the owner's supplied reference. Preserve its recognizable flame-like headpiece; avoid generic replacement shapes. Author original geometry, textures, renderer, registrations, and progression.
+- [ ] Implement Catastrophe and Cataclysm after confirming their approved requirements and source mappings.
+- [ ] Finish Ashen Plate and Voidweave custom 3D models, textures, visual effects, and validation.
+- [ ] Keep detailed Minecraft-style 3D modeling, distinct silhouettes, and the established in-game visual direction.
+- [ ] Validate resource loading, build, client rendering, armor alignment, animation, and emissive/glow appearance separately. Do not claim in-game completion without in-game verification.
+
+See `docs/ARMOR_COMPLETION_AUDIT.md` for the current repository/source inventory and exact gaps.
 
 ### 2. Spell visuals and animations — second priority
 
-- [ ] Audit existing spell-related project resources and identify which visuals/animations are already implemented versus placeholders.
+- [ ] Audit existing spell-related project resources and identify which visuals/animations are implemented versus placeholders.
 - [ ] Use the reference JAR to confirm names, visual identity, animation intent, and resource mappings when needed.
 - [ ] Improve safe, non-weapon spell presentation: particles, colors, trails, cast/idle/loop timing, model motion, and visual clarity where appropriate.
 - [ ] Author original project assets and animations; do not copy protected JAR assets or compiled code.
@@ -64,11 +67,12 @@ The next active focus is armor, then safe spell presentation and animation work.
 ## Standing references
 
 - `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md` — authoritative source-fidelity and scope rules.
+- `docs/ARMOR_COMPLETION_AUDIT.md` — armor implementation audit and remaining gaps.
 - `docs/RESUME_WHILE_AWAY.md` — current handoff and project status.
 - `PROGRESS.md` — completed and in-progress work.
 - `KNOWN_ISSUES.md` — known gaps and verification needs.
 - Uploaded `roacw-1.2.4.jar` — reference source to inspect when needed; not distributable project material.
 
-## First task when work resumes
+## Next implementation task
 
-Start with a repository audit of the armor systems and identify the next small, verifiable armor task. Prefer a task that advances Exo-Tech, Auric Tesla, or Demonshade without disturbing unrelated systems. Then implement it, validate it, and record the result.
+Start with the Exo-Tech equipped-rendering and animation validation path, then move to Auric Tesla as the next new armor set. Keep the work incremental, original, and verifiable.
