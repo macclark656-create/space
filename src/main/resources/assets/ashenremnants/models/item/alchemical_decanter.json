@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/alchemical_decanter"
+    "layer0": "roacw:item/alchemical_decanter_gui"
   }
 }
