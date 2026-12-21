@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "EAE",
+    " F "
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "E": {
+      "item": "minecraft:elytra"
+    },
+    "A": {
+      "item": "ashenremnants:exo_mechs_core"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:wings_of_rebirth",
+    "count": 1
+  }
+}
