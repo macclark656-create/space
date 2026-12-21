@@ -35,7 +35,7 @@
   "summon.ashenremnants.env.ocean": "Use in an ocean",
   "summon.ashenremnants.env.jungle": "Use in a jungle",
   "item.ashenremnants.exo_alloy_ingot": "Exo Alloy Ingot",
-  "item.ashenremnants.exo_plating": "Exo Plating",
+  "item.ashenremnants.exo_plating": "Dubious Plating",
   "item.ashenremnants.exo_circuit": "Exo Circuit",
   "item.ashenremnants.incomplete_exo_circuit": "Incomplete Exo Circuit",
   "item.ashenremnants.exo_tech_helmet": "Exo-Tech Visor",
@@ -65,6 +65,5 @@
   "item.ashenremnants.auric_tesla_leggings": "Auric Tesla Cuisses",
   "item.ashenremnants.auric_tesla_boots": "Auric Tesla Boots",
   "item.ashenremnants.exo_prism": "Exo Prism",
-  "item.ashenremnants.dubious_plating": "Dubious Plating",
   "item.ashenremnants.mysterious_circuitry": "Mysterious Circuitry"
 }
