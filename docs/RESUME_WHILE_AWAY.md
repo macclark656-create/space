@@ -90,3 +90,12 @@ The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implemen
 - Source Auric Tesla material reference values: boots 13, chestplate 18, leggings 16, helmet 13 protection; durability multiplier 45; enchantment value 18; toughness 10; zero knockback resistance. Treat as reference facts, not a mandate to copy source implementation.
 - Source crafting recipes require Cataclysm items and a source-specific tech-armor tag. Confirm equivalent project dependencies before making Ashen Remnants recipes.
 - No code or asset files were changed during this preflight. See `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`.
+
+
+## Auric Tesla runtime integration — 2026-12-21
+
+- Auric Tesla now has four registered armor items, a material, a GeckoLib renderer, an adapted runtime geometry, item model JSONs, localization, and creative-tab entries. See `docs/change-notes/2026-12-21-auric-tesla-runtime-integration.md`.
+- The runtime adapter preserves the independent model's 19 cubes, pivots, and UVs, but changes root names and inserts standard armor child bones. Test actual armor-slot rendering before treating the geometry mapping as confirmed.
+- Protection reference values are helmet 13, chestplate 18, leggings 16, boots 13; durability multiplier 45; enchantment 18; toughness 10; knockback resistance 0. Repair ingredient remains empty.
+- No survival recipes/progression, dedicated item icons, glow layer, or visible animation are implemented. Source recipes rely on unconfirmed Cataclysm items/tags.
+- CI run #223 was queued at last check. No build or in-game verification is claimed.
