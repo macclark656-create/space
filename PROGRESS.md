@@ -174,3 +174,5 @@ Current Exo-Tech renderer inspection confirms:
 - Removed the obsolete armor attribute/set-bonus references; changed the Ashen tier repair ingredient to vanilla iron ingots; changed the creative-tab icon to the registered Exo Alloy Ingot.
 - Fix commits: `51846cc58dc33a33b273403becb88dbfe059a912`, `fcca4dfe72e696eeae2c76ede6997090cf7df3c4`, `340291ebeb560e628f88acf9d53ad0097eec6d77`; documentation commit: `625f0f4c3ae06a1dcce649c33ec7ba9912bd9646`.
 - CI runs #273 and #274 were queued after the first two fixes when last checked. No successful build is claimed yet. See `docs/change-notes/2026-12-21-ci-compile-reference-cleanup.md`.
+
+- **2026-12-21 follow-up:** CI run #279 exposed one remaining syntax error in `GearAttributeHandler.java`: the Exo-Tech chain began with `else if` after its preceding branches had been removed. Changed it to `if` in commit `776f3e841c4ca061934b915c99cabb51219f9d83`; added `docs/change-notes/2026-12-21-ci-conditional-fix.md`. The follow-up workflow has not yet been verified successful.
