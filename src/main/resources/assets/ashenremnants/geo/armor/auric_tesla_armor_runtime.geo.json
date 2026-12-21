@@ -1,0 +1,522 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ashenremnants.auric_tesla_armor_runtime",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 2.5,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "armorHead",
+          "parent": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bipedBody",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "armorBody",
+          "parent": "bipedBody",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bipedLeftArm",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "armorLeftArm",
+          "parent": "bipedLeftArm",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "bipedRightArm",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "armorRightArm",
+          "parent": "bipedRightArm",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "bipedLeftLeg",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "armorLeftLeg",
+          "parent": "bipedLeftLeg",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "bipedRightLeg",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "armorRightLeg",
+          "parent": "bipedRightLeg",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "auric_helm",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "parent": "armorHead",
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.35
+            },
+            {
+              "origin": [
+                -4.5,
+                26,
+                -4.5
+              ],
+              "size": [
+                9,
+                3,
+                1
+              ],
+              "uv": [
+                32,
+                0
+              ],
+              "inflate": 0.15
+            },
+            {
+              "origin": [
+                -1,
+                31,
+                -2
+              ],
+              "size": [
+                2,
+                3,
+                3
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.1
+            },
+            {
+              "origin": [
+                -1.5,
+                33,
+                -1
+              ],
+              "size": [
+                3,
+                5,
+                2
+              ],
+              "uv": [
+                32,
+                32
+              ],
+              "inflate": 0.1
+            },
+            {
+              "origin": [
+                -1,
+                37,
+                -0.5
+              ],
+              "size": [
+                2,
+                5,
+                1
+              ],
+              "uv": [
+                64,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "visor",
+          "pivot": [
+            0,
+            25,
+            -4.5
+          ],
+          "parent": "auric_helm",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                26,
+                -5
+              ],
+              "size": [
+                6,
+                2,
+                1
+              ],
+              "uv": [
+                96,
+                0
+              ],
+              "inflate": 0.15
+            },
+            {
+              "origin": [
+                -2,
+                24.5,
+                -5
+              ],
+              "size": [
+                4,
+                1,
+                1
+              ],
+              "uv": [
+                96,
+                32
+              ],
+              "inflate": 0.1
+            }
+          ]
+        },
+        {
+          "name": "auric_cuirass",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "parent": "armorBody",
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                12,
+                -2
+              ],
+              "size": [
+                8,
+                12,
+                4
+              ],
+              "uv": [
+                0,
+                32
+              ],
+              "inflate": 0.35
+            },
+            {
+              "origin": [
+                -3,
+                15,
+                -2.5
+              ],
+              "size": [
+                6,
+                5,
+                1
+              ],
+              "uv": [
+                32,
+                32
+              ],
+              "inflate": 0.2
+            },
+            {
+              "origin": [
+                -1.5,
+                17,
+                -3
+              ],
+              "size": [
+                3,
+                4,
+                1
+              ],
+              "uv": [
+                64,
+                32
+              ],
+              "inflate": 0.15
+            },
+            {
+              "origin": [
+                -4.5,
+                20,
+                -2.5
+              ],
+              "size": [
+                9,
+                2,
+                5
+              ],
+              "uv": [
+                96,
+                32
+              ],
+              "inflate": 0.1
+            }
+          ]
+        },
+        {
+          "name": "auric_right_pauldron",
+          "pivot": [
+            5,
+            22,
+            0
+          ],
+          "parent": "armorLeftArm",
+          "cubes": [
+            {
+              "origin": [
+                4,
+                18,
+                -2
+              ],
+              "size": [
+                5,
+                4,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.25
+            },
+            {
+              "origin": [
+                5,
+                17,
+                -2.5
+              ],
+              "size": [
+                4,
+                2,
+                5
+              ],
+              "uv": [
+                32,
+                0
+              ],
+              "inflate": 0.1
+            }
+          ]
+        },
+        {
+          "name": "auric_left_pauldron",
+          "pivot": [
+            -5,
+            22,
+            0
+          ],
+          "parent": "armorRightArm",
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                18,
+                -2
+              ],
+              "size": [
+                5,
+                4,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.25
+            },
+            {
+              "origin": [
+                -9,
+                17,
+                -2.5
+              ],
+              "size": [
+                4,
+                2,
+                5
+              ],
+              "uv": [
+                32,
+                0
+              ],
+              "inflate": 0.1
+            }
+          ]
+        },
+        {
+          "name": "auric_right_cuisse",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ],
+          "parent": "armorLeftLeg",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                6,
+                -2
+              ],
+              "size": [
+                4,
+                6,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.2
+            },
+            {
+              "origin": [
+                -2,
+                5,
+                -2.5
+              ],
+              "size": [
+                4,
+                2,
+                5
+              ],
+              "uv": [
+                96,
+                0
+              ],
+              "inflate": 0.1
+            }
+          ]
+        },
+        {
+          "name": "auric_left_cuisse",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ],
+          "parent": "armorRightLeg",
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                6,
+                -2
+              ],
+              "size": [
+                4,
+                6,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.2
+            },
+            {
+              "origin": [
+                -2,
+                5,
+                -2.5
+              ],
+              "size": [
+                4,
+                2,
+                5
+              ],
+              "uv": [
+                96,
+                0
+              ],
+              "inflate": 0.1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
