@@ -134,3 +134,15 @@ Current Exo-Tech renderer inspection confirms:
 - **Ashen Plate/Voidweave removal:** removed item registrations, material registrations, item models, item textures, armor layer textures, and eight recipes. Commits: `a660ddac33d82a00f6161a3d8064162da8461050`, `9994df6bf1e41b09fb55405f4a30601df5f5ed6f`, and `f83cbc4d3204ef782a3ea46953e06d1a8f39f77a`.
 - Demonshade was intentionally left untouched and deferred, per owner direction. No Demonshade assets were altered.
 - No build or in-game test has yet been run for these changes. The asset stage and removals are implementation changes, not a claim of armor completion.
+
+
+## Auric Tesla integration preflight — 2026-12-21
+
+- Reopened the independent Auric Tesla geometry, the Exo-Tech GeckoLib item/renderer pattern, and the uploaded RoACW 1.2.4 JAR's Auric Tesla resources.
+- Confirmed the staged geometry is a 13-bone draft with six top-level bones named `head`, `body`, `rightArm`, `leftArm`, `rightLeg`, and `leftLeg`. The existing Exo-Tech renderer uses `bipedHead`, `bipedBody`, `bipedRightArm`, `bipedLeftArm`, `bipedRightLeg`, and `bipedLeftLeg` roots. Directly connecting the current draft risks incorrect armor-slot binding; perform a deliberate compatibility pass first.
+- Confirmed the source Auric Tesla animation's looping `idle` has no bone channels. It cannot provide visible motion.
+- Confirmed source material reference values: protection boots 13, chestplate 18, leggings 16, helmet 13; durability multiplier 45; enchantment value 18; toughness 10; knockback resistance 0. These values are recorded as source facts, not copied implementation.
+- Source crafting recipes depend on Cataclysm armor/items and a source-specific tech-armor tag; no recipe was added until equivalent project dependencies are confirmed.
+- No code or asset files were modified in this preflight. No Gradle build, client startup, or in-game rendering test was performed.
+- Change note: `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`.
+- Current CI run #205 for commit `3126ea2b775da8678d5997e3a13d073d2c5eeb54` was queued when checked. It does not verify the subsequent documentation commits.
