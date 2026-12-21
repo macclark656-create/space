@@ -183,3 +183,11 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 - Changed the Exo Mechs Core inventory model to use the existing `ashenremnants:item/exo_prism` texture resource instead of the missing `exo_mechs_core` texture.
 - Did not change armor icons, Auric Tesla icons/models, Exo-Tech wearable assets, or the other marked icons.
 - The newly uploaded WebP was not converted because data analysis is temporarily unavailable; this change uses the Exo Prism PNG already present in the repository. Confirm it visually in-game after the build.
+
+
+## Exo Prism source image applied — 2026-12-21
+
+- Converted the user's uploaded `Exo_Prism(1).webp` directly to PNG at its native 32×52 dimensions with alpha transparency preserved.
+- Replaced `src/main/resources/assets/ashenremnants/textures/item/exo_prism.png` with that exact converted image. The Exo Mechs Core item model already points to `ashenremnants:item/exo_prism`.
+- No armor icons, Auric Tesla icons/models, Exo-Tech wearable assets, other item icons, or item registrations were changed in this step.
+- Build and in-game visual verification are pending.
