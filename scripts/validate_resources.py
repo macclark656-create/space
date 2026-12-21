@@ -146,6 +146,14 @@ auric_armor_bones = {
     "armorHead", "armorBody", "armorRightArm", "armorLeftArm",
     "armorRightLeg", "armorLeftLeg",
 }
+auric_expected_parents = {
+    "armorHead": "bipedHead",
+    "armorBody": "bipedBody",
+    "armorRightArm": "bipedRightArm",
+    "armorLeftArm": "bipedLeftArm",
+    "armorRightLeg": "bipedRightLeg",
+    "armorLeftLeg": "bipedLeftLeg",
+}
 for required in (auric_geo, auric_texture):
     if not required.is_file():
         errors.append(f"required Auric Tesla runtime asset is missing: {required.relative_to(ROOT)}")
@@ -170,6 +178,12 @@ if auric_geo.is_file():
                 parent = bone.get("parent")
                 if parent is not None and parent not in names:
                     errors.append(f"{auric_geo.relative_to(ROOT)}: bone {bone.get('name')!r} has missing parent {parent!r}")
+                expected_parent = auric_expected_parents.get(bone.get("name"))
+                if expected_parent is not None and parent != expected_parent:
+                    errors.append(
+                        f"{auric_geo.relative_to(ROOT)}: bone {bone.get('name')!r} "
+                        f"must be parented to {expected_parent!r}, found {parent!r}"
+                    )
             if len(bones) != 19:
                 errors.append(f"{auric_geo.relative_to(ROOT)}: expected 19 bones, found {len(bones)}")
             cube_count = sum(len(bone.get("cubes", [])) for bone in bones if isinstance(bone, dict))
@@ -196,5 +210,5 @@ if errors:
 print(
     f"Validated {len(json_files)} JSON resources and {len(geo_files)} Bedrock geometry files; "
     "checked JSON syntax, duplicate keys, local item textures, geometry bone structure, "
-    "and Mars base/glow texture dimensions."
+    "Auric Tesla armor-root/parent/cube/texture checks, and Mars base/glow texture dimensions."
 )
