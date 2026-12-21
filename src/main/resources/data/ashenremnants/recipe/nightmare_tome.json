@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " V ",
+    "BAB",
+    " V "
+  ],
+  "key": {
+    "V": {
+      "item": "ashenremnants:void_thread"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "A": {
+      "item": "minecraft:sculk_catalyst"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:nightmare_tome",
+    "count": 1
+  }
+}
