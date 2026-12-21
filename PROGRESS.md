@@ -1,6 +1,6 @@
 # Ashen Remnants — implementation status
 
-Last refreshed: 2026-12-21 after armor repository/source audit. Accessories remain paused. See `docs/ACTIVE_WORK_LIST.md` and `docs/ARMOR_COMPLETION_AUDIT.md` for the current armor-first work order.
+Last refreshed: 2026-12-20 after direct JAR recheck and armor scope correction. Accessories remain paused. See `docs/ACTIVE_WORK_LIST.md` and `docs/ARMOR_COMPLETION_AUDIT.md` for the current armor-first work order.
 
 Last checked: 2026-12-20 (freshness pass after RoACW-inspired accessory registration and recipe commits). This file distinguishes source presence, CI compilation, and actual in-game verification.
 
@@ -52,7 +52,7 @@ Last checked: 2026-12-20 (freshness pass after RoACW-inspired accessory registra
 ## Next implementation sequence
 
 1. Finish Exo-Tech as a playable set: detailed original 3D model/rendering, faithful newly authored textures, four actual piece abilities, implement an Exo Mechs encounter drop for `exo_mechs_core`, and add survival spell acquisition.
-2. Implement the remaining armor sets in the approved order, preserving the reference appearances while implementing approved ability redesigns for Auric Tesla and Demonshade.
+2. Implement the remaining active armor sets—Auric Tesla, Demonshade, Catastrophe, and Cataclysm—in the approved order, preserving source appearances and only applying approved ability redesigns. Ashen Plate and Voidweave are excluded.
 3. Implement the eight approved boss encounters end-to-end, beginning with Desert Scourge, then following the approved progression order.
 4. Recreate the approved spell and weapon behaviors, then complete recipes, loot, sounds, particles, and progression.
 5. Validate resource loading, client/server startup, survival recipes, boss encounters, persistence, and 2–4 player multiplayer in-game.
@@ -104,7 +104,7 @@ Current Exo-Tech renderer inspection confirms:
 
 - Added `docs/ARMOR_COMPLETION_AUDIT.md` after inspecting the current armor Java/resource tree and the source JAR's armor geometry inventory.
 - Exo-Tech is currently the only planned set with a connected custom GeckoLib renderer and animation resource. Its equipped appearance, animation playback, alignment, and emissive output remain unverified in-game.
-- Ashen Plate and Voidweave have basic four-piece armor registrations and materials, but still need detailed custom equipped models, authored textures, effects/presentation, and in-game validation.
+- Ashen Plate and Voidweave are not source-JAR armor sets and are excluded from the active lineup. No matching AshenPlate or Voidweave identifiers were found in the current repository search.
 - Auric Tesla, Demonshade, Catastrophe, and Cataclysm do not yet have complete playable armor-set implementations in the inspected project tree.
 - Source JAR geometry inventory contains Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer resources. These source names are not assumed to map one-to-one to the planned Ashen Remnants sets.
 - No armor gameplay or asset implementation was claimed complete in this audit. Next code task remains Exo-Tech equipped-rendering validation, followed by original Auric Tesla implementation once its project mapping is confirmed.
@@ -116,3 +116,12 @@ Current Exo-Tech renderer inspection confirms:
 - Repository code search also returned no matching AshenPlate or Voidweave identifiers. The earlier audit claim that both had four-piece registrations was incorrect and has been corrected.
 - Removed Ashen Plate and Voidweave from the active armor lineup and work list. No matching implementation files were found to delete. They may only return if the owner explicitly requests new, non-JAR armor concepts.
 - Updated `docs/ARMOR_COMPLETION_AUDIT.md`, `docs/ACTIVE_WORK_LIST.md`, and `docs/RESUME_WHILE_AWAY.md`. Accessories remain paused.
+
+
+## Direct JAR recheck and armor scope correction — 2026-12-20
+
+- Reopened the uploaded `roacw-1.2.4.jar` and searched archive paths for `ashen_plate`, `ashenplate`, `voidweave`, `void_weave`, and `ash_plate`: zero matches for each.
+- Inspected the complete archive entry inventory (1,341 entries). The armor geometry resources include Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer. The armor texture inventory likewise contains no Ashen Plate or Voidweave resources.
+- Ashen Plate and Voidweave are therefore removed from the active armor lineup. This corrects the earlier progress paragraph that described them as registered sets; that statement was unsupported and should not be used as current status.
+- The active lineup is now Catastrophe, Cataclysm, Auric Tesla, Demonshade, and Exo-Tech. The master requirements in GitHub Issue #3 have been aligned.
+- This is a scope/documentation correction only. No armor code or assets were deleted or newly implemented by this change. The JAR remains a reference only; its All Rights Reserved restriction still applies.
