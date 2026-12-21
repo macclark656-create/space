@@ -8,7 +8,7 @@ Branch: `main` only
 
 **Accessories are paused for now. Do not delete or undo existing accessory work.** Leave the current accessory registrations, resources, and notes intact. Do not continue accessory implementation until the user explicitly asks to resume it.
 
-Active focus is armor first, then safe spell visuals and animations. Follow `docs/ACTIVE_WORK_LIST.md` for the work order and `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md` for the standing source-fidelity rules.
+Active focus is armor first, then safe spell visuals and animations. Ashen Plate and Voidweave have been removed from the active armor lineup because neither exists in the uploaded RoACW 1.2.4 JAR; repository code search also found no matching AshenPlate or Voidweave identifiers. Do not add them unless the owner separately requests original non-JAR armor concepts. Follow `docs/ACTIVE_WORK_LIST.md` for the work order and `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md` for the standing source-fidelity rules.
 
 ## Reference and asset rules
 
@@ -41,12 +41,12 @@ Active focus is armor first, then safe spell visuals and animations. Follow `doc
 
 ## Active work order
 
-1. **Armor:** audit current armor code/assets and verified source mappings; continue Exo-Tech validation, then Auric Tesla and Demonshade, then the other planned armor sets. Preserve the user's recognizable flame-like Demonshade headpiece direction. Author original project assets.
+1. **Armor:** continue Exo-Tech validation, then Auric Tesla and Demonshade, then Catastrophe and Cataclysm after confirming requirements and mappings. Preserve the user's recognizable flame-like Demonshade headpiece direction. Ashen Plate and Voidweave are not in the JAR and are removed from the active lineup. Author original project assets.
 2. **Spell presentation and animations:** audit existing resources, then improve safe non-weapon visual presentation and animation. Do not expand damaging combat behavior.
 3. **General validation:** validate resources, build, check CI, and separately test client/server startup and in-game rendering where possible.
 4. **Accessories:** paused. No accessory implementation work until the user requests it. Do not delete existing accessory work.
 
-The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`.
+The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implementation audit is in `docs/ARMOR_COMPLETION_AUDIT.md`.
 
 ## Freshness rules
 
