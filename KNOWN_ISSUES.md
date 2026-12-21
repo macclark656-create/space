@@ -94,3 +94,11 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 - The source JAR's Auric Tesla idle animation contains no bone channels; a separate original animation is needed if visible movement is desired.
 - Source Auric Tesla crafting recipes depend on Cataclysm armor/items and a source-specific tag. Confirm compatible project dependencies before authoring recipes.
 - No Auric Tesla code/assets were changed during this preflight. The integration blockers and next steps are recorded in `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`.
+
+
+## Auric Tesla runtime integration — 2026-12-21
+
+- Four armor items and a GeckoLib renderer are now registered, but the integration has not yet passed Gradle/CI or client testing. Confirm correct bone binding, slot visibility, texture UV alignment, and dedicated-server safety.
+- Repair ingredient is `Ingredient.EMPTY`; no survival recipe/progression path exists. Source recipe dependencies are not confirmed in the project.
+- Item icons currently reuse the full armor atlas. No dedicated emissive layer or visible animation is implemented.
+- The runtime geometry adapter preserves all 19 cubes and their transforms/UVs while renaming six root bones and inserting six standard armor child bones. Validate visual alignment in-game before considering the model finished.
