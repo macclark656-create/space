@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/ethereal_talisman"
+    "layer0": "roacw:item/ethereal_talisman_gui"
   }
 }
