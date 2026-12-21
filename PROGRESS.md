@@ -255,3 +255,11 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Replaced `src/main/resources/assets/ashenremnants/textures/item/exo_prism.png` with that exact converted image. The Exo Mechs Core item model already points to `ashenremnants:item/exo_prism`.
 - No armor icons, Auric Tesla icons/models, Exo-Tech wearable assets, other item icons, or item registrations were changed in this step.
 - Build and in-game visual verification are pending.
+
+
+## Exo Prism icon proportion adjustment — 2026-12-21
+
+- Widened the user's supplied Exo Prism PNG from 32×52 to 36×52 pixels using nearest-neighbor scaling, retaining transparency and crisp pixel edges.
+- The Exo Mechs Core model continues to reference `ashenremnants:item/exo_prism`.
+- No other item icons, armor icons, Auric Tesla icons/models, Exo-Tech assets, IDs, or recipes were changed.
+- CI build and in-game appearance require verification.
