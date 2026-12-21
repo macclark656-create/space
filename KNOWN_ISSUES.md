@@ -1,11 +1,11 @@
 # KNOWN ISSUES
 
-Status cross-checked against `PROGRESS.md` and source notes on 2026-12-21. Re-check these items as implementation advances.
+Status refreshed 2026-12-20 against current source and `PROGRESS.md`. Re-check after each implementation or CI milestone.
 
 ## Exo-Tech — first priority
 
 - Four Exo-Tech armor items and four Create mechanical-crafting recipes are registered. A first-pass GeckoLib renderer references the Mars geometry/base texture, but equipped rendering is not in-game verified. The renderer factory is now marked `@OnlyIn(Dist.CLIENT)` (commit `feea121bfde5d8574c910ec9b85991a987e31e52`) as a classloading-safety measure; dedicated-server startup and client rendering still need testing. Armor-slot alignment also needs testing. Inventory art remains basic.
-- The item controller still returns `PlayState.STOP`, the renderer returns no animation resource, and no emissive glow-mask pass exists.
+- The item controller now plays an original looping idle animation, the renderer supplies its animation resource, and an `AutoGlowingGeoLayer` is attached. The new build and equipped in-game appearance remain unverified.
 - Distinct passive effects are present server-side: visor night vision, cuirass resistance, greaves jump boost, and treads slow falling. These are an initial implementation, not verified final player-facing abilities; test and refine their balance, feedback, and behavior in-game.
 - The Exo Mechs Core item is registered and required by the four mechanical-crafting recipes, but no Exo Mechs encounter exists to provide it as a survival progression drop.
 - Exo Discharge is registered with Iron's Spells and currently exposed through creative-tab test scrolls. A balanced survival acquisition path is missing.
@@ -26,7 +26,7 @@ Status cross-checked against `PROGRESS.md` and source notes on 2026-12-21. Re-ch
 
 ## Weapons, spells, and progression
 
-- Weapon, spell, projectile, and accessory foundations are not equivalent to complete reference-matched behavior.
+- Spell and accessory foundations are not equivalent to complete reference-matched behavior. Existing accessories now display a localized tooltip describing their compatible-slot requirement and number of attribute effects; actual slot availability and modifier behavior still require in-game testing.
 - Implement signature attacks, animations, projectile behavior, sounds, effects, drops, recipes, and progression links; test in-game.
 - Survival acquisition and Create progression paths need end-to-end validation.
 
@@ -42,7 +42,16 @@ Status cross-checked against `PROGRESS.md` and source notes on 2026-12-21. Re-ch
 
 - The RoACW 1.2.4 reference extraction audit is recorded in `docs/roacw-reference-extraction-audit.md`.
 - The JAR has 12 weapon geometry references, two spell geometry references, multiple animated spell texture groups, and 22 exact animation JSON files under its animations directory.
-- Mars armor's source animation file has an `idle` identifier but no bone channels. Do not report source animation integration as complete.
-- Exo-Tech's separate glow-mask texture is in the mod resource tree, but an emissive render pass is absent.
+- Mars armor's source animation file has an `idle` identifier but no bone channels. The current Exo-Tech idle is newly authored against existing geometry bones; do not describe it as copied source animation.
+- Exo-Tech's separate glow-mask texture is in the mod resource tree and an emissive layer is attached; visual output remains unverified in-game.
 - `ExoDischargeSpell` is the only inspected Ashen Remnants spell implementation in this slice. Its survival acquisition path remains incomplete, and no source spell geometry is connected to a project projectile renderer.
 - Weapon and spell references have not yet been mapped to approved in-mod items/entities. Do not invent source-to-project mappings.
+
+
+## Freshness checkpoint — 2026-12-20
+
+- Exo-Tech idle animation commits: `230f7819ca3ce368d8a37fe37bc29a9f2461cdf8`, `d5fce44cf0f4f7a7e275b1dcb515f88bbdf929f5`, `bc2002945c6d33866406476be295c40b294d64bc`.
+- Accessory tooltip and localization commits: `4c7b9637230a56ad5d5f669f9a80d6eb8df48649`, `c99abe6b5ff071e7e53a5a41c5cfbceb31d7eb9a`.
+- Auric Tesla's source animation JSON is an empty looping idle with no bone channels. It is not connected to a project renderer, and Auric Tesla is still not implemented as a playable set.
+- Recent CI runs are queued/in progress at the time of this checkpoint. Wait for a successful run before calling the new Java/resource changes build-verified.
+- Continue to refresh this file whenever a fix or new limitation is found. See `docs/change-notes/2026-12-20-accessory-tooltip-and-freshness.md` for the standing documentation/verification rule.
