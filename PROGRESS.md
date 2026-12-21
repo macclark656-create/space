@@ -207,3 +207,7 @@ Completed an icon-only pass for the red-marked non-weapon inventory items: five 
 ## Follow-up Exo inventory reference fixes — 2026-12-21
 
 Restored all four Auric Tesla inventory icons to the prior known-good sprites from commit `a51daf95cc1b41be5b8d6bb447d9637e3137903e`. Replaced the Exo Circuit icon with the user's supplied Mysterious Circuitry image and Exo Mechs Core icon with the user's Exo Prism image. No recipes, registry IDs, or wearable armor assets changed. Build and client-side rendering verification pending.
+
+## JAR accessory icon reference pass — 2026-12-21
+
+Added original 16x16 inventory icon redraws and generated-item models for the four JAR-verified Curios `elemental_gauntlet`, `elemental_quiver`, `burst_sheath`, and `high_ruler_shield`. The JAR registry, GUI sprites, textures and models were inspected for fidelity; protected JAR sprite files were not copied. These are visual assets only and are not registered as obtainable items or given gameplay behavior. Build and in-game rendering validation pending.
