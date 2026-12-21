@@ -251,6 +251,15 @@ for piece in ("helmet", "chestplate", "leggings", "boots"):
     if not item_model.is_file():
         errors.append(f"required Auric Tesla item model is missing: {item_model.relative_to(ROOT)}")
 
+auric_lang = ASSETS / "ashenremnants" / "lang" / "en_us.json"
+if auric_lang.is_file():
+    translations = read_json(auric_lang)
+    if isinstance(translations, dict):
+        for piece in ("helmet", "chestplate", "leggings", "boots"):
+            key = f"item.ashenremnants.auric_tesla_{piece}"
+            if not isinstance(translations.get(key), str) or not translations[key]:
+                errors.append(f"{auric_lang.relative_to(ROOT)}: missing Auric Tesla localization key {key!r}")
+
 if errors:
     print("Resource validation failed:")
     for error in errors:
