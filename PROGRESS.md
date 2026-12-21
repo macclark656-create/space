@@ -211,3 +211,7 @@ Restored all four Auric Tesla inventory icons to the prior known-good sprites fr
 ## JAR accessory icon reference pass — 2026-12-21
 
 Added original 16x16 inventory icon redraws and generated-item models for the four JAR-verified Curios `elemental_gauntlet`, `elemental_quiver`, `burst_sheath`, and `high_ruler_shield`. The JAR registry, GUI sprites, textures and models were inspected for fidelity; protected JAR sprite files were not copied. These are visual assets only and are not registered as obtainable items or given gameplay behavior. Build and in-game rendering validation pending.
+
+## Original RoACW accessory inventory sprites — 2026-12-21
+
+Corrected the four accessory item models to reference the exact GUI icon textures supplied by the installed RoACW mod (`roacw:item/elemental_gauntlet_gui`, `elemental_quiver_gui`, `burst_sheath_gui`, `high_ruler_shield_gui`). Confirmed all four files exist in `roacw-1.2.4.jar`. Removed the previous local redraw PNGs; no JAR art is copied into this repository. RoACW must be installed at runtime. Build/client validation pending.
