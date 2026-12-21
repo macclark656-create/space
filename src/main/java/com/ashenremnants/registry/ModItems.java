@@ -60,10 +60,10 @@ public final class ModItems {
     public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_EXO_CIRCUIT =
             ITEMS.register("incomplete_exo_circuit", () -> new SequencedAssemblyItem(new Item.Properties()));
 
-    public static final DeferredItem<ArmorItem> EXO_TECH_HELMET = tab(exoArmor(ArmorItem.Type.HELMET, 45));
-    public static final DeferredItem<ArmorItem> EXO_TECH_CHESTPLATE = tab(exoArmor(ArmorItem.Type.CHESTPLATE, 45));
-    public static final DeferredItem<ArmorItem> EXO_TECH_LEGGINGS = tab(exoArmor(ArmorItem.Type.LEGGINGS, 45));
-    public static final DeferredItem<ArmorItem> EXO_TECH_BOOTS = tab(exoArmor(ArmorItem.Type.BOOTS, 45));
+    public static final DeferredItem<ExoTechArmorItem> EXO_TECH_HELMET = tab(exoArmor(ArmorItem.Type.HELMET, 45));
+    public static final DeferredItem<ExoTechArmorItem> EXO_TECH_CHESTPLATE = tab(exoArmor(ArmorItem.Type.CHESTPLATE, 45));
+    public static final DeferredItem<ExoTechArmorItem> EXO_TECH_LEGGINGS = tab(exoArmor(ArmorItem.Type.LEGGINGS, 45));
+    public static final DeferredItem<ExoTechArmorItem> EXO_TECH_BOOTS = tab(exoArmor(ArmorItem.Type.BOOTS, 45));
 
     // ---- weapons ----
     public static final DeferredItem<EmberfangRapierItem> EMBERFANG_RAPIER =
