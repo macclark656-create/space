@@ -6,23 +6,11 @@ Scope: armor only. Accessories remain paused.
 
 ## Purpose
 
-Record the current armor implementation state before making further changes. This audit prevents source mappings and visual details from being guessed. It is not a claim that the armor sets are complete.
+Record the current armor implementation state and distinguish JAR-confirmed source armor from project-specific concepts. This is not a claim that the armor sets are complete.
 
-## Current Ashen Remnants implementation
+## Confirmed source JAR inventory
 
-| Planned set | Current repository state | Remaining work |
-|---|---|---|
-| Exo-Tech | Four armor items, material, Create recipes, passive per-piece effects, Mars-based GeckoLib renderer, original idle animation, and glow-mask layer are present. | Validate equipped rendering and animation in-game; verify alignment and emissive output; replace/finish any temporary inventory presentation; verify survival progression and final piece abilities. |
-| Ashen Plate | Four basic armor items and armor material are registered. | Detailed custom 3D equipped model, authored texture set, effects, and in-game verification. |
-| Voidweave | Four basic armor items and armor material are registered. | Detailed custom 3D equipped model, authored texture set, effects, and in-game verification. |
-| Auric Tesla | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Confirm approved project identity and source mapping; author original model, texture, renderer, item registrations, animation, and progression. |
-| Demonshade | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Use the owner's supplied reference; preserve the recognizable flame-like headpiece; author original geometry, texture, renderer, registrations, and progression. |
-| Catastrophe | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Confirm its intended source mapping and requirements before authoring. |
-| Cataclysm | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Confirm its intended source mapping and requirements before authoring. |
-
-## Source JAR armor inventory
-
-The inspected RoACW 1.2.4 JAR contains these armor geometry resources:
+The uploaded RoACW 1.2.4 JAR was inspected directly. Its armor geometry resources are:
 
 - `arsenal_t1_armor.geo.json`
 - `arsenal_t1_armor_alt.geo.json`
@@ -34,7 +22,21 @@ The inspected RoACW 1.2.4 JAR contains these armor geometry resources:
 - `mars_armor.geo.json`
 - `plaguebringer_armor.geo.json`
 
-The source inventory is also recorded in `docs/source-armor-asset-inventory.md`. The JAR's source filenames are not automatically one-to-one mappings to the seven planned Ashen Remnants sets. Keep unverified mappings unassigned.
+Related armor textures exist for Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer.
+
+**Ashen Plate and Voidweave are not present in the JAR.** A direct archive inventory found no matching armor geometry, texture, animation, or item resource names for either. They are removed from the active armor lineup. The earlier statement that these two sets had four-piece project registrations was not supported by the current code search; no matching AshenPlate or Voidweave identifiers were found in the repository search. Do not create or restore them unless the owner separately requests original non-JAR armor concepts.
+
+The JAR's source filenames are not automatically one-to-one mappings to every planned Ashen Remnants armor name. Keep unverified mappings unassigned.
+
+## Current Ashen Remnants implementation
+
+| Planned set | Current repository state | Remaining work |
+|---|---|---|
+| Exo-Tech | Four armor items, material, Create recipes, passive per-piece effects, Mars-based GeckoLib renderer, original idle animation, and glow-mask layer are present. | Validate equipped rendering and animation in-game; verify alignment and emissive output; finish inventory presentation; verify survival progression and final piece abilities. |
+| Auric Tesla | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Confirm approved project identity/source mapping; author original model, texture, renderer, item registrations, animation, and progression. |
+| Demonshade | No playable armor item set or project renderer integration found in the inspected Java/resource tree. | Use the owner's supplied reference; preserve the recognizable flame-like headpiece; author original geometry, texture, renderer, registrations, and progression. |
+| Catastrophe | No complete playable armor item set found in the inspected project tree. | Confirm its approved requirements and source mapping before authoring. |
+| Cataclysm | No complete playable armor item set found in the inspected project tree. | Confirm its approved requirements and source mapping before authoring. |
 
 ## Existing Exo-Tech technical state
 
@@ -53,8 +55,7 @@ The JAR is a reference only and declares All Rights Reserved. Do not copy its pr
 1. Finish and validate Exo-Tech's equipped model/texture/animation pipeline.
 2. Implement Auric Tesla as the next new custom armor set after confirming its approved mapping.
 3. Implement Demonshade from the owner's reference, especially its flame-like headpiece.
-4. Implement the remaining planned sets: Catastrophe and Cataclysm.
-5. Finish Ashen Plate and Voidweave custom presentation.
-6. Run resource validation, Gradle build, CI, client startup, and in-game armor checks. Record each verification level separately.
+4. Implement Catastrophe and Cataclysm after confirming their approved requirements and mappings.
+5. Run resource validation, Gradle build, CI, client startup, and in-game armor checks. Record each verification level separately.
 
-Do not call the armor program finished until all seven planned sets have their intended four-piece content, original custom visuals, required safe abilities/progression, and appropriate verification. If any source or testing dependency remains unavailable, mark that specific part incomplete rather than claiming completion.
+Do not call the armor program finished until all remaining approved sets have their intended four-piece content, original custom visuals, required safe abilities/progression, and appropriate verification. Ashen Plate and Voidweave are not part of the current lineup.
