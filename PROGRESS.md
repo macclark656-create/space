@@ -6,7 +6,7 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 
 - Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21 target.
 - GitHub Actions build run **#50** completed successfully on commit `1baf882`: resource validation, exact dependency fetch, Java/Gradle setup, JAR build, and artifact upload all passed. The uploaded `ashen-remnants-jar` artifact is available from the run.
-- CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded.
+- CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded. The Exo-Tech renderer checkpoint commit `cbd1c0f8b19ea13892b485b82ee40b69aa4b5328` has GitHub Actions run #104 in progress as of 2026-12-20; check that run before claiming the renderer builds.
 - Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, and full-set modifiers are present. A new server-side armor ability handler now grants a distinct passive subsystem per equipped piece: visor night vision, cuirass resistance, greaves jump boost, and treads slow falling. The four Create mechanical-crafting recipes require an `Exo Mechs Core`; the core item is registered, but its boss-drop acquisition is not yet implemented.
 - Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
 - Boss progression enum, world-wide progression data, generic summon-item class, and a debug command are present as foundations.
@@ -22,14 +22,14 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Added the original Mars armor Bedrock geometry to the actual Gradle resource tree at `src/main/resources/assets/ashenremnants/geo/armor/mars_armor.geo.json`.
 - Added byte-for-byte source copies of `mars_armor.png` and `mars_armor_glowmask.png` to `src/main/resources/assets/ashenremnants/textures/armor/`. Their Git blob SHAs match the original source files, confirming exact copies. The earlier root-level `assets/ashenremnants/` archive copies are not relied on for runtime packaging.
 - The geometry and both textures are now in `src/main/resources`, so Gradle can package them as mod resources. This does **not** mean the model is rendered by the game yet.
-- GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. No GeckoLib armor renderer/client extension is registered yet.
+- GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. A first-pass GeckoLib-backed Exo-Tech armor item/renderer integration has since been added (`ExoTechArmorItem.java`, `ExoTechArmorRenderer.java`, and the Exo-Tech registrations in `ModItems.java`). It is not yet build-verified or in-game verified; confirm the current CI run and exact GeckoLib 4.9.6 API compatibility before treating it as complete. The glow-mask emissive pass and source animation hookup remain unfinished.
 - The new resource validator now guards the imported geometry and texture dimensions against accidental corruption. Next: confirm the source-model-to-armor-item mapping, implement a client-side GeoArmorRenderer with a verified GeckoLib 4.9.6 API, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
 
 ## Remaining work — not complete
 
 | Area | Current state |
 |---|---|
-| Exo-Tech detailed custom 3D equipped model | Not implemented; current armor uses the vanilla humanoid armor layer |
+| Exo-Tech detailed custom 3D equipped model | First-pass GeckoLib renderer integration added against the Mars source model; build and in-game rendering still unverified |
 | Reference-matched Exo-Tech textures and inventory art | Existing assets are tiny/basic and need replacement |
 | Four distinct player-facing Exo-Tech piece abilities | First implementation added as passive per-piece effects (night vision, resistance, jump boost, slow falling); requires in-game balance/UX verification and may be refined |
 | Exo-Tech progression gate | Partially implemented: all four Create recipes require `ashenremnants:exo_mechs_core`; item registration and name are present, but the Exo Mechs boss does not yet exist to drop it |
