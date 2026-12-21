@@ -18,8 +18,8 @@ The active focus is armor, then safe spell presentation and animation work. Keep
 - [x] Inspect the uploaded `roacw-1.2.4.jar` armor resource inventory and record source names without inventing mappings to Ashen Remnants set names.
 - [ ] Finish and validate Exo-Tech's equipped model, texture, animation, glow, and four-piece presentation. The renderer and authored idle animation are connected, but in-game rendering is not verified.
 - [x] Stage the existing independently authored Auric Tesla Blockbench geometry and 128×128 texture under the runtime resource tree without changing geometry, pivots, or UVs.
-- [ ] Complete Auric Tesla's Blockbench/GeckoLib compatibility pass first: its current 13-bone draft uses `head`/`body`/`rightArm`/`leftArm`/`rightLeg`/`leftLeg` roots, unlike the Exo-Tech renderer's `biped*` root convention. Preserve the independent design and texture while adapting the bone/slot structure; only then add item/material registrations and a renderer.
-- [ ] Add approved progression/recipes only after confirming project ingredients and dependencies; the source recipes rely on Cataclysm items and a source-specific tag. The source JAR's empty idle animation must not be presented as visible motion.
+- [x] Adapt Auric Tesla's independent 13-bone geometry to the GeckoLib `biped*` root and `armor*` child convention while preserving all cube geometry and UVs. Added runtime renderer, material, four registered armor items, creative-tab entries, item models, and localization.
+- [ ] Add approved survival progression/recipes and a repair ingredient only after confirming project dependencies; source recipes rely on Cataclysm items and a source-specific tag. Inventory icons, glow treatment, animation, and client rendering remain to be validated. The source JAR's empty idle animation must not be presented as visible motion.
 - [ ] Implement Demonshade armor from the owner's supplied reference. Preserve its recognizable flame-like headpiece; avoid generic replacement shapes. Author original geometry, textures, renderer, registrations, and progression.
 - [ ] Implement Catastrophe and Cataclysm after confirming their approved requirements and source mappings.
 - [x] Check Ashen Plate and Voidweave against the uploaded JAR; neither exists in the source archive, so both are removed from the active armor lineup. Do not add them unless the owner separately requests original non-JAR armor concepts.
@@ -84,3 +84,8 @@ Start with the Exo-Tech equipped-rendering and animation validation path, then m
 ## Auric Tesla preflight result — 2026-12-21
 
 The existing independent model is not ready for direct renderer hookup. The bone hierarchy must be adapted deliberately to the GeckoLib armor convention, with the silhouette and texture preserved. See `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`. No code or asset changes were made in the preflight.
+
+
+## Auric Tesla runtime integration — 2026-12-21
+
+Runtime item/material/renderer integration is now committed. The current set is registered and equip-capable in code, but survival acquisition, repair, final inventory art, glow/animation, and in-game validation remain incomplete. See `docs/change-notes/2026-12-21-auric-tesla-runtime-integration.md`.
