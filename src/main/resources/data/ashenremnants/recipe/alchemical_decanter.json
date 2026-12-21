@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BVB",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "V": {
+      "item": "ashenremnants:void_thread"
+    }
+  },
+  "result": {
+    "id": "ashenremnants:alchemical_decanter",
+    "count": 1
+  }
+}
