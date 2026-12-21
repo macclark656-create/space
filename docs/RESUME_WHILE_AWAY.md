@@ -99,3 +99,8 @@ The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implemen
 - Protection reference values are helmet 13, chestplate 18, leggings 16, boots 13; durability multiplier 45; enchantment 18; toughness 10; knockback resistance 0. Repair ingredient remains empty.
 - No survival recipes/progression, dedicated item icons, glow layer, or visible animation are implemented. Source recipes rely on unconfirmed Cataclysm items/tags.
 - CI run #223 was queued at last check. No build or in-game verification is claimed.
+
+
+## Auric Tesla art quality note — 2026-12-21
+
+The runtime hookup exists, but a direct visual inspection of the existing 128×128 PNG shows a flat color-swatch/geometric-motif atlas rather than finished armor texturing. The 13-bone/19-cube geometry is also a compact draft. Continue with a dedicated detail pass against an approved reference before considering Auric Tesla's visuals complete. The current renderer hookup is not in-game verified.
