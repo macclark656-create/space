@@ -133,7 +133,7 @@ public final class ModItems {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () ->
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + AshenRemnants.MODID))
-                    .icon(() -> new ItemStack(ASH_INGOT.get()))
+                    .icon(() -> new ItemStack(EXO_ALLOY_INGOT.get()))
                     .displayItems((params, out) -> {
                         TAB_ORDER.forEach(s -> out.accept(s.get()));
                         // Test access to the Exo-Tech spell: Iron's Spells scrolls, levels 1-5.
