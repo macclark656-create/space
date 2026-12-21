@@ -230,3 +230,10 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 - Exo Mechs Core continues to reference `ashenremnants:item/exo_prism`.
 - No other item or armor icons, Auric Tesla assets, Exo-Tech assets, registrations, or recipes were changed.
 - Verify the CI build and in-game inventory appearance.
+
+
+## Arsenal T1 — registration foundation (2026-12-21)
+
+- Registered `arsenal_t1_visor`, `arsenal_t1_cloak`, `arsenal_t1_pants`, and `arsenal_t1_boots`. Source protection, durability multiplier, enchantment override, and non-damageable behavior were confirmed from the uploaded JAR.
+- All visuals are temporary vanilla iron placeholders. Independently author the recognizable hooded poncho/shoulder silhouette, texture/glow art, and four inventory icons. Add the source-confirmed +125 mana and +5% spell power attributes, verify material sound/repair behavior, and create a progression recipe only after its source ingredients are confirmed.
+- CI run `50880823771` for the progress documentation commit was in progress when checked. No build pass or in-game rendering test is claimed.
