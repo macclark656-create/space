@@ -25,6 +25,14 @@ public final class ModArmorMaterials {
                     List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "exo_tech"))),
                     3.0F, 0.1F));
 
+    // Reference-confirmed Auric Tesla protection/enchantment/toughness values.
+    // Repair ingredient is intentionally empty until a project-approved progression material is defined.
+    public static final Holder<ArmorMaterial> AURIC_TESLA = ARMOR_MATERIALS.register("auric_tesla", () ->
+            new ArmorMaterial(defense(13, 18, 16, 13), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.EMPTY,
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "auric_tesla"))),
+                    10.0F, 0.0F));
+
     private static EnumMap<ArmorItem.Type, Integer> defense(int boots, int chest, int legs, int helmet) {
         EnumMap<ArmorItem.Type, Integer> map = new EnumMap<>(ArmorItem.Type.class);
         map.put(ArmorItem.Type.BOOTS, boots);
