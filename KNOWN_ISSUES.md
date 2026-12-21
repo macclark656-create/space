@@ -119,3 +119,5 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 - The stale armor attribute logic was removed; the Ashen tier repair ingredient now uses vanilla iron ingots; the creative-tab icon now uses the registered Exo Alloy Ingot.
 - Runs #273 and #274 were queued after the first two corrective commits at the last check. Recheck the newest run before reporting a build pass. No successful build or JAR artifact is verified for these changes yet.
 - Details: `docs/change-notes/2026-12-21-ci-compile-reference-cleanup.md`.
+
+- **2026-12-21 follow-up:** Run #279 failed with one Java syntax error (`else` without `if`) in `GearAttributeHandler.java:39`. Corrected the first remaining Exo-Tech condition to `if` in commit `776f3e841c4ca061934b915c99cabb51219f9d83`. Await the workflow for this commit; no successful build claimed.
