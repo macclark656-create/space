@@ -86,3 +86,11 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 
 - Removed both sets' item and material registrations, eight item models, eight item textures, four armor-layer textures, and eight recipes.
 - Verify the next resource validator/build after the cleanup. No in-game testing has been performed.
+
+
+## Auric Tesla renderer preflight — 2026-12-21
+
+- The staged independent 13-bone geometry uses top-level roots `head`, `body`, `rightArm`, `leftArm`, `rightLeg`, and `leftLeg`, while the current Exo-Tech GeckoLib armor geometry follows the `biped*` root convention. Do not wire the current draft directly to the Exo-Tech renderer without adapting and validating the bone/slot structure.
+- The source JAR's Auric Tesla idle animation contains no bone channels; a separate original animation is needed if visible movement is desired.
+- Source Auric Tesla crafting recipes depend on Cataclysm armor/items and a source-specific tag. Confirm compatible project dependencies before authoring recipes.
+- No Auric Tesla code/assets were changed during this preflight. The integration blockers and next steps are recorded in `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`.
