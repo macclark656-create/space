@@ -108,3 +108,6 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 
 - Visual inspection of the actual independent 128×128 texture shows flat color swatches and geometric motifs rather than a finished detailed armor texture. The 13-bone/19-cube geometry is a compact draft, not the intended detailed final model.
 - The runtime renderer/item registration is now wired, but the visual design still needs a dedicated detail pass against an approved Auric Tesla reference. Do not mark the set visually complete based only on renderer registration.
+
+
+- Source comparison confirms the Auric Tesla reference geometry has 41 bones/74 cubes at 256×256, while the independent Ashen Remnants draft has 13 bones/19 cubes at 128×128. Keep the original assets and author an independent detail pass; do not import protected source geometry or textures.
