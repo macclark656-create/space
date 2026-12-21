@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 import java.util.function.Supplier;
 
 public enum ModTiers implements Tier {
-    ASHEN(1800, 7.0F, 2.5F, 14, () -> Ingredient.of(ModItems.ASH_INGOT.get())),
+    ASHEN(1800, 7.0F, 2.5F, 14, () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT)),
     STORMGLASS(900, 9.0F, 1.5F, 22, () -> Ingredient.of(net.minecraft.world.item.Items.AMETHYST_SHARD));
 
     private final int uses;
