@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/exo_plating"
+    "layer0": "roacw:item/dubious_plating"
   }
 }
