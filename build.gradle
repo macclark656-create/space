@@ -27,6 +27,8 @@ neoForge {
 // Compile jars are fetched by scripts/fetch-deps.sh (URLs + hashes from your pack).
 dependencies {
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    // GeckoLib is required at runtime for the source Bedrock-geometry armor renderer.
+    runtimeOnly files('libs/geckolib-neoforge-1.21.1-4.9.6.jar')
 }
 
 tasks.withType(ProcessResources).configureEach {
