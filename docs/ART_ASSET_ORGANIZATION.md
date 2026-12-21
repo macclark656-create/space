@@ -18,14 +18,14 @@ The original RoACW reference assets are already present in the repository in the
 
 Do not move the existing source folders just to make the layout look neater. Existing model/resource references may depend on these paths. Keep the original source files intact and use the Blockbench folders for reviewed working copies.
 
-## Geometry-first workflow
+## Geometry approval and texture phase
 
-1. Work on one armor model at a time, starting with Auric Tesla.
-2. Copy the relevant source geometry into its own `assets/blockbench/<model-name>/` working folder. Preserve the source file and record its original path.
-3. Review the untextured geometry first: overall silhouette, scale, proportions, front/side/back shape, armor-piece separation, pivots, and depth.
-4. Do not apply or adjust textures until the geometry has been reviewed and approved.
-5. After geometry approval, apply the matching original texture and glow mask. Then check UV placement, color accuracy, transparency, and emissive areas.
-6. Only after the textured model is reviewed should it be considered ready for runtime integration.
+- User approval: all source geometry files are accepted as-is. Do not redesign, rebuild, or replace the approved geometry.
+- Preserve each original geometry file and its hierarchy, pivots, cube layout, and UV coordinates.
+- Next phase: match the existing geometry to its original PNG textures and glow masks, then verify UV alignment, color, transparency, and emissive regions.
+- Start with Auric Tesla, then continue through the remaining armor sets.
+- Keep any texture/material adaptations separate from the approved source geometry and record their source paths.
+- Runtime integration follows after texture matching and review.
 
 ## Auric Tesla source set
 
