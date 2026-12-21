@@ -14,12 +14,14 @@ import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.function.Consumer;
 
 public final class ExoTechArmorItem extends ArmorItem implements GeoItem {
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.mars_armor.idle");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public ExoTechArmorItem(net.minecraft.core.Holder<ArmorMaterial> material, Type type, Properties properties) {
@@ -28,7 +30,8 @@ public final class ExoTechArmorItem extends ArmorItem implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "exo_tech_idle", 0, state -> PlayState.STOP));
+        controllers.add(new AnimationController<>(this, "exo_tech_idle", 0,
+                state -> state.setAndContinue(IDLE)));
     }
 
     @Override
