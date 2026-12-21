@@ -1,0 +1,31 @@
+# Auric Tesla armor runtime integration — 2026-12-21
+
+## Implemented
+
+- Added `auric_tesla_armor_runtime.geo.json`, a GeckoLib-compatible runtime adaptation of the existing independently authored 13-bone Blockbench geometry.
+- Preserved all 19 cubes, cube origins/sizes, pivots, rotations, UVs, and the existing 128×128 texture atlas. The adaptation changes the six body-part root names and inserts standard armor child bones:
+  - `head` → `bipedHead` → `armorHead`
+  - `body` → `bipedBody` → `armorBody`
+  - positive-X `rightArm` → `bipedLeftArm` → `armorLeftArm`
+  - negative-X `leftArm` → `bipedRightArm` → `armorRightArm`
+  - positive-X `rightLeg` → `bipedLeftLeg` → `armorLeftLeg`
+  - negative-X `leftLeg` → `bipedRightLeg` → `armorRightLeg`
+- Added `AuricTeslaArmorItem` and `AuricTeslaArmorRenderer`, using the independent runtime geometry and staged project texture.
+- Registered Auric Tesla armor material and all four armor items (helmet, chestplate, leggings, boots), added them to the Ashen Remnants creative tab, and added item models/localized names.
+- Applied reference-confirmed protection values (helmet 13, chestplate 18, leggings 16, boots 13), enchantment value 18, toughness 10, and zero knockback resistance. Durability multiplier is 45. The vanilla equip sound is Netherite as a project fallback.
+- Repair ingredient is currently empty because a project-approved repair/progression ingredient has not been confirmed.
+- Added an empty animation resource and intentionally did not invent idle motion; the source JAR's Auric Tesla idle entry has no bone channels.
+
+## Still incomplete / not verified
+
+- No crafting recipes or survival progression path have been added. Source recipes depend on Cataclysm items and a source-specific tag that are not confirmed as project dependencies.
+- No dedicated glow-mask layer has been added; the staged independent Blockbench texture is the renderer's base texture.
+- Item inventory icons currently use the existing armor texture atlas as a temporary shared icon source.
+- No Gradle build, CI pass, client startup, dedicated-server startup, or in-game equipped-rendering test has completed at this checkpoint. The latest CI run was queued.
+- Demonshade remains deferred and untouched. Accessories remain paused.
+
+## Validation performed
+
+- Parsed the runtime geometry JSON.
+- Confirmed 19 bones, 19 cubes, all parent references resolve, and no cube data was removed.
+- Confirmed all four item model files and localization keys were created.
