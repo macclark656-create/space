@@ -8,6 +8,7 @@ import com.ashenremnants.item.AttributeAccessoryItem;
 import com.ashenremnants.item.AttributeAccessoryItem.Mod;
 import com.ashenremnants.item.EmberfangRapierItem;
 import com.ashenremnants.item.ExoTechArmorItem;
+import com.ashenremnants.item.AuricTeslaArmorItem;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -49,6 +50,12 @@ public final class ModItems {
     public static final DeferredItem<ExoTechArmorItem> EXO_TECH_CHESTPLATE = tab(exoArmor(ArmorItem.Type.CHESTPLATE, 45));
     public static final DeferredItem<ExoTechArmorItem> EXO_TECH_LEGGINGS = tab(exoArmor(ArmorItem.Type.LEGGINGS, 45));
     public static final DeferredItem<ExoTechArmorItem> EXO_TECH_BOOTS = tab(exoArmor(ArmorItem.Type.BOOTS, 45));
+
+    // Auric Tesla: independent Blockbench geometry, texture, and GeckoLib renderer.
+    public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_HELMET = tab(auricTeslaArmor(ArmorItem.Type.HELMET));
+    public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_CHESTPLATE = tab(auricTeslaArmor(ArmorItem.Type.CHESTPLATE));
+    public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_LEGGINGS = tab(auricTeslaArmor(ArmorItem.Type.LEGGINGS));
+    public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_BOOTS = tab(auricTeslaArmor(ArmorItem.Type.BOOTS));
 
     // ---- weapons ----
     public static final DeferredItem<EmberfangRapierItem> EMBERFANG_RAPIER =
@@ -153,6 +160,18 @@ public final class ModItems {
         };
         return ITEMS.register(name, () -> new ExoTechArmorItem(ModArmorMaterials.EXO_TECH, type,
                 new Item.Properties().durability(type.getDurability(durabilityMult))));
+    }
+
+    private static DeferredItem<AuricTeslaArmorItem> auricTeslaArmor(ArmorItem.Type type) {
+        String name = switch (type) {
+            case HELMET -> "auric_tesla_helmet";
+            case CHESTPLATE -> "auric_tesla_chestplate";
+            case LEGGINGS -> "auric_tesla_leggings";
+            case BOOTS -> "auric_tesla_boots";
+            case BODY -> throw new IllegalArgumentException("Auric Tesla armor does not support the body slot");
+        };
+        return ITEMS.register(name, () -> new AuricTeslaArmorItem(ModArmorMaterials.AURIC_TESLA, type,
+                new Item.Properties().durability(type.getDurability(45))));
     }
 
     private static DeferredItem<ArmorItem> armor(String name, net.minecraft.core.Holder<ArmorMaterial> mat, ArmorItem.Type type, int durabilityMult) {
