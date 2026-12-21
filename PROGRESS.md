@@ -65,3 +65,13 @@ Current Exo-Tech renderer inspection confirms:
 - `ExoTechArmorItem` registers an idle controller that always returns `PlayState.STOP`.
 - No glow-mask emissive pass exists.
 - The referenced equipped model has not been verified in-game.
+
+
+## RoACW reference extraction audit — 2026-12-21
+
+- Inspected the owner-provided JAR and extracted 550 resource files to the temporary working area for local inspection: 245 JSON resources, 230 PNGs, 35 texture metadata files, and 40 OGG files.
+- Added `docs/roacw-reference-extraction-audit.md` with the checked source paths, weapon/spell/armor groupings, selected animation identifiers, and implementation gaps. The source files themselves were not added to GitHub.
+- Confirmed 12 weapon geometry references, Burning Meteor and Earth Splitter spell geometry, animated spell texture groups, and 22 exact `.animation.json` files.
+- Important animation finding: the source Mars armor animation JSON contains an `idle` entry with no bone channels. The current Exo-Tech controller is still STOP/no-op, so no visible armor animation can be claimed.
+- Current spell code includes Exo Discharge registration and radial lightning behavior, but survival acquisition remains unfinished. No source spell geometry is connected to an Ashen Remnants projectile renderer yet.
+- No new armor/weapon/spell runtime feature is marked complete by this audit. The next code milestone is to resolve Exo-Tech client-safe renderer lifecycle and glow-mask rendering, then map Auric Tesla and individual weapon/spell assets to approved implementations.
