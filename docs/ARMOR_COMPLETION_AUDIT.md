@@ -44,6 +44,10 @@ The JAR's source filenames are not automatically one-to-one mappings to every pl
 - Added copies to the runtime resource paths `src/main/resources/assets/ashenremnants/geo/armor/auric_tesla_armor.geo.json` and `src/main/resources/assets/ashenremnants/textures/armor/auric_tesla_armor.png`.
 - Geometry, bone pivots, cube positions, and UVs were not modified. Texture is 128×128.
 - This is asset staging only: no Auric Tesla item registration, material, renderer, recipe, animation, or in-game verification has been added yet.
+- Integration preflight found 13 bones with six top-level bones named `head`, `body`, `rightArm`, `leftArm`, `rightLeg`, and `leftLeg`. The existing Exo-Tech GeckoLib renderer uses the conventional `bipedHead`, `bipedBody`, `bipedRightArm`, `bipedLeftArm`, `bipedRightLeg`, and `bipedLeftLeg` roots. The current Auric Tesla draft must receive a deliberate Blockbench/renderer compatibility pass before it is connected; do not assume it is plug-compatible.
+- The source JAR's Auric Tesla animation has an empty looping `idle` entry with no bone channels. It cannot be used as a visible animation.
+- The source material's reference values are boots 13, chestplate 18, leggings 16, helmet 13 protection; durability multiplier 45; enchantment value 18; toughness 10; and zero knockback resistance. These are recorded for reference only, not copied compiled implementation.
+- The four source crafting recipes depend on Cataclysm armor/items and a source-specific tech-armor tag. Confirm equivalent approved project dependencies before creating any Ashen Remnants recipe.
 
 ## Existing Exo-Tech technical state
 
@@ -60,7 +64,7 @@ The JAR is a reference only and declares All Rights Reserved. Do not copy its pr
 ## Next implementation order
 
 1. Finish and validate Exo-Tech's equipped model/texture/animation pipeline.
-2. Implement Auric Tesla as the next new custom armor set after confirming its approved mapping.
+2. Complete Auric Tesla's Blockbench/GeckoLib bone and slot compatibility pass while preserving the independent design; then wire registrations and renderer and validate in a client. Confirm progression ingredients before authoring recipes.
 3. Implement Demonshade from the owner's reference, especially its flame-like headpiece.
 4. Implement Catastrophe and Cataclysm after confirming their approved requirements and mappings.
 5. Run resource validation, Gradle build, CI, client startup, and in-game armor checks. Record each verification level separately.
