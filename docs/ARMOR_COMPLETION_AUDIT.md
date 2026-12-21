@@ -24,7 +24,7 @@ The uploaded RoACW 1.2.4 JAR was inspected directly. Its armor geometry resource
 
 Related armor textures exist for Arsenal T1, Auric Tesla, Distorted Envoy, Earthen Paladin, Fearmonger, Mars, and Plaguebringer.
 
-**Ashen Plate and Voidweave are not present in the JAR.** A direct archive inventory found no matching armor geometry, texture, animation, or item resource names for either. They have been removed from the active armor lineup. The earlier repository audit was wrong to say no registrations existed: four item registrations, two materials, item models, textures, and recipes were present. Those registrations and their associated item/model/recipe/armor-layer resources have now been deleted. Do not restore them unless the owner separately requests original non-JAR armor concepts.
+**Ashen Plate and Voidweave are not present in the JAR.** A direct archive inventory found no matching armor geometry, texture, animation, or item resource names for either. They have been removed from the active armor lineup. The earlier repository audit was wrong to say no registrations existed: four item registrations, two materials, item models, textures, and recipes were present. Those registrations and their associated item/model/recipe/armor-layer resources have now been deleted. The eight obsolete item localization keys were also removed from both staged and runtime English language files. Do not restore them unless the owner separately requests original non-JAR armor concepts.
 
 The JAR's source filenames are not automatically one-to-one mappings to every planned Ashen Remnants armor name. Keep unverified mappings unassigned.
 
