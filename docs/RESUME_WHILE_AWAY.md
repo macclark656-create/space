@@ -110,3 +110,11 @@ Reference comparison: the JAR's Auric Tesla geometry is 41 bones/74 cubes at 256
 
 
 - Auric Tesla inventory models now use vanilla golden-armor icons as temporary placeholders instead of showing the full 128×128 swatch atlas. Original per-piece inventory icons remain outstanding.
+
+
+## Latest CI failure and repair — 2026-12-21
+
+- Latest checked failure was run #272, which passed resource validation and failed `:compileJava` with 16 unresolved symbols.
+- Root causes: obsolete Ashen Plate/Voidweave references remained in `GearAttributeHandler`; `ModTiers` and the creative-tab icon still referenced removed `ASH_INGOT`.
+- Fixes pushed in commits `51846cc58dc33a33b273403becb88dbfe059a912`, `fcca4dfe72e696eeae2c76ede6997090cf7df3c4`, and `340291ebeb560e628f88acf9d53ad0097eec6d77`. A change note was added in `625f0f4c3ae06a1dcce649c33ec7ba9912bd9646`.
+- Runs #273 and #274 were queued after the first two fixes at last check. Recheck current CI; do not claim compilation or packaging success until a run completes successfully.
