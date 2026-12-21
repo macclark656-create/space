@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/earthen_paladin_oath"
+    "layer0": "roacw:item/earthen_paladin_oath_gui"
   }
 }
