@@ -239,3 +239,11 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Updated 20 item models to use local `ashenremnants:item/` textures: five affinity rings, Alchemical Decanter, Auric Codex, Burst Sheath, Dubious Plating, Earthen Paladin Oath, Eldritch Soul Artifact, Elemental Gauntlet, Elemental Quiver, Ethereal Talisman, Evasion Scarf, High Ruler Shield, Mysterious Circuitry, Nightmare Tome, Statis Curse, and Wings of Rebirth.
 - Armor icons and all four Auric Tesla armor icons/models were left unchanged. Exo-Tech wearable assets were untouched. Exo Mechs Core remains on the Exo Prism sprite.
 - Existing item IDs and recipes were not changed. Build and client rendering still require verification.
+
+
+## Creative-tab cleanup and Exo Prism icon — 2026-12-21
+
+- Removed Mysterious Circuitry from the Ashen Remnants creative-tab display order (the registry ID remains registered to avoid breaking existing worlds or recipes).
+- Changed the Exo Mechs Core inventory model to use the existing `ashenremnants:item/exo_prism` texture resource instead of the missing `exo_mechs_core` texture.
+- Did not change armor icons, Auric Tesla icons/models, Exo-Tech wearable assets, or the other marked icons.
+- The newly uploaded WebP was not converted because data analysis is temporarily unavailable; this change uses the Exo Prism PNG already present in the repository. Confirm it visually in-game after the build.

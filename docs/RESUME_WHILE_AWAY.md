@@ -189,3 +189,11 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 - Their 20 item models now point to `ashenremnants:item/...` textures, so they no longer depend on the Forge 1.20.1 `roacw:` namespace at runtime.
 - Armor icons and all Auric Tesla armor icons/models were intentionally left untouched. Exo Mechs Core remains linked to Exo Prism. Existing IDs and recipes unchanged.
 - Check the next GitHub Actions build and inspect the client inventory before declaring the visual issue fully resolved.
+
+
+## Creative-tab cleanup and Exo Prism icon — 2026-12-21
+
+- Removed Mysterious Circuitry from the Ashen Remnants creative-tab display order (the registry ID remains registered to avoid breaking existing worlds or recipes).
+- Changed the Exo Mechs Core inventory model to use the existing `ashenremnants:item/exo_prism` texture resource instead of the missing `exo_mechs_core` texture.
+- Did not change armor icons, Auric Tesla icons/models, Exo-Tech wearable assets, or the other marked icons.
+- The newly uploaded WebP was not converted because data analysis is temporarily unavailable; this change uses the Exo Prism PNG already present in the repository. Confirm it visually in-game after the build.

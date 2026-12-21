@@ -37,7 +37,7 @@ public final class ModItems {
 
     // ---- materials ----
     public static final DeferredItem<Item> EXO_PRISM = ITEMS.registerSimpleItem("exo_prism");
-    public static final DeferredItem<Item> MYSTERIOUS_CIRCUITRY = tab(ITEMS.registerSimpleItem("mysterious_circuitry"));
+    public static final DeferredItem<Item> MYSTERIOUS_CIRCUITRY = ITEMS.registerSimpleItem("mysterious_circuitry");
 
     // ---- Exo-Tech (manufactured with Create machinery; see data/ashenremnants/recipe/exo) ----
     public static final DeferredItem<Item> EXO_ALLOY_INGOT = tab(ITEMS.registerSimpleItem("exo_alloy_ingot"));
