@@ -121,3 +121,10 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 - Details: `docs/change-notes/2026-12-21-ci-compile-reference-cleanup.md`.
 
 - **2026-12-21 follow-up:** Run #279 failed with one Java syntax error (`else` without `if`) in `GearAttributeHandler.java:39`. Corrected the first remaining Exo-Tech condition to `if` in commit `776f3e841c4ca061934b915c99cabb51219f9d83`. Await the workflow for this commit; no successful build claimed.
+
+## Owner visual quality direction — 2026-12-21
+
+- Auric Tesla and Exo-Tech must receive a deliberate visual-quality pass, not just a compile fix or renderer hookup. The target is detailed, polished armor the owner can be proud of, faithful to the supplied reference silhouette and design.
+- Auric Tesla's existing GitHub geometry and texture must be used as the starting point; its four temporary golden-armor inventory icons need individual replacements. Exo-Tech needs an actual comparison against its detailed reference, with model/texture/alignment/icon/glow/animation issues corrected.
+- Inspect all four pieces in inventory and equipped, from front/side/back and as a complete set. Do not claim visual completion without in-game evidence.
+- JAR PNGs are not to be redistributed without rights-holder permission; make original equivalent item art if permission is not established. See `docs/change-notes/2026-12-21-armor-pride-quality-target.md`.
