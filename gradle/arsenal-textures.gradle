@@ -38,7 +38,7 @@ tasks.register('generateArsenalIcons') {
             visor: [
                 '................','.....eeeeee.....','....esssssss....','...essssssssd...','...essssssssd...','...daaaaasssd...','...dgggassssd...','...dsssssdsdd...','...dsssssdsd....','....dssssd......','.....dddd.......','................','................','................','................','................'],
             cloak: [
-                '................','......dddd......','.....esssse.....','...eesssssee....','..esssaaassse...','..ssssaagassd...','..dssssassssd...','...dsssssssd....','...dsssssssd....','...dsssssssd....','..dsssssssssd...','..dsssssssssd...','.dssessssesssd..','.ddddddddddddd..','................','................'],
+                '................','......dddd......','.....esssse.....','...eesssssee....','..esssaaassse...','..ssssaagassd...','..dssssassssd...','...dsssssssd....','...dsssssssd....','...dsssssssd....','..dsssssssssd...','..dsssssssssd...','.dssessssesssd..','.dddddddddddddd..','................','................'],
             pants: [
                 '................','................','...eeeeeeeeee...','...saaaaaaaa s..'.replace(' ', 's'),'...dssssssssd...','...dssssssssd...','...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dddd ddddd..'.replace(' ', 'd'),'................','................','................'],
             boots: [
