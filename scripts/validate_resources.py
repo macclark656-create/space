@@ -134,6 +134,59 @@ if mars_geo.is_file() and mars_base.is_file() and mars_glow.is_file():
             if glow_size and glow_size != expected:
                 errors.append(f"{mars_glow.relative_to(ROOT)}: dimensions {glow_size} do not match geometry {expected}")
 
+# Auric Tesla runtime armor mapping: require GeckoLib's humanoid roots and
+# the standard armor child bones added by the independent geometry adapter.
+auric_geo = ASSETS / "ashenremnants" / "geo" / "armor" / "auric_tesla_armor_runtime.geo.json"
+auric_texture = ASSETS / "ashenremnants" / "textures" / "armor" / "auric_tesla_armor.png"
+auric_roots = {
+    "bipedHead", "bipedBody", "bipedRightArm", "bipedLeftArm",
+    "bipedRightLeg", "bipedLeftLeg",
+}
+auric_armor_bones = {
+    "armorHead", "armorBody", "armorRightArm", "armorLeftArm",
+    "armorRightLeg", "armorLeftLeg",
+}
+for required in (auric_geo, auric_texture):
+    if not required.is_file():
+        errors.append(f"required Auric Tesla runtime asset is missing: {required.relative_to(ROOT)}")
+
+if auric_geo.is_file():
+    geo = read_json(auric_geo)
+    if isinstance(geo, dict):
+        geometries = geo.get("minecraft:geometry", [])
+        if geometries and isinstance(geometries[0], dict):
+            geometry = geometries[0]
+            bones = geometry.get("bones", [])
+            names = {bone.get("name") for bone in bones if isinstance(bone, dict)}
+            missing_roots = auric_roots - names
+            missing_armor_bones = auric_armor_bones - names
+            if missing_roots:
+                errors.append(f"{auric_geo.relative_to(ROOT)}: missing humanoid roots {sorted(missing_roots)}")
+            if missing_armor_bones:
+                errors.append(f"{auric_geo.relative_to(ROOT)}: missing armor child bones {sorted(missing_armor_bones)}")
+            for bone in bones:
+                if not isinstance(bone, dict):
+                    continue
+                parent = bone.get("parent")
+                if parent is not None and parent not in names:
+                    errors.append(f"{auric_geo.relative_to(ROOT)}: bone {bone.get('name')!r} has missing parent {parent!r}")
+            if len(bones) != 19:
+                errors.append(f"{auric_geo.relative_to(ROOT)}: expected 19 bones, found {len(bones)}")
+            cube_count = sum(len(bone.get("cubes", [])) for bone in bones if isinstance(bone, dict))
+            if cube_count != 19:
+                errors.append(f"{auric_geo.relative_to(ROOT)}: expected 19 preserved cubes, found {cube_count}")
+            expected_size = (geometry.get("description", {}).get("texture_width"),
+                             geometry.get("description", {}).get("texture_height"))
+            if auric_texture.is_file():
+                actual_size = png_size(auric_texture)
+                if actual_size and actual_size != expected_size:
+                    errors.append(f"{auric_texture.relative_to(ROOT)}: dimensions {actual_size} do not match geometry {expected_size}")
+
+for piece in ("helmet", "chestplate", "leggings", "boots"):
+    item_model = ASSETS / "ashenremnants" / "models" / "item" / f"auric_tesla_{piece}.json"
+    if not item_model.is_file():
+        errors.append(f"required Auric Tesla item model is missing: {item_model.relative_to(ROOT)}")
+
 if errors:
     print("Resource validation failed:")
     for error in errors:
