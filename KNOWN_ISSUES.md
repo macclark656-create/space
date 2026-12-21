@@ -216,3 +216,9 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 - Exo Mechs Core continues to reference `ashenremnants:item/exo_prism`.
 - No other item or armor icons, Auric Tesla assets, Exo-Tech assets, registrations, or recipes were changed.
 - Verify the CI build and in-game inventory appearance.
+
+
+## Arsenal T1 foundation — 2026-12-21
+
+- Four armor items are registered, but inventory and equipped visuals are temporary vanilla iron placeholders. The original independent 3D model, textures, glow layer, and piece-specific icons are not done.
+- Source +125 mana and +5% spell power attributes are confirmed but not yet implemented. Repair/progression mapping is unknown. Build workflow for the latest progress commit is still running; no client/in-game test has been performed.
