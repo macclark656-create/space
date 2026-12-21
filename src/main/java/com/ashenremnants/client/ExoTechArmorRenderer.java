@@ -4,8 +4,9 @@ import com.ashenremnants.item.ExoTechArmorItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
-/** Renders the unmodified Mars/Exo-Tech source geometry on equipped players. */
+/** Renders the Mars/Exo-Tech geometry with its separate emissive glow mask. */
 public final class ExoTechArmorRenderer extends GeoArmorRenderer<ExoTechArmorItem> {
     public ExoTechArmorRenderer() {
         super(new GeoModel<>() {
@@ -29,5 +30,8 @@ public final class ExoTechArmorRenderer extends GeoArmorRenderer<ExoTechArmorIte
                 return null;
             }
         });
+        // GeckoLib 4's layer resolves the sibling *_glowmask.png texture and renders
+        // only its marked pixels at full brightness. Keep the source mask separate.
+        this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 }
