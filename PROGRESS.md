@@ -19,11 +19,11 @@ Last checked: 2026-12-20. This file distinguishes source presence, CI compilatio
 - Added `MODPACK_COMPATIBILITY.md` documenting the uploaded `create test 1.0.0` profile inventory and integration risks.
 ## Armor runtime integration — first asset package milestone
 
-- Added the original Mars armor Bedrock geometry to `assets/ashenremnants/geo/armor/mars_armor.geo.json`.
-- Added byte-for-byte source copies of `mars_armor.png` and `mars_armor_glowmask.png` under `assets/ashenremnants/textures/armor/`. The original files in the reference folders remain untouched.
-- Source geometry and texture files are now inside the mod resource tree, but this does **not** mean the model is rendered by the game yet.
+- Added the original Mars armor Bedrock geometry to the actual Gradle resource tree at `src/main/resources/assets/ashenremnants/geo/armor/mars_armor.geo.json`.
+- Added byte-for-byte source copies of `mars_armor.png` and `mars_armor_glowmask.png` to `src/main/resources/assets/ashenremnants/textures/armor/`. Their Git blob SHAs match the original source files, confirming exact copies. The earlier root-level `assets/ashenremnants/` archive copies are not relied on for runtime packaging.
+- The geometry and both textures are now in `src/main/resources`, so Gradle can package them as mod resources. This does **not** mean the model is rendered by the game yet.
 - GeckoLib 4.9.6 is pinned in `deps.tsv`, added to the Gradle runtime classpath, and declared as a required NeoForge mod dependency. No GeckoLib armor renderer/client extension is registered yet.
-- Next: implement a client-side GeoArmorRenderer for the confirmed armor item, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
+- Next: confirm the source-model-to-armor-item mapping, implement a client-side GeoArmorRenderer with a verified GeckoLib 4.9.6 API, preserve the separate glow mask for a later emissive pass, then run the target client and inspect the equipped model. Do not claim in-game rendering until tested.
 
 ## Remaining work — not complete
 
