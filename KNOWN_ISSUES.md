@@ -146,3 +146,7 @@ A broad non-weapon inventory icon redraw is committed. The 16x16 sprites are ori
 ## Follow-up inventory sprite verification — 2026-12-21
 
 The Auric Tesla item icons were restored from the prior commit after the latest redraw changed their appearance. Exo Circuit now uses the supplied circuitry sprite and Exo Mechs Core uses the supplied Exo Prism sprite. Verify these two supplied images render correctly at inventory scale; Exo Prism retains its source aspect ratio when converted to PNG. Build and in-game checks pending.
+
+## JAR accessory icon assets — 2026-12-21
+
+Four JAR-referenced accessory icon/model pairs are now present: Elemental Gauntlet, Elemental Quiver, Burst Sheath, and High Ruler Shield. They are resource-only, not registered items, so they will not appear in-game yet. Verify model/texture loading with a build before considering future registration.
