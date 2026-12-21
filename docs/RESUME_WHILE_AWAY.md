@@ -81,3 +81,12 @@ The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implemen
 - Removed Ashen Plate/Voidweave registrations and all related project item models, textures, armor-layer textures, and recipes. Commits: `a660ddac33d82a00f6161a3d8064162da8461050`, `9994df6bf1e41b09fb55405f4a30601df5f5ed6f`, `f83cbc4d3204ef782a3ea46953e06d1a8f39f77a`.
 - Demonshade work was explicitly deferred; no Demonshade assets or code were changed in this slice.
 - No build, client startup, or in-game rendering test has been recorded for these changes. Recheck CI before reporting compile status.
+
+
+## Auric Tesla integration preflight — 2026-12-21
+
+- Rechecked the staged independent model and source reference. The current 13-bone project draft uses six root names (`head`, `body`, `rightArm`, `leftArm`, `rightLeg`, `leftLeg`) that differ from the existing Exo-Tech renderer's `biped*` root convention. Do not connect it directly without a deliberate Blockbench/GeckoLib compatibility pass that preserves its silhouette and texture.
+- The source JAR's Auric Tesla `idle` animation has no bone channels. It cannot provide visible motion.
+- Source Auric Tesla material reference values: boots 13, chestplate 18, leggings 16, helmet 13 protection; durability multiplier 45; enchantment value 18; toughness 10; zero knockback resistance. Treat as reference facts, not a mandate to copy source implementation.
+- Source crafting recipes require Cataclysm items and a source-specific tech-armor tag. Confirm equivalent project dependencies before making Ashen Remnants recipes.
+- No code or asset files were changed during this preflight. See `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`.
