@@ -116,6 +116,7 @@ public final class ModItems {
             case CHESTPLATE -> "exo_tech_chestplate";
             case LEGGINGS -> "exo_tech_leggings";
             case BOOTS -> "exo_tech_boots";
+            case BODY -> throw new IllegalArgumentException("Exo-Tech armor does not support the body slot");
         };
         return ITEMS.register(name, () -> new ExoTechArmorItem(ModArmorMaterials.EXO_TECH, type,
                 new Item.Properties().durability(type.getDurability(durabilityMult))));
