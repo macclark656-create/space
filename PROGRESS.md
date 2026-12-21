@@ -1,6 +1,6 @@
 # Ashen Remnants — implementation status
 
-Last checked: 2026-12-20 (freshness pass after Exo-Tech animation and accessory tooltip commits). This file distinguishes source presence, CI compilation, and actual in-game verification.
+Last checked: 2026-12-20 (freshness pass after RoACW-inspired accessory registration and recipe commits). This file distinguishes source presence, CI compilation, and actual in-game verification.
 
 ## Verified repository state
 
@@ -85,3 +85,14 @@ Current Exo-Tech renderer inspection confirms:
 - The reference Auric Tesla animation file was inspected and contains only an empty looping idle entry. It has no bone channels, so it does not provide usable movement as-is. Auric Tesla's model is not yet integrated into this repository.
 - CI runs triggered by the recent pushes were queued/in progress at the time of this update. Do not mark these changes build-passed until the relevant run completes successfully.
 - Freshness policy: update this file and `KNOWN_ISSUES.md` when implementation or verification changes; add a dated change note for each meaningful code/asset/config/gameplay change; record exact commit and CI status; keep in-game and dedicated-server verification separate from compilation.
+
+
+## RoACW accessory implementation — 2026-12-20
+
+- Added 14 non-weapon accessory items based on the JAR's accessory identities: five Affinity Rings (Brimstone, Dragonfire, Earthen, Exo, Plague), Alchemical Decanter, Auric Codex, Earthen Paladin Oath, Eldritch Soul Artifact, Ethereal Talisman, Evasion Scarf, Nightmare Tome, Statis Curse, and Wings of Rebirth.
+- Each is registered through the existing Accessories-backed `AttributeAccessoryItem` and receives original Ashen Remnants passive attribute modifiers. All are present in the creative tab.
+- Added item model JSONs, localized names, and shaped crafting recipes. Item models currently use vanilla Minecraft item textures as temporary stand-ins; original artwork and wearable 3D renderers remain incomplete.
+- The Auric Codex and Wings of Rebirth recipes require Exo Mechs Core. The boss drop that would provide the core is still not implemented.
+- Weapon-associated Curios (Burst Sheath, Elemental Gauntlet, Elemental Quiver, High Ruler Shield) were not added in this slice.
+- Change note: `docs/change-notes/2026-12-20-roacw-accessories.md`.
+- Build, Accessories slot availability, equipped modifier behavior, crafting, and in-game visuals remain unverified pending CI and game testing.
