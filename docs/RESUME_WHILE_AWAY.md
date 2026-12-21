@@ -8,9 +8,9 @@ Branch: `main` only
 
 The owner asked to use the supplied RoACW 1.2.4 JAR as the basis for the remaining armor, spell, weapon, and animation work, and asked that this note be left because they will be away for a while. Preserve the source designs and pairings; do not substitute generic designs or make unapproved creative changes.
 
-## Source-asset permission gate
+## How to use the source JAR (owner clarification)
 
-The supplied JAR declares `license="All Rights Reserved"`. The owner's instruction is clear, but it is not evidence of permission from the rights holder to redistribute the archive's contents. Do not bulk-copy its geometry, textures, item sprites, animations, sounds, or other protected assets into this repository or a distributable build unless permission is provided. Continue inspecting and indexing the supplied archive, map assets to intended features, and implement integration code against assets already authorized/present in this repository. If permission is obtained, record its scope and conditions before importing assets.
+The owner clarified: **use the JAR as a reference**. Treat it as the visual and technical reference for appearance, model proportions, UV/texture layout, animation intent, effects, weapon/spell identity, and source-to-feature mapping. Inspect the archive deeply and use it to guide faithful, newly authored Ashen Remnants implementations. Do not treat the JAR as a source to bulk-extract and redistribute exact protected files: it declares `license="All Rights Reserved"`, and no separate redistribution permission has been provided. Preserve the reference's recognizable design language and behavior as closely as practical while authoring original project assets/code. Do not invent unrelated redesigns.
 
 ## Work scope to resume
 
