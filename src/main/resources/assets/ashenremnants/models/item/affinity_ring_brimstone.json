@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/affinity_ring_brimstone"
+    "layer0": "roacw:item/affinity_ring_brimstone"
   }
 }
