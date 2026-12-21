@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ashenremnants:item/statis_curse"
+    "layer0": "roacw:item/statis_curse_gui"
   }
 }
