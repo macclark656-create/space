@@ -17,7 +17,9 @@ The active focus is armor, then safe spell presentation and animation work. Keep
 - [x] Inspect the current repository armor code, assets, renderers, geometry, textures, and animation resources.
 - [x] Inspect the uploaded `roacw-1.2.4.jar` armor resource inventory and record source names without inventing mappings to Ashen Remnants set names.
 - [ ] Finish and validate Exo-Tech's equipped model, texture, animation, glow, and four-piece presentation. The renderer and authored idle animation are connected, but in-game rendering is not verified.
-- [ ] Implement Auric Tesla armor: confirm its approved identity/mapping, then author original project geometry, textures, renderer, item registrations, animation, and progression. The source's empty idle animation must not be presented as visible motion.
+- [x] Stage the existing independently authored Auric Tesla Blockbench geometry and 128×128 texture under the runtime resource tree without changing geometry, pivots, or UVs.
+- [ ] Wire Auric Tesla into item/material registrations and a GeckoLib armor renderer; validate the model/texture alignment in Blockbench and in-game.
+- [ ] Add approved progression/recipes and any animation only after source/owner requirements are confirmed. The source JAR's empty idle animation must not be presented as visible motion.
 - [ ] Implement Demonshade armor from the owner's supplied reference. Preserve its recognizable flame-like headpiece; avoid generic replacement shapes. Author original geometry, textures, renderer, registrations, and progression.
 - [ ] Implement Catastrophe and Cataclysm after confirming their approved requirements and source mappings.
 - [x] Check Ashen Plate and Voidweave against the uploaded JAR; neither exists in the source archive, so both are removed from the active armor lineup. Do not add them unless the owner separately requests original non-JAR armor concepts.
