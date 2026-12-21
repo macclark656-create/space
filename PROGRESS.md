@@ -194,3 +194,8 @@ The existing owner-provided Geo model now has layered helmet, cuirass, shoulder,
 ## User reference and JAR rules — 2026-12-20
 
 The user supplied a Minecraft armor-display screenshot. The red-circled central gold/brass set is the primary visual target for the current armor correction. Follow the detailed rules in `docs/reference-notes/2026-12-20-jar-rule-and-armor-reference-direction.md`. Exo-Tech 3D model is explicitly off-limits; only its four inventory icons (helmet, chestplate, leggings, boots) may be changed. Armor correction is first priority, those four icons second, spells afterward. The prior generic Auric Tesla pass was not accepted; inspect current main before any rollback because no rollback commit was created.
+
+
+## Auric Tesla fit correction — 2026-12-21
+
+Aligned the leg plate origins with their respective leg pivots and shortened the oversized crest in both source and runtime Geo. This is a partial correction, not a completed reference match. Texture, visor, chest and arm detail work remains; build and in-game rendering are unverified. Exo-Tech 3D assets were not changed. See `docs/change-notes/2026-12-21-auric-tesla-fit-correction.md`.
