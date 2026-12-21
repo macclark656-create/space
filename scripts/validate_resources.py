@@ -78,7 +78,8 @@ for path in json_files:
                 if namespace == "minecraft" or namespace in EXTERNAL_TEXTURE_NAMESPACES:
                     continue
                 texture_file = ASSETS / namespace / "textures" / (texture_path + ".png")
-                if not texture_file.is_file():
+                generated_texture = ROOT / "build/generated/arsenalResources/assets" / namespace / "textures" / (texture_path + ".png")
+                if not texture_file.is_file() and not generated_texture.is_file():
                     errors.append(
                         f"{path.relative_to(ROOT)}: texture {texture!r} does not exist "
                         f"({texture_file.relative_to(ROOT)})"
