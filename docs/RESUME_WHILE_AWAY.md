@@ -157,3 +157,7 @@ The user explicitly resumed inventory icon work, including icon-only updates for
 ## Follow-up Exo inventory sprite fixes — 2026-12-21
 
 See `docs/change-notes/2026-12-21-armor-icons-and-exo-reference-sprites.md`. Auric Tesla helmet/chestplate/leggings/boots inventory icons restored to pre-redraw versions from `a51daf95cc1b41be5b8d6bb447d9637e3137903e`. `exo_circuit.png` uses the supplied Mysterious Circuitry image; `exo_mechs_core.png` uses supplied Exo Prism image. Keep the user's JAR rule: inspect JAR for source truth, don't substitute invented visuals or bulk distribute protected JAR sprites. Preserve one Dubious Plating item and its existing recipe; don't alter armor models or Exo-Tech wearable assets. Next: validate build and inspect a fresh in-game inventory screenshot.
+
+## JAR accessory icon update — 2026-12-21
+
+See `docs/change-notes/2026-12-21-jar-accessory-icon-reference-pass.md`. Added original redraw textures and item models for the four verified JAR Curios: Elemental Gauntlet, Elemental Quiver, Burst Sheath, High Ruler Shield. JAR registry and visual references were inspected; JAR sprite files were not redistributed. These are resource-only placeholders, not registered or functional inventory items. Next: run CI build and inspect icons in a client before any item registration.
