@@ -27,3 +27,33 @@ tasks.register('generateArsenalTextures') {
 }
 sourceSets.main.resources.srcDir(arsenalDir)
 tasks.named('processResources') { dependsOn tasks.named('generateArsenalTextures') }
+
+tasks.register('generateArsenalIcons') {
+    outputs.dir(arsenalDir.map { it.dir('assets/ashenremnants/textures/item') })
+    doLast {
+        def dir = new File(arsenalDir.get().asFile, 'assets/ashenremnants/textures/item')
+        dir.mkdirs()
+        def palette = ['d':0xff202936L, 's':0xff465b70L, 'e':0xff8197a5L, 'a':0xffc78c45L, 'g':0xff70e7f1L]
+        def art = [
+            visor: [
+                '................','.....eeeeee.....','....esssssss....','...essssssssd...','...essssssssd...','...daaaaasssd...','...dgggassssd...','...dsssssdsdd...','...dsssssdsd....','....dssssd......','.....dddd.......','................','................','................','................','................'],
+            cloak: [
+                '................','......dddd......','.....esssse.....','...eesssssee....','..esssaaassse...','..ssssaagassd...','..dssssassssd...','...dsssssssd....','...dsssssssd....','...dsssssssd....','..dsssssssssd...','..dsssssssssd...','.dssessssesssd..','.ddddddddddddd..','................','................'],
+            pants: [
+                '................','................','...eeeeeeeeee...','...saaaaaaaa s..'.replace(' ', 's'),'...dssssssssd...','...dssssssssd...','...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dsssd dsssd..'.replace(' ', 'd'),'...dddd ddddd..'.replace(' ', 'd'),'................','................','................'],
+            boots: [
+                '................','................','................','................','...eeee..eeee...','...ssss..ssss...','...ssss..ssss...','...aaaa..aaaa...','...ssss..ssss...','...ssss..ssss...','..sssss..sssss..','.essssd..essssd.','.sssssd..sssssd.','.dddddd..dddddd.','................','................']
+        ]
+        art.each { name, rows ->
+            def image = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            rows.eachWithIndex { row, y ->
+                if (row.length() != 16) throw new GradleException("Invalid Arsenal icon row: " + name + " " + y)
+                row.eachWithIndex { ch, x ->
+                    if (ch != '.') image.setRGB(x, y, palette[ch].intValue())
+                }
+            }
+            javax.imageio.ImageIO.write(image, 'png', new File(dir, 'arsenal_t1_' + name + '.png'))
+        }
+    }
+}
+tasks.named('processResources') { dependsOn tasks.named('generateArsenalIcons') }
