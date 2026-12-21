@@ -1,6 +1,6 @@
 # KNOWN ISSUES
 
-Status refreshed 2026-12-20 against current source and `PROGRESS.md`. Re-check after each implementation or CI milestone.
+Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGRESS.md`. Re-check after each implementation or CI milestone.
 
 ## Exo-Tech — first priority
 
@@ -14,7 +14,7 @@ Status refreshed 2026-12-20 against current source and `PROGRESS.md`. Re-check a
 ## Remaining armor
 
 - Catastrophe, Cataclysm, Auric Tesla, and Demonshade are not implemented as complete playable sets.
-- Ashen Plate and Voidweave foundations exist, but source-matched detailed 3D models, textures, visual effects, and full in-game validation remain outstanding.
+- Ashen Plate and Voidweave are not present in the uploaded RoACW 1.2.4 JAR and are excluded from the active armor lineup. The previous claim that their foundations existed was incorrect; no matching project identifiers were found.
 - Demonshade must be recreated from the owner's supplied sprite/reference. Previous generic drafts were rejected and are not approved.
 
 ## Boss encounters
@@ -66,3 +66,11 @@ Status refreshed 2026-12-20 against current source and `PROGRESS.md`. Re-check a
 - Auric Codex and Wings of Rebirth require Exo Mechs Core in their recipes, but a survival source for that core is not yet implemented.
 - Burst Sheath, Elemental Gauntlet, Elemental Quiver, and High Ruler Shield were intentionally excluded from this slice because they are weapon/shield-associated accessories.
 - See `docs/change-notes/2026-12-20-roacw-accessories.md`. Await the current GitHub Actions run and test crafting/equipping in-game before marking this work verified.
+
+
+## Armor scope correction — 2026-12-20
+
+- Direct archive inspection of the uploaded RoACW 1.2.4 JAR found zero path matches for Ashen Plate or Voidweave naming variants and no corresponding armor geometry or texture resources.
+- The active armor lineup is Catastrophe, Cataclysm, Auric Tesla, Demonshade, and Exo-Tech. Ashen Plate and Voidweave may return only if explicitly approved as original non-JAR concepts.
+- No matching AshenPlate/Voidweave implementation identifiers were found in the repository search; do not claim registrations or foundations exist.
+- This scope correction does not delete any files or implement armor. Continue to distinguish implementation, build, client rendering, and in-game verification.
