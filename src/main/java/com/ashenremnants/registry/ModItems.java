@@ -9,6 +9,7 @@ import com.ashenremnants.item.AttributeAccessoryItem.Mod;
 import com.ashenremnants.item.EmberfangRapierItem;
 import com.ashenremnants.item.ExoTechArmorItem;
 import com.ashenremnants.item.AuricTeslaArmorItem;
+import com.ashenremnants.item.ArsenalT1ArmorItem;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -59,6 +60,11 @@ public final class ModItems {
     public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_CHESTPLATE = tab(auricTeslaArmor(ArmorItem.Type.CHESTPLATE));
     public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_LEGGINGS = tab(auricTeslaArmor(ArmorItem.Type.LEGGINGS));
     public static final DeferredItem<AuricTeslaArmorItem> AURIC_TESLA_BOOTS = tab(auricTeslaArmor(ArmorItem.Type.BOOTS));
+
+    public static final DeferredItem<ArsenalT1ArmorItem> ARSENAL_T1_HELMET = tab(arsenalT1Armor(ArmorItem.Type.HELMET));
+    public static final DeferredItem<ArsenalT1ArmorItem> ARSENAL_T1_CHESTPLATE = tab(arsenalT1Armor(ArmorItem.Type.CHESTPLATE));
+    public static final DeferredItem<ArsenalT1ArmorItem> ARSENAL_T1_LEGGINGS = tab(arsenalT1Armor(ArmorItem.Type.LEGGINGS));
+    public static final DeferredItem<ArsenalT1ArmorItem> ARSENAL_T1_BOOTS = tab(arsenalT1Armor(ArmorItem.Type.BOOTS));
 
     // ---- weapons ----
     public static final DeferredItem<EmberfangRapierItem> EMBERFANG_RAPIER =
@@ -163,6 +169,18 @@ public final class ModItems {
         };
         return ITEMS.register(name, () -> new ExoTechArmorItem(ModArmorMaterials.EXO_TECH, type,
                 new Item.Properties().durability(type.getDurability(durabilityMult))));
+    }
+
+    private static DeferredItem<ArsenalT1ArmorItem> arsenalT1Armor(ArmorItem.Type type) {
+        String name = switch (type) {
+            case HELMET -> "arsenal_t1_visor";
+            case CHESTPLATE -> "arsenal_t1_cloak";
+            case LEGGINGS -> "arsenal_t1_pants";
+            case BOOTS -> "arsenal_t1_boots";
+            case BODY -> throw new IllegalArgumentException("Arsenal T1 armor does not support the body slot");
+        };
+        return ITEMS.register(name, () -> new ArsenalT1ArmorItem(ModArmorMaterials.ARSENAL_T1, type,
+                new Item.Properties().durability(type.getDurability(45))));
     }
 
     private static DeferredItem<AuricTeslaArmorItem> auricTeslaArmor(ArmorItem.Type type) {
