@@ -8,7 +8,7 @@ Branch: `main` only
 
 **Accessories are paused for now. Do not delete or undo existing accessory work.** Leave the current accessory registrations, resources, and notes intact. Do not continue accessory implementation until the user explicitly asks to resume it.
 
-Active focus is armor first, then safe spell visuals and animations. Ashen Plate and Voidweave have been removed from the active armor lineup because neither exists in the uploaded RoACW 1.2.4 JAR; repository code search also found no matching AshenPlate or Voidweave identifiers. Do not add them unless the owner separately requests original non-JAR armor concepts. Follow `docs/ACTIVE_WORK_LIST.md` for the work order and `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md` for the standing source-fidelity rules.
+Active focus is armor first, then safe spell visuals and animations. Ashen Plate and Voidweave have been removed from the active armor lineup because direct inspection of the uploaded RoACW 1.2.4 JAR found no matching armor resources; repository code search also found no matching AshenPlate or Voidweave identifiers. Do not add them unless the owner separately requests original non-JAR armor concepts. Follow `docs/ACTIVE_WORK_LIST.md` for the work order and `docs/ASHEN_REMNANTS_SOURCE_FIDELITY_RULES.md` for the standing source-fidelity rules.
 
 ## Reference and asset rules
 
@@ -41,7 +41,7 @@ Active focus is armor first, then safe spell visuals and animations. Ashen Plate
 
 ## Active work order
 
-1. **Armor:** continue Exo-Tech validation, then Auric Tesla and Demonshade, then Catastrophe and Cataclysm after confirming requirements and mappings. Preserve the user's recognizable flame-like Demonshade headpiece direction. Ashen Plate and Voidweave are not in the JAR and are removed from the active lineup. Author original project assets.
+1. **Armor:** continue Exo-Tech validation, then Auric Tesla and Demonshade, then Catastrophe and Cataclysm after confirming requirements and mappings. The active lineup contains five sets; Ashen Plate and Voidweave are excluded unless explicitly approved as original non-JAR concepts. Preserve the user's recognizable flame-like Demonshade headpiece direction. Ashen Plate and Voidweave are not in the JAR and are removed from the active lineup. Author original project assets.
 2. **Spell presentation and animations:** audit existing resources, then improve safe non-weapon visual presentation and animation. Do not expand damaging combat behavior.
 3. **General validation:** validate resources, build, check CI, and separately test client/server startup and in-game rendering where possible.
 4. **Accessories:** paused. No accessory implementation work until the user requests it. Do not delete existing accessory work.
@@ -65,3 +65,10 @@ The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implemen
 - Added data tags assigning rings to `ring`, the decanter/artifact/talisman to `belt`, the codex/oath/tome to `charm`, scarf/curse to `necklace`, and wings to `back`.
 - Excluded Burst Sheath, Elemental Gauntlet, Elemental Quiver, and High Ruler Shield because they are weapon/shield-associated.
 - Keep this work intact. Do not expand or remove it while accessories are paused.
+
+
+## Armor scope correction — 2026-12-20
+
+- Rechecked the actual uploaded JAR archive, not just the earlier audit summary. It contains 1,341 entries; searching armor-related resource names and the Ashen Plate/Voidweave spelling variants returned no matches.
+- The active armor lineup is five sets: Catastrophe, Cataclysm, Auric Tesla, Demonshade, and Exo-Tech. Do not restore Ashen Plate or Voidweave unless the owner explicitly approves original non-JAR concepts.
+- GitHub Issue #3 and the armor work notes now reflect this correction. No source JAR assets were copied into the project.
