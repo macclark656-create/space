@@ -35,23 +35,6 @@ public final class GearAttributeHandler {
     public static void onItemAttributes(ItemAttributeModifierEvent event) {
         Item item = event.getItemStack().getItem();
 
-        // Voidweave: caster pieces
-        if (item == ModItems.VOIDWEAVE_HOOD.get())
-            add(event, AttributeRegistry.MAX_MANA, "voidweave_hood_mana", 60, Operation.ADD_VALUE, EquipmentSlotGroup.HEAD);
-        else if (item == ModItems.VOIDWEAVE_ROBE.get()) {
-            add(event, AttributeRegistry.MAX_MANA, "voidweave_robe_mana", 100, Operation.ADD_VALUE, EquipmentSlotGroup.CHEST);
-            add(event, AttributeRegistry.SPELL_POWER, "voidweave_robe_power", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.CHEST);
-        } else if (item == ModItems.VOIDWEAVE_TROUSERS.get())
-            add(event, AttributeRegistry.COOLDOWN_REDUCTION, "voidweave_legs_cdr", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.LEGS);
-        else if (item == ModItems.VOIDWEAVE_BOOTS.get())
-            add(event, AttributeRegistry.MANA_REGEN, "voidweave_boots_regen", 0.05, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET);
-
-        // Ashen Plate: heavier, melee-leaning
-        else if (item == ModItems.ASHEN_PLATE_CHESTPLATE.get())
-            add(event, Attributes.ATTACK_DAMAGE, "ashen_plate_chest_dmg", 1.0, Operation.ADD_VALUE, EquipmentSlotGroup.CHEST);
-        else if (item == ModItems.ASHEN_PLATE_BOOTS.get())
-            add(event, Attributes.MOVEMENT_SPEED, "ashen_plate_boots_speed", -0.02, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET);
-
         // Exo-Tech: lightning-caster / skirmisher
         else if (item == ModItems.EXO_TECH_HELMET.get())
             add(event, AttributeRegistry.MAX_MANA, "exo_helmet_mana", 50, Operation.ADD_VALUE, EquipmentSlotGroup.HEAD);
@@ -75,11 +58,6 @@ public final class GearAttributeHandler {
     }
 
     // ---------- full-set bonuses ----------
-    private static final ResourceLocation PLATE_BONUS_DMG = id("set_ashen_plate_damage");
-    private static final ResourceLocation PLATE_BONUS_KB = id("set_ashen_plate_kb");
-    private static final ResourceLocation VOID_BONUS_POWER = id("set_voidweave_power");
-    private static final ResourceLocation VOID_BONUS_MANA = id("set_voidweave_mana");
-
     private static final ResourceLocation EXO_BONUS_POWER = id("set_exo_power");
     private static final ResourceLocation EXO_BONUS_CDR = id("set_exo_cdr");
     private static final ResourceLocation EXO_BONUS_SPEED = id("set_exo_speed");
@@ -111,20 +89,12 @@ public final class GearAttributeHandler {
     }
 
     private static void applySetBonuses(Player player) {
-        boolean plate = hasSet(player, ModItems.ASHEN_PLATE_HELMET.get(), ModItems.ASHEN_PLATE_CHESTPLATE.get(),
-                ModItems.ASHEN_PLATE_LEGGINGS.get(), ModItems.ASHEN_PLATE_BOOTS.get());
-        boolean voidweave = hasSet(player, ModItems.VOIDWEAVE_HOOD.get(), ModItems.VOIDWEAVE_ROBE.get(),
-                ModItems.VOIDWEAVE_TROUSERS.get(), ModItems.VOIDWEAVE_BOOTS.get());
-
         boolean exo = ExoSet.isWearing(player);
         toggle(player, AttributeRegistry.SPELL_POWER, EXO_BONUS_POWER, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
         toggle(player, AttributeRegistry.COOLDOWN_REDUCTION, EXO_BONUS_CDR, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
         toggle(player, Attributes.MOVEMENT_SPEED, EXO_BONUS_SPEED, 0.10, Operation.ADD_MULTIPLIED_BASE, exo);
 
-        toggle(player, Attributes.ATTACK_DAMAGE, PLATE_BONUS_DMG, 2.0, Operation.ADD_VALUE, plate);
-        toggle(player, Attributes.KNOCKBACK_RESISTANCE, PLATE_BONUS_KB, 0.15, Operation.ADD_VALUE, plate);
-        toggle(player, AttributeRegistry.SPELL_POWER, VOID_BONUS_POWER, 0.15, Operation.ADD_MULTIPLIED_BASE, voidweave);
-        toggle(player, AttributeRegistry.MAX_MANA, VOID_BONUS_MANA, 100, Operation.ADD_VALUE, voidweave);
+
     }
 
     private static boolean hasSet(Player p, Item head, Item chest, Item legs, Item feet) {
