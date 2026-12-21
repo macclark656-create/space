@@ -12,6 +12,11 @@ RESOURCES = ROOT / "src" / "main" / "resources"
 ASSETS = RESOURCES / "assets"
 errors: list[str] = []
 
+# Cross-mod texture references are allowed here, but this only validates their
+# namespace contract. The referenced mod must still be present and compatible
+# at runtime for Minecraft to resolve the texture.
+EXTERNAL_TEXTURE_NAMESPACES = {"roacw"}
+
 
 def unique_object(pairs):
     result = {}
@@ -70,7 +75,7 @@ for path in json_files:
                     namespace, texture_path = texture.split(":", 1)
                 else:
                     namespace, texture_path = "minecraft", texture
-                if namespace == "minecraft":
+                if namespace == "minecraft" or namespace in EXTERNAL_TEXTURE_NAMESPACES:
                     continue
                 texture_file = ASSETS / namespace / "textures" / (texture_path + ".png")
                 if not texture_file.is_file():
@@ -187,5 +192,6 @@ if errors:
 print(
     f"Validated {len(json_files)} JSON resources and {len(geo_files)} Bedrock geometry files; "
     "checked JSON syntax, duplicate keys, local item textures, geometry bone structure, "
-    "Auric Tesla armor-root/parent/cube/texture checks, and Mars base/glow texture dimensions."
+    "Auric Tesla armor-root/parent/cube/texture checks, and Mars base/glow texture dimensions. "
+    "External roacw texture references are treated as runtime dependencies, not locally bundled files."
 )
