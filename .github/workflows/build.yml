@@ -26,6 +26,9 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Generate Arsenal resources
+        run: gradle generateArsenalIcons generateArsenalTextures --no-daemon
+
       - name: Validate JSON resources and model textures
         run: python scripts/validate_resources.py
 
