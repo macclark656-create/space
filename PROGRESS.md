@@ -146,3 +146,14 @@ Current Exo-Tech renderer inspection confirms:
 - No code or asset files were modified in this preflight. No Gradle build, client startup, or in-game rendering test was performed.
 - Change note: `docs/change-notes/2026-12-21-auric-tesla-integration-preflight.md`.
 - Current CI run #205 for commit `3126ea2b775da8678d5997e3a13d073d2c5eeb54` was queued when checked. It does not verify the subsequent documentation commits.
+
+
+## Auric Tesla runtime integration — 2026-12-21
+
+- Added a GeckoLib-compatible runtime geometry adaptation from the existing independent Blockbench model. All 19 cubes and their pivots/UVs remain unchanged; six body roots now use GeckoLib's `biped*` convention with `armor*` child bones. Commit: `30391d87bd2307dcaef3c468850d5485cd838c63`.
+- Added `AuricTeslaArmorItem`, `AuricTeslaArmorRenderer`, an empty animation resource, and the Auric Tesla armor material. Commits: `ff34b8592e6ab27d377c201968c48555784d7c0c`, `96cef3d348c4824df4b9a84ceab5434812c23b7d`, `d515e77d4ab7d315e4f45ad9094f5ab8b33e8a34`, `349ff092365e520c68b439fc008a38b40967e511`.
+- Registered helmet, chestplate, leggings, and boots; added creative-tab entries, item models, and localization. Commits: `fbb92396b2b0f95b2be8dc91d1e68d5472b8ceff`, `3bbd782b0c836ff454adca1159469701089afe42`, `0754f4333bc955486e777f56c88b4e14df0cd6a2`, `9a2924da98daa8c78cf1a286fb49650e3c0019da`, `0b142f3caaa1de6e0587dff295af3aa2f8090888`, `fadea522f5732a39487583851d8688770fd8b2f7`.
+- Reference-confirmed protection values: helmet 13, chestplate 18, leggings 16, boots 13; enchantment 18; toughness 10; zero knockback resistance. Durability multiplier 45. Repair ingredient remains empty pending an approved progression material.
+- No survival recipes/progression were added because source recipes depend on Cataclysm items/tags not confirmed in the project. No visible animation or glow layer was invented.
+- JSON hierarchy/parent validation passed (19 bones, 19 cubes). CI run #223 was queued at the last check; no build, client, dedicated-server, or in-game render pass is claimed.
+- Change note: `docs/change-notes/2026-12-21-auric-tesla-runtime-integration.md`.
