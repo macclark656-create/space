@@ -219,3 +219,7 @@ Corrected the four accessory item models to reference the exact GUI icon texture
 ## Remaining JAR-matched inventory sprites — 2026-12-21
 
 Extended the original-RoACW-sprite pass to all remaining exact matches: five affinity rings; Alchemical Decanter; Auric Codex; all four Auric Tesla armor inventory icons; Earthen Paladin Oath; Eldritch Soul Artifact; Ethereal Talisman; Evasion Scarf; Nightmare Tome; Statis Curse; Wings of Rebirth; Exo Circuit (Mysterious Circuitry); and Exo Plating (Dubious Plating). Their item models now point to the actual `roacw:` texture assets and superseded local PNGs were removed. Four earlier accessories remain linked. Custom items with no verified one-to-one JAR equivalent were left alone; Exo Mechs Core keeps the supplied Exo Prism sprite. No wearable Exo-Tech model/texture was changed. Build and client rendering validation pending.
+
+## Build validator and runtime caveat — 2026-12-21
+
+Updated `scripts/validate_resources.py` to recognize `roacw:` as an external texture namespace instead of incorrectly treating it as a missing local PNG. This is only a namespace validation allowance, not proof of runtime resolution. The supplied JAR identifies as Forge 1.20.1; this project targets NeoForge 1.21.1, so the direct texture references remain unverified/incompatible until a compatible asset provider is confirmed. See `KNOWN_ISSUES.md` and `docs/RESUME_WHILE_AWAY.md`.
