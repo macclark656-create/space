@@ -14,7 +14,7 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 ## Remaining armor
 
 - Catastrophe, Cataclysm, Auric Tesla, and Demonshade are not implemented as complete playable sets.
-- Ashen Plate and Voidweave are not present in the uploaded RoACW 1.2.4 JAR and are excluded from the active armor lineup. The previous claim that their foundations existed was incorrect; no matching project identifiers were found.
+- Ashen Plate and Voidweave are not present in the uploaded RoACW 1.2.4 JAR and are excluded from the active armor lineup. Their previously existing project registrations and assets have now been deleted.
 - Demonshade must be recreated from the owner's supplied sprite/reference. Previous generic drafts were rejected and are not approved.
 
 ## Boss encounters
@@ -74,3 +74,15 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 - The active armor lineup is Catastrophe, Cataclysm, Auric Tesla, Demonshade, and Exo-Tech. Ashen Plate and Voidweave may return only if explicitly approved as original non-JAR concepts.
 - No matching AshenPlate/Voidweave implementation identifiers were found in the repository search; do not claim registrations or foundations exist.
 - This scope correction does not delete any files or implement armor. Continue to distinguish implementation, build, client rendering, and in-game verification.
+
+
+## Auric Tesla asset staging — 2026-12-21
+
+- Existing independently authored Auric Tesla Blockbench geometry and 128×128 texture were copied into the runtime resource tree without geometry/UV edits.
+- The runtime renderer and four item registrations are still missing. Do not describe Auric Tesla as playable until these are implemented and tested.
+- Demonshade remains deferred and untouched. Its geometry is staged in the Blockbench area; confirm the matching texture source before runtime integration.
+
+## Ashen Plate/Voidweave cleanup — 2026-12-21
+
+- Removed both sets' item and material registrations, eight item models, eight item textures, four armor-layer textures, and eight recipes.
+- Verify the next resource validator/build after the cleanup. No in-game testing has been performed.
