@@ -38,7 +38,9 @@ The JAR's source filenames are not automatically one-to-one mappings to every pl
 | Catastrophe | No complete playable armor item set found in the inspected project tree. | Confirm its approved requirements and source mapping before authoring. |
 | Cataclysm | No complete playable armor item set found in the inspected project tree. | Confirm its approved requirements and source mapping before authoring. |
 
-## Auric Tesla asset staging — 2026-12-21
+## Auric Tesla asset staging checkpoint — 2026-12-21 (historical)
+
+This section records the initial asset-only checkpoint. Its statements that runtime registrations and the renderer were missing were superseded by the later runtime integration section below.
 
 - Reused the existing independently authored `assets/blockbench/auric_tesla/auric_tesla_armor.geo.json` and `auric_tesla_armor.png` already in the repository.
 - Added copies to the runtime resource paths `src/main/resources/assets/ashenremnants/geo/armor/auric_tesla_armor.geo.json` and `src/main/resources/assets/ashenremnants/textures/armor/auric_tesla_armor.png`.
