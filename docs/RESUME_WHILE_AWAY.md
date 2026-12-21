@@ -1,0 +1,38 @@
+# Resume Note — Ashen Remnants
+
+Last updated: 2026-12-21
+Repository: https://github.com/macclark656-create/space
+Branch: `main` only
+
+## Owner's latest instruction
+
+The owner asked to use the supplied RoACW 1.2.4 JAR as the basis for the remaining armor, spell, weapon, and animation work, and asked that this note be left because they will be away for a while. Preserve the source designs and pairings; do not substitute generic designs or make unapproved creative changes.
+
+## Source-asset permission gate
+
+The supplied JAR declares `license="All Rights Reserved"`. The owner's instruction is clear, but it is not evidence of permission from the rights holder to redistribute the archive's contents. Do not bulk-copy its geometry, textures, item sprites, animations, sounds, or other protected assets into this repository or a distributable build unless permission is provided. Continue inspecting and indexing the supplied archive, map assets to intended features, and implement integration code against assets already authorized/present in this repository. If permission is obtained, record its scope and conditions before importing assets.
+
+## Work scope to resume
+
+1. **Armor:** finish Exo-Tech rendering first; preserve the current Mars geometry/texture already in the repository. Verify GeckoLib 4.9.6 API compatibility, client/server classloading, armor slot alignment, animation hookup, and separate glow-mask rendering. Then map the remaining source armor models to the seven approved Ashen Remnants sets only where the mapping is supported by project instructions; do not guess.
+2. **Weapons:** inventory all 12 source weapon geometries and their matching base textures, glow masks, item icons, and animations. Map each only to an approved Ashen Remnants weapon or explicitly mark it as an unassigned source reference. Implement item registrations, renderers, behaviors, recipes, sounds, and progression in small buildable steps.
+3. **Spells/projectiles:** map the source spell and projectile models, textures, animation definitions, particles, and sounds. Connect them to approved Iron's Spells registrations and projectile/entity behavior. Keep creative-only test access distinct from survival acquisition.
+4. **Animations:** inventory animation files and exact controller/animation identifiers for armor, weapons, spells, summons, and entities. Connect only verified compatible definitions; do not use a STOP/no-op controller as a completed animation integration.
+5. **Bosses and progression:** implement the approved encounters and their unique summoning items, drops, loot, progression gates, and 2–4 player scaling. Leviathan and Anahita remain one combined encounter with two entities.
+6. **Verification:** after each coherent slice, run the resource validator and GitHub Actions build. Keep source-present, build-verified, in-game-verified, and multiplayer-verified statuses separate.
+
+## Current checkpoint
+
+- Latest known main checkpoint before this note: `61dd9ca02308755ff98d9d56ff917952d0ce8636`.
+- Latest known CI run #109 passed resource validation, Java 21 setup, Gradle JAR build, and artifact upload. This verifies build/package only, not in-game behavior.
+- Exo-Tech currently has four registered armor pieces and a first-pass GeckoLib renderer referencing the Mars model. The renderer returns no animation resource; the item controller returns STOP; glow-mask emissive rendering is not implemented. No in-game equipped-player verification is recorded.
+- The Exo-Tech item sprites still need a proper approved solution. The source JAR's 16x16 Mars and Auric Tesla item icons are reference material only unless redistribution permission is confirmed.
+- The JAR inventory is recorded in `docs/source-jar-asset-inventory.md`; armor details are in `docs/source-armor-asset-inventory.md`.
+
+## Rules while resuming
+
+- Work only on `main`; fetch the latest branch head before each Git write.
+- Keep commits focused and buildable. Do not claim a whole category is finished because files are registered or copied.
+- Do not invent mappings, abilities, attacks, recipes, or boss behavior that have not been approved.
+- Do not overwrite the original Mars geometry, base texture, or glow mask already in the repository.
+- Update `PROGRESS.md`, `KNOWN_ISSUES.md`, and this note after meaningful changes.
