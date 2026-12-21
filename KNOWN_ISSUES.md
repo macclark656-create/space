@@ -111,3 +111,11 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 
 
 - Source comparison confirms the Auric Tesla reference geometry has 41 bones/74 cubes at 256×256, while the independent Ashen Remnants draft has 13 bones/19 cubes at 128×128. Keep the original assets and author an independent detail pass; do not import protected source geometry or textures.
+
+
+## CI failure checkpoint — 2026-12-21
+
+- Run #272 failed at Java compilation after resource validation passed. The 16 errors were stale Ashen Plate/Voidweave item references and missing `ASH_INGOT` references.
+- The stale armor attribute logic was removed; the Ashen tier repair ingredient now uses vanilla iron ingots; the creative-tab icon now uses the registered Exo Alloy Ingot.
+- Runs #273 and #274 were queued after the first two corrective commits at the last check. Recheck the newest run before reporting a build pass. No successful build or JAR artifact is verified for these changes yet.
+- Details: `docs/change-notes/2026-12-21-ci-compile-reference-cleanup.md`.
