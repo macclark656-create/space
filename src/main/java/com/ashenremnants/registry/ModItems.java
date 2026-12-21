@@ -95,6 +95,49 @@ public final class ModItems {
                     new Mod(() -> Attributes.ARMOR_TOUGHNESS, "ashen_sash_tough", 1.0, Operation.ADD_VALUE),
                     new Mod(() -> Attributes.KNOCKBACK_RESISTANCE, "ashen_sash_kb", 0.10, Operation.ADD_VALUE)))));
 
+    // ---- RoACW-inspired utility and spell accessories ----
+    // These are original Ashen Remnants implementations, not copied source assets/code.
+    public static final DeferredItem<AttributeAccessoryItem> AFFINITY_RING_BRIMSTONE = tab(accessory("affinity_ring_brimstone",
+            new Mod(() -> AttributeRegistry.FIRE_SPELL_POWER, "affinity_brimstone_fire", 0.12, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> AFFINITY_RING_DRAGONFIRE = tab(accessory("affinity_ring_dragonfire",
+            new Mod(() -> AttributeRegistry.FIRE_SPELL_POWER, "affinity_dragonfire_fire", 0.08, Operation.ADD_MULTIPLIED_BASE),
+            new Mod(() -> AttributeRegistry.MANA_REGEN, "affinity_dragonfire_regen", 0.08, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> AFFINITY_RING_EARTHEN = tab(accessory("affinity_ring_earthen",
+            new Mod(() -> Attributes.ARMOR, "affinity_earthen_armor", 1.0, Operation.ADD_VALUE),
+            new Mod(() -> Attributes.MAX_HEALTH, "affinity_earthen_health", 2.0, Operation.ADD_VALUE)));
+    public static final DeferredItem<AttributeAccessoryItem> AFFINITY_RING_EXO = tab(accessory("affinity_ring_exo",
+            new Mod(() -> AttributeRegistry.MAX_MANA, "affinity_exo_mana", 100.0, Operation.ADD_VALUE),
+            new Mod(() -> AttributeRegistry.MANA_REGEN, "affinity_exo_regen", 0.08, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> AFFINITY_RING_PLAGUE = tab(accessory("affinity_ring_plague",
+            new Mod(() -> Attributes.MAX_HEALTH, "affinity_plague_health", 2.0, Operation.ADD_VALUE),
+            new Mod(() -> Attributes.MOVEMENT_SPEED, "affinity_plague_speed", 0.03, Operation.ADD_MULTIPLIED_BASE)));
+
+    public static final DeferredItem<AttributeAccessoryItem> ALCHEMICAL_DECANTER = tab(accessory("alchemical_decanter",
+            new Mod(() -> AttributeRegistry.MAX_MANA, "decanter_mana", 75.0, Operation.ADD_VALUE),
+            new Mod(() -> AttributeRegistry.MANA_REGEN, "decanter_regen", 0.10, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> AURIC_CODEX = tab(accessory("auric_codex",
+            new Mod(() -> AttributeRegistry.MAX_MANA, "auric_codex_mana", 125.0, Operation.ADD_VALUE)));
+    public static final DeferredItem<AttributeAccessoryItem> EARTHEN_PALADIN_OATH = tab(accessory("earthen_paladin_oath",
+            new Mod(() -> Attributes.ARMOR, "earthen_oath_armor", 2.0, Operation.ADD_VALUE),
+            new Mod(() -> Attributes.MAX_HEALTH, "earthen_oath_health", 2.0, Operation.ADD_VALUE)));
+    public static final DeferredItem<AttributeAccessoryItem> ELDRITCH_SOUL_ARTIFACT = tab(accessory("eldritch_soul_artifact",
+            new Mod(() -> AttributeRegistry.MAX_MANA, "eldritch_artifact_mana", 100.0, Operation.ADD_VALUE),
+            new Mod(() -> Attributes.MAX_HEALTH, "eldritch_artifact_health", 2.0, Operation.ADD_VALUE)));
+    public static final DeferredItem<AttributeAccessoryItem> ETHEREAL_TALISMAN = tab(accessory("ethereal_talisman",
+            new Mod(() -> Attributes.MOVEMENT_SPEED, "ethereal_talisman_speed", 0.04, Operation.ADD_MULTIPLIED_BASE),
+            new Mod(() -> AttributeRegistry.MANA_REGEN, "ethereal_talisman_regen", 0.05, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> EVASION_SCARF = tab(accessory("evasion_scarf",
+            new Mod(() -> Attributes.MOVEMENT_SPEED, "evasion_scarf_speed", 0.07, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> NIGHTMARE_TOME = tab(accessory("nightmare_tome",
+            new Mod(() -> AttributeRegistry.MAX_MANA, "nightmare_tome_mana", 150.0, Operation.ADD_VALUE),
+            new Mod(() -> AttributeRegistry.MANA_REGEN, "nightmare_tome_regen", 0.08, Operation.ADD_MULTIPLIED_BASE)));
+    public static final DeferredItem<AttributeAccessoryItem> STATIS_CURSE = tab(accessory("statis_curse",
+            new Mod(() -> Attributes.MAX_HEALTH, "statis_curse_health", 4.0, Operation.ADD_VALUE),
+            new Mod(() -> Attributes.ARMOR_TOUGHNESS, "statis_curse_toughness", 1.0, Operation.ADD_VALUE)));
+    public static final DeferredItem<AttributeAccessoryItem> WINGS_OF_REBIRTH = tab(accessory("wings_of_rebirth",
+            new Mod(() -> Attributes.MOVEMENT_SPEED, "wings_rebirth_speed", 0.04, Operation.ADD_MULTIPLIED_BASE),
+            new Mod(() -> Attributes.MAX_HEALTH, "wings_rebirth_health", 2.0, Operation.ADD_VALUE)));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () ->
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + AshenRemnants.MODID))
@@ -109,6 +152,11 @@ public final class ModItems {
                         }
                     })
                     .build());
+
+    private static DeferredItem<AttributeAccessoryItem> accessory(String name, Mod... mods) {
+        return ITEMS.register(name, () -> new AttributeAccessoryItem(
+                new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), List.of(mods)));
+    }
 
     private static DeferredItem<ExoTechArmorItem> exoArmor(ArmorItem.Type type, int durabilityMult) {
         String name = switch (type) {
