@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "roacw:item/affinity_ring_dragonfire"
+    "layer0": "ashenremnants:item/affinity_ring_dragonfire"
   }
 }

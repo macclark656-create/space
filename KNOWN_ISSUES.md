@@ -170,3 +170,8 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 - Added original 16×16 pixel-art icons inspired by the official Calamity Wiki item identities; the exact wiki/JAR sprites were not copied.
 - Kept the existing exo_plating and exo_circuit registry IDs and recipe links unchanged. The single plating item remains displayed as Dubious Plating.
 - Resource/model presence is confirmed by the commit; build and in-game inventory rendering still require verification.
+
+
+## Inventory icon resource packaging — 2026-12-21
+
+The 20 item icons shown in the user's supplied contact sheet have now been added to the mod's packaged texture directory using the corresponding PNGs already present at the repository root. The affected item models now use local `ashenremnants:` references instead of unresolved `roacw:` paths. Armor/Auric Tesla icons and Exo-Tech wearable assets were not changed. Build and in-game verification are pending.

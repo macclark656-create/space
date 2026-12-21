@@ -181,3 +181,11 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 - Original 16×16 pixel-art textures were added. The official Calamity Wiki pages were used as naming/theme references; exact third-party sprites were not copied.
 - Item IDs and existing recipes are unchanged. One plating item only; its display name remains Dubious Plating.
 - Recheck CI, then inspect both icons in the Minecraft creative inventory. Do not claim rendering verified until a client test confirms it.
+
+
+## Inventory icon resource repair — 2026-12-21
+
+- Local packaged icon textures now exist for the five affinity rings and the listed accessory/material items shown in the user's contact sheet.
+- Their 20 item models now point to `ashenremnants:item/...` textures, so they no longer depend on the Forge 1.20.1 `roacw:` namespace at runtime.
+- Armor icons and all Auric Tesla armor icons/models were intentionally left untouched. Exo Mechs Core remains linked to Exo Prism. Existing IDs and recipes unchanged.
+- Check the next GitHub Actions build and inspect the client inventory before declaring the visual issue fully resolved.

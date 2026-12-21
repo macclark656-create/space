@@ -231,3 +231,11 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Changed exo_plating and exo_circuit item models from unavailable roacw: namespace textures to local ashenremnants: textures.
 - Preserved existing item registry IDs, recipe connections, and the one-plating-item rule. Exo-Tech wearable assets were not touched.
 - Build and in-game inventory rendering remain unverified; check the next Actions run and inspect the client inventory.
+
+
+## Inventory icon resource repair — 2026-12-21
+
+- Used the icon set shown in the user's uploaded contact sheet. The corresponding PNGs already existed at the repository root; copied their Git blobs into `assets/ashenremnants/textures/item/` so Gradle packages them as mod resources.
+- Updated 20 item models to use local `ashenremnants:item/` textures: five affinity rings, Alchemical Decanter, Auric Codex, Burst Sheath, Dubious Plating, Earthen Paladin Oath, Eldritch Soul Artifact, Elemental Gauntlet, Elemental Quiver, Ethereal Talisman, Evasion Scarf, High Ruler Shield, Mysterious Circuitry, Nightmare Tome, Statis Curse, and Wings of Rebirth.
+- Armor icons and all four Auric Tesla armor icons/models were left unchanged. Exo-Tech wearable assets were untouched. Exo Mechs Core remains on the Exo Prism sprite.
+- Existing item IDs and recipes were not changed. Build and client rendering still require verification.

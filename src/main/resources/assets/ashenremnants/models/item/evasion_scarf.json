@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "roacw:item/evasion_scarf_gui"
+    "layer0": "ashenremnants:item/evasion_scarf_gui"
   }
 }

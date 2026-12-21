@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "roacw:item/auric_codex_gui"
+    "layer0": "ashenremnants:item/auric_codex_gui"
   }
 }
