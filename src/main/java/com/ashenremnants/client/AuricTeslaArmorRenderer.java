@@ -4,6 +4,7 @@ import com.ashenremnants.item.AuricTeslaArmorItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 /** Client renderer for the independent Auric Tesla armor geometry and texture. */
 public final class AuricTeslaArmorRenderer extends GeoArmorRenderer<AuricTeslaArmorItem> {
@@ -31,5 +32,6 @@ public final class AuricTeslaArmorRenderer extends GeoArmorRenderer<AuricTeslaAr
                 return animation;
             }
         });
+        this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 }
