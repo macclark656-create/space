@@ -5,20 +5,20 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 ## Verified repository state
 
 - Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21 target.
-- GitHub Actions build run **#50** completed successfully on commit `1baf882`, but that is an older baseline only. The renderer changes are not build-verified yet.
-- CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded. The latest previous build, run **#106** on `3093111cc622ee40bd1b06e26d1b82fb13777fdb`, failed because the `ArmorItem.Type` switch in `ModItems.java` did not handle `BODY`. Commit `3ff63033b7788de15c28390714388fed99488e8c` adds an explicit rejection case; run **#107** is queued. Current build status remains pending.
+- GitHub Actions build run **#109** completed successfully on commit `61dd9ca02308755ff98d9d56ff917952d0ce8636`. Resource validation, Java 21 setup, Gradle JAR build, and artifact upload all passed. This verifies compilation and packaging only, not in-game rendering.
+- CI compilation is not gameplay verification. No successful in-game or multiplayer test has been recorded. The earlier `ArmorItem.Type` switch omission was fixed, and the latest build #109 passed on the current checkpoint.
 - Four Exo-Tech armor items, their item models/textures, armor material, per-piece attribute modifiers, and full-set modifiers are present. A new server-side armor ability handler now grants a distinct passive subsystem per equipped piece: visor night vision, cuirass resistance, greaves jump boost, and treads slow falling. The four Create mechanical-crafting recipes require an `Exo Mechs Core`; the core item is registered, but its boss-drop acquisition is not yet implemented.
 - Exo Discharge is registered with Iron's Spells and exposed through five test scrolls in the creative tab.
 - Boss progression enum, world-wide progression data, generic summon-item class, and a debug command are present as foundations.
 
 ## Recent code maintenance
 
-- Fixed the Exo-Tech `exoArmor(...)` switch to explicitly reject `ArmorItem.Type.BODY`, resolving the non-exhaustive switch compile error found in CI run #106. CI run #107 for commit `3ff63033b7788de15c28390714388fed99488e8c` is queued; compilation is not yet confirmed.
+- Fixed the Exo-Tech `exoArmor(...)` switch to explicitly reject `ArmorItem.Type.BODY`, resolving the non-exhaustive switch compile error found in CI run #106. Subsequent CI runs #107–#109 passed; latest known checkpoint is `61dd9ca02308755ff98d9d56ff917952d0ce8636`.
 - The reference RoACW 1.2.4 JAR declares `All Rights Reserved`. Its bundled binary assets must not be copied into the repository or distributable build without rights-holder permission; continue using it as a local reference and create authorized replacements when needed.
 
 - Boss summon environment checks compare the dimension resource key by value rather than relying on object identity.
 - Armor set bonuses are reconciled on the server once per second as well as immediately on equipment changes, reducing repeated attribute lookups while still restoring transient bonuses after player data loads.
-- Added `scripts/validate_resources.py` and made CI run it. It checks packaged JSON syntax and duplicate keys, language-file values, recipe type IDs, local item-model texture references, imported Bedrock geometry structure and duplicate bone names, plus Mars base/glow PNG dimensions against the geometry texture dimensions. The expanded checks were committed on 2026-12-20; their CI result is pending.
+- Added `scripts/validate_resources.py` and made CI run it. It checks packaged JSON syntax and duplicate keys, language-file values, recipe type IDs, local item-model texture references, imported Bedrock geometry structure and duplicate bone names, plus Mars base/glow PNG dimensions against the geometry texture dimensions. The expanded checks are included in the latest successful CI run #109.
 - Added `MODPACK_COMPATIBILITY.md` documenting the uploaded `create test 1.0.0` profile inventory and integration risks.
 ## Armor runtime integration — first asset package milestone
 
@@ -54,3 +54,14 @@ Last checked: 2026-12-21. This file distinguishes source presence, CI compilatio
 5. Validate resource loading, client/server startup, survival recipes, boss encounters, persistence, and 2–4 player multiplayer in-game.
 
 Do not label a feature complete merely because its registry entry, recipe JSON, or source class exists. Mark it **verified in-game** only after an actual game test.
+
+
+## Owner handoff — 2026-12-21
+
+The owner asked to use the supplied RoACW 1.2.4 archive as the reference basis for all remaining armor, spell, weapon, and animation work, and will be away for a while. See `docs/RESUME_WHILE_AWAY.md` for the full ordered continuation checklist. The archive declares `All Rights Reserved`; do not bulk-copy or redistribute its remaining assets without rights-holder permission. Continue asset mapping, implementation against already-authorized repository resources, and build verification.
+
+Current Exo-Tech renderer inspection confirms:
+- `ExoTechArmorRenderer` returns no animation resource.
+- `ExoTechArmorItem` registers an idle controller that always returns `PlayState.STOP`.
+- No glow-mask emissive pass exists.
+- The referenced equipped model has not been verified in-game.
