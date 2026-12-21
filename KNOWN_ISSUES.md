@@ -133,3 +133,8 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 ## Auric Tesla Geo/texture refinement — 2026-12-20
 
 The existing owner-provided Geo model now has layered helmet, cuirass, shoulder, arm, knee, shin, and boot details. Its flat 128×128 swatch atlas was replaced with original gold/brass and cyan-enamel pixel art. Blockbench source and runtime copies were both updated. Build and in-game rendering remain unverified. See `docs/change-notes/2026-12-20-auric-tesla-geo-texture-refinement.md`.
+
+
+## Reference fidelity and scope guard — 2026-12-20
+
+The prior Auric Tesla visual pass did not match the user-provided circled armor reference and must not be treated as complete. Inspect current repository state before rollback/rework. Do not touch Exo-Tech 3D model, Geo, armor texture, renderer, or animation. Only four Exo-Tech inventory icons are in scope. Follow the JAR-first verification and rights rules in `docs/reference-notes/2026-12-20-jar-rule-and-armor-reference-direction.md`.
