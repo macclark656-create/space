@@ -280,3 +280,9 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Exo Mechs Core continues to reference `ashenremnants:item/exo_prism`.
 - No other item or armor icons, Auric Tesla assets, Exo-Tech assets, registrations, or recipes were changed.
 - Verify the CI build and in-game inventory appearance.
+
+
+## Arsenal T1 registration foundation — 2026-12-21
+
+- Registered four Arsenal T1 armor pieces with source-confirmed defense values, durability multiplier, enchantment override, and non-damageable behavior. Added item models and localization; current visuals are temporary vanilla iron placeholders.
+- Original 3D geometry, texture/glow art, icons, source passive attributes, recipes/progression, and in-game validation remain outstanding. See `docs/change-notes/2026-12-21-arsenal-t1-registration.md`.
