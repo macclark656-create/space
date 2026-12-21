@@ -13,7 +13,7 @@ Status refreshed 2026-12-20 against current source, the uploaded JAR, and `PROGR
 
 ## Remaining armor
 
-- Catastrophe, Cataclysm, Auric Tesla, and Demonshade are not implemented as complete playable sets.
+- Auric Tesla now has four registered items, a material, and a GeckoLib renderer, but still lacks survival recipes/repair progression, final custom model/texture detail, and in-game validation. Catastrophe, Cataclysm, and Demonshade do not yet have complete playable set implementations.
 - Ashen Plate and Voidweave are not present in the uploaded RoACW 1.2.4 JAR and are excluded from the active armor lineup. Their previously existing project registrations and assets have now been deleted.
 - Demonshade must be recreated from the owner's supplied sprite/reference. Previous generic drafts were rejected and are not approved.
 
