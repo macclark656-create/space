@@ -176,3 +176,11 @@ Current Exo-Tech renderer inspection confirms:
 - CI runs #273 and #274 were queued after the first two fixes when last checked. No successful build is claimed yet. See `docs/change-notes/2026-12-21-ci-compile-reference-cleanup.md`.
 
 - **2026-12-21 follow-up:** CI run #279 exposed one remaining syntax error in `GearAttributeHandler.java`: the Exo-Tech chain began with `else if` after its preceding branches had been removed. Changed it to `if` in commit `776f3e841c4ca061934b915c99cabb51219f9d83`; added `docs/change-notes/2026-12-21-ci-conditional-fix.md`. The follow-up workflow has not yet been verified successful.
+
+## Armor pride and visual quality target — 2026-12-21
+
+- Owner direction: make Auric Tesla and Exo-Tech detailed, polished, and reference-faithful—something the owner can be proud of, with the same level of care expected for the Exo-Tech reference. Do not stop at renderer registration, flat draft textures, or vanilla inventory placeholders.
+- Auric Tesla must build on the existing GitHub Blockbench geometry/texture and replace all four temporary golden-armor inventory sprites with individually identifiable item art. Exo-Tech must be checked against its intended detailed reference and corrected where model, texture, slot alignment, icons, emissive treatment, or animation presentation fall short.
+- Inspect each piece (helmet, chestplate, leggings, boots) both in inventory and equipped; review front/side/back silhouettes and the full set together. Build success alone is not visual verification.
+- The reference JAR declares All Rights Reserved: use it to identify/understand source art, but do not redistribute its protected PNGs without authorization; create original matching item art if permission is not established.
+- Detailed acceptance criteria: `docs/change-notes/2026-12-21-armor-pride-quality-target.md`.
