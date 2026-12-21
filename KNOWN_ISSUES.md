@@ -150,3 +150,7 @@ The Auric Tesla item icons were restored from the prior commit after the latest 
 ## JAR accessory icon assets — 2026-12-21
 
 Four JAR-referenced accessory icon/model pairs are now present: Elemental Gauntlet, Elemental Quiver, Burst Sheath, and High Ruler Shield. They are resource-only, not registered items, so they will not appear in-game yet. Verify model/texture loading with a build before considering future registration.
+
+## Cross-mod accessory icon references — 2026-12-21
+
+The four accessory models now reference the original RoACW GUI textures by namespace. This avoids distributing copied JAR artwork, but requires the matching RoACW mod/assets to be present at runtime. Confirm the dependency/load order and check the icons in a client build.
