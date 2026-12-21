@@ -165,3 +165,7 @@ See `docs/change-notes/2026-12-21-jar-accessory-icon-reference-pass.md`. Added o
 ## Accessory icons now reference original JAR sprites — 2026-12-21
 
 The earlier local redraws for Elemental Gauntlet, Elemental Quiver, Burst Sheath, and High Ruler Shield were removed. Their item model JSONs now reference the exact GUI sprite assets inside RoACW (`roacw:item/elemental_gauntlet_gui`, `roacw:item/elemental_quiver_gui`, `roacw:item/burst_sheath_gui`, `roacw:item/high_ruler_shield_gui`). This follows the JAR rule while avoiding copying All Rights Reserved images into Ashen Remnants. RoACW must be installed at runtime. See `docs/change-notes/2026-12-21-jar-accessory-icon-reference-pass.md`. Build and client validation pending.
+
+## Remaining inventory icons now use original JAR textures — 2026-12-21
+
+Expanded the RoACW reference pass to the five affinity rings, Alchemical Decanter, Auric Codex, all four Auric Tesla armor item icons, Earthen Paladin Oath, Eldritch Soul Artifact, Ethereal Talisman, Evasion Scarf, Nightmare Tome, Statis Curse, Wings of Rebirth, Exo Circuit -> Mysterious Circuitry, and Exo Plating -> Dubious Plating. Old local PNGs for these mapped items were removed. The four prior accessory refs remain. Custom items without verified JAR equivalents stay unchanged; Exo Mechs Core retains the supplied Exo Prism. No Exo-Tech wearable model/texture changed. RoACW must be installed for cross-mod texture references. See `docs/change-notes/2026-12-21-jar-accessory-icon-reference-pass.md`. Next: build and inspect in-game inventory.
