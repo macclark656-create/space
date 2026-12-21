@@ -46,3 +46,10 @@ with ZipFile("roacw-1.2.4 (1).jar") as jar:
         for source, target in zip(source_slots, target_slots):
             translations[f"item.ashenremnants.{armor}_{target}"] = lang[f"item.roacw.{armor}_{source}"]
     path.write_text(json.dumps(translations, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+# Restore the original Arsenal inventory icons as well.
+with ZipFile("roacw-1.2.4 (1).jar") as jar:
+    for slot in ["visor", "cloak", "pants", "boots"]:
+        dest = root / "textures" / "item" / f"arsenal_t1_{slot}.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(jar.read(f"assets/roacw/textures/item/arsenal_{slot}.png"))
