@@ -144,3 +144,8 @@ The existing owner-provided Geo model now has layered helmet, cuirass, shoulder,
 ## Owner priority clarification — 2026-12-20
 
 Armor model and texture work is first priority. Improve the supplied Geo/texture assets directly, then improve the safe non-weapon inventory icons visible in the owner's screenshot. Safe spell visuals follow after armor and item presentation. Accessories remain paused.
+
+
+## Resume instructions — 2026-12-20
+
+Start by reading `docs/reference-notes/2026-12-20-jar-rule-and-armor-reference-direction.md`. The supplied screenshot's red-circled central gold armor is the visual target. First inspect JAR registry/model/texture data and current GitHub state, then correct that armor. Next update only the four Exo-Tech inventory icons. Exo-Tech 3D model and all other Exo-Tech presentation files are explicitly off-limits. Do not assume the previous rollback happened; compare current main to the pre-pass commit first. Do not copy protected assets without permission or claim unverified build/render success.
