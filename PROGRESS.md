@@ -215,3 +215,7 @@ Added original 16x16 inventory icon redraws and generated-item models for the fo
 ## Original RoACW accessory inventory sprites — 2026-12-21
 
 Corrected the four accessory item models to reference the exact GUI icon textures supplied by the installed RoACW mod (`roacw:item/elemental_gauntlet_gui`, `elemental_quiver_gui`, `burst_sheath_gui`, `high_ruler_shield_gui`). Confirmed all four files exist in `roacw-1.2.4.jar`. Removed the previous local redraw PNGs; no JAR art is copied into this repository. RoACW must be installed at runtime. Build/client validation pending.
+
+## Remaining JAR-matched inventory sprites — 2026-12-21
+
+Extended the original-RoACW-sprite pass to all remaining exact matches: five affinity rings; Alchemical Decanter; Auric Codex; all four Auric Tesla armor inventory icons; Earthen Paladin Oath; Eldritch Soul Artifact; Ethereal Talisman; Evasion Scarf; Nightmare Tome; Statis Curse; Wings of Rebirth; Exo Circuit (Mysterious Circuitry); and Exo Plating (Dubious Plating). Their item models now point to the actual `roacw:` texture assets and superseded local PNGs were removed. Four earlier accessories remain linked. Custom items with no verified one-to-one JAR equivalent were left alone; Exo Mechs Core keeps the supplied Exo Prism sprite. No wearable Exo-Tech model/texture was changed. Build and client rendering validation pending.
