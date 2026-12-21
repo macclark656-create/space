@@ -118,3 +118,11 @@ Reference comparison: the JAR's Auric Tesla geometry is 41 bones/74 cubes at 256
 - Root causes: obsolete Ashen Plate/Voidweave references remained in `GearAttributeHandler`; `ModTiers` and the creative-tab icon still referenced removed `ASH_INGOT`.
 - Fixes pushed in commits `51846cc58dc33a33b273403becb88dbfe059a912`, `fcca4dfe72e696eeae2c76ede6997090cf7df3c4`, and `340291ebeb560e628f88acf9d53ad0097eec6d77`. A change note was added in `625f0f4c3ae06a1dcce649c33ec7ba9912bd9646`.
 - Runs #273 and #274 were queued after the first two fixes at last check. Recheck current CI; do not claim compilation or packaging success until a run completes successfully.
+
+
+## Follow-up CI syntax correction — 2026-12-21
+
+- Run #279 got past resource validation and dependency retrieval, then failed at compileJava due to a dangling `else if` at `GearAttributeHandler.java:39` after stale armor branches were removed.
+- Corrected the first Exo-Tech attribute condition to `if` in commit `776f3e841c4ca061934b915c99cabb51219f9d83`.
+- Change note: `docs/change-notes/2026-12-21-ci-conditional-fix.md`.
+- Recheck the workflow triggered by this commit. Compilation/package success is not yet verified.
