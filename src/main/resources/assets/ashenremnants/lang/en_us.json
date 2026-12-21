@@ -18,6 +18,8 @@
   "item.ashenremnants.voidthread_amulet": "Voidthread Amulet",
   "item.ashenremnants.cinderheart_charm": "Cinderheart Charm",
   "item.ashenremnants.ashen_sash": "Ashen Sash",
+  "tooltip.ashenremnants.accessory.equip": "Equip in a compatible Accessories slot to activate.",
+  "tooltip.ashenremnants.accessory.effects": "Provides %s attribute effects while equipped.",
   "boss.ashenremnants.dune_wyrm": "The Dune Wyrm",
   "boss.ashenremnants.ember_echo": "The Ember Echo",
   "boss.ashenremnants.tidebreaker": "Tidebreaker and the Tidecaller",
