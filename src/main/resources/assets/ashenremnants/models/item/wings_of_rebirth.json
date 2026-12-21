@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/feather"
+    "layer0": "ashenremnants:item/wings_of_rebirth"
   }
 }
