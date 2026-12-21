@@ -66,6 +66,40 @@ public final class ModItems {
     public static final DeferredItem<ArsenalT1ArmorItem> ARSENAL_T1_LEGGINGS = tab(arsenalT1Armor(ArmorItem.Type.LEGGINGS));
     public static final DeferredItem<ArsenalT1ArmorItem> ARSENAL_T1_BOOTS = tab(arsenalT1Armor(ArmorItem.Type.BOOTS));
 
+    // ---- source armor sets ----
+    public static final DeferredItem<com.ashenremnants.item.DistortedEnvoyArmorItem> DISTORTED_ENVOY_HELMET = tab(ITEMS.register("distorted_envoy_helmet", () ->
+            new com.ashenremnants.item.DistortedEnvoyArmorItem(ModArmorMaterials.DISTORTED_ENVOY, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.DistortedEnvoyArmorItem> DISTORTED_ENVOY_CHESTPLATE = tab(ITEMS.register("distorted_envoy_chestplate", () ->
+            new com.ashenremnants.item.DistortedEnvoyArmorItem(ModArmorMaterials.DISTORTED_ENVOY, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.DistortedEnvoyArmorItem> DISTORTED_ENVOY_LEGGINGS = tab(ITEMS.register("distorted_envoy_leggings", () ->
+            new com.ashenremnants.item.DistortedEnvoyArmorItem(ModArmorMaterials.DISTORTED_ENVOY, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.DistortedEnvoyArmorItem> DISTORTED_ENVOY_BOOTS = tab(ITEMS.register("distorted_envoy_boots", () ->
+            new com.ashenremnants.item.DistortedEnvoyArmorItem(ModArmorMaterials.DISTORTED_ENVOY, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.EarthenPaladinArmorItem> EARTHEN_PALADIN_HELMET = tab(ITEMS.register("earthen_paladin_helmet", () ->
+            new com.ashenremnants.item.EarthenPaladinArmorItem(ModArmorMaterials.EARTHEN_PALADIN, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(50)))));
+    public static final DeferredItem<com.ashenremnants.item.EarthenPaladinArmorItem> EARTHEN_PALADIN_CHESTPLATE = tab(ITEMS.register("earthen_paladin_chestplate", () ->
+            new com.ashenremnants.item.EarthenPaladinArmorItem(ModArmorMaterials.EARTHEN_PALADIN, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(50)))));
+    public static final DeferredItem<com.ashenremnants.item.EarthenPaladinArmorItem> EARTHEN_PALADIN_LEGGINGS = tab(ITEMS.register("earthen_paladin_leggings", () ->
+            new com.ashenremnants.item.EarthenPaladinArmorItem(ModArmorMaterials.EARTHEN_PALADIN, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(50)))));
+    public static final DeferredItem<com.ashenremnants.item.EarthenPaladinArmorItem> EARTHEN_PALADIN_BOOTS = tab(ITEMS.register("earthen_paladin_boots", () ->
+            new com.ashenremnants.item.EarthenPaladinArmorItem(ModArmorMaterials.EARTHEN_PALADIN, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(50)))));
+    public static final DeferredItem<com.ashenremnants.item.FearmongerArmorItem> FEARMONGER_HELMET = tab(ITEMS.register("fearmonger_helmet", () ->
+            new com.ashenremnants.item.FearmongerArmorItem(ModArmorMaterials.FEARMONGER, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.FearmongerArmorItem> FEARMONGER_CHESTPLATE = tab(ITEMS.register("fearmonger_chestplate", () ->
+            new com.ashenremnants.item.FearmongerArmorItem(ModArmorMaterials.FEARMONGER, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.FearmongerArmorItem> FEARMONGER_LEGGINGS = tab(ITEMS.register("fearmonger_leggings", () ->
+            new com.ashenremnants.item.FearmongerArmorItem(ModArmorMaterials.FEARMONGER, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.FearmongerArmorItem> FEARMONGER_BOOTS = tab(ITEMS.register("fearmonger_boots", () ->
+            new com.ashenremnants.item.FearmongerArmorItem(ModArmorMaterials.FEARMONGER, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.PlaguebringerArmorItem> PLAGUEBRINGER_HELMET = tab(ITEMS.register("plaguebringer_helmet", () ->
+            new com.ashenremnants.item.PlaguebringerArmorItem(ModArmorMaterials.PLAGUEBRINGER, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.PlaguebringerArmorItem> PLAGUEBRINGER_CHESTPLATE = tab(ITEMS.register("plaguebringer_chestplate", () ->
+            new com.ashenremnants.item.PlaguebringerArmorItem(ModArmorMaterials.PLAGUEBRINGER, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.PlaguebringerArmorItem> PLAGUEBRINGER_LEGGINGS = tab(ITEMS.register("plaguebringer_leggings", () ->
+            new com.ashenremnants.item.PlaguebringerArmorItem(ModArmorMaterials.PLAGUEBRINGER, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(45)))));
+    public static final DeferredItem<com.ashenremnants.item.PlaguebringerArmorItem> PLAGUEBRINGER_BOOTS = tab(ITEMS.register("plaguebringer_boots", () ->
+            new com.ashenremnants.item.PlaguebringerArmorItem(ModArmorMaterials.PLAGUEBRINGER, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(45)))));
+
     // ---- weapons ----
     public static final DeferredItem<EmberfangRapierItem> EMBERFANG_RAPIER =
             tab(ITEMS.register("emberfang_rapier", () -> new EmberfangRapierItem(ModTiers.ASHEN, new Item.Properties())));

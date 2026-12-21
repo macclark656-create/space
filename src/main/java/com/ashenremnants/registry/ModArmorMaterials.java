@@ -39,6 +39,26 @@ public final class ModArmorMaterials {
                     List.of(new ArmorMaterial.Layer(ResourceLocation.withDefaultNamespace("iron"))),
                     0.0F, 0.0F));
 
+    // Protection and durability from RoACW 1.2.4 ROACWArmorMaterials.
+    public static final Holder<ArmorMaterial> DISTORTED_ENVOY = ARMOR_MATERIALS.register("distorted_envoy", () ->
+            new ArmorMaterial(defense(6, 11, 8, 6), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "distorted_envoy"))), 0.0F, 0.0F));
+
+    // Protection and durability from RoACW 1.2.4 ROACWArmorMaterials.
+    public static final Holder<ArmorMaterial> EARTHEN_PALADIN = ARMOR_MATERIALS.register("earthen_paladin", () ->
+            new ArmorMaterial(defense(7, 11, 9, 8), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthen_paladin"))), 0.0F, 0.0F));
+
+    // Protection and durability from RoACW 1.2.4 ROACWArmorMaterials.
+    public static final Holder<ArmorMaterial> FEARMONGER = ARMOR_MATERIALS.register("fearmonger", () ->
+            new ArmorMaterial(defense(7, 13, 10, 7), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "fearmonger"))), 0.0F, 0.0F));
+
+    // Protection and durability from RoACW 1.2.4 ROACWArmorMaterials.
+    public static final Holder<ArmorMaterial> PLAGUEBRINGER = ARMOR_MATERIALS.register("plaguebringer", () ->
+            new ArmorMaterial(defense(6, 10, 8, 6), 18, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "plaguebringer"))), 0.0F, 0.0F));
+
     private static EnumMap<ArmorItem.Type, Integer> defense(int boots, int chest, int legs, int helmet) {
         EnumMap<ArmorItem.Type, Integer> map = new EnumMap<>(ArmorItem.Type.class);
         map.put(ArmorItem.Type.BOOTS, boots);
