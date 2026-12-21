@@ -29,3 +29,4 @@
 - Parsed the runtime geometry JSON.
 - Confirmed 19 bones, 19 cubes, all parent references resolve, and no cube data was removed.
 - Confirmed all four item model files and localization keys were created.
+- Extended `scripts/validate_resources.py` to check the Auric Tesla runtime geometry's six humanoid roots, six armor child bones, parent references, 19-bone/19-cube counts, texture dimensions, and four item model files. Commit: `18fac2980c7158f3ba586397eaf87c2b1b835bbe`.
