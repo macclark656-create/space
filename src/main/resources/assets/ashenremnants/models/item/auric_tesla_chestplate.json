@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "roacw:item/auric_tesla_cuirass"
+    "layer0": "ashenremnants:item/auric_tesla_chestplate"
   }
 }
