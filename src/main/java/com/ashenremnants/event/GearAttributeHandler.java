@@ -36,7 +36,7 @@ public final class GearAttributeHandler {
         Item item = event.getItemStack().getItem();
 
         // Exo-Tech: lightning-caster / skirmisher
-        else if (item == ModItems.EXO_TECH_HELMET.get())
+        if (item == ModItems.EXO_TECH_HELMET.get())
             add(event, AttributeRegistry.MAX_MANA, "exo_helmet_mana", 50, Operation.ADD_VALUE, EquipmentSlotGroup.HEAD);
         else if (item == ModItems.EXO_TECH_CHESTPLATE.get())
             add(event, AttributeRegistry.LIGHTNING_SPELL_POWER, "exo_chest_lightning", 0.10, Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.CHEST);
