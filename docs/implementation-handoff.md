@@ -73,10 +73,14 @@ Implement original compatible assets where redistribution is not authorized. Rec
 
 - The Exo Mechs Core has no implemented boss drop because Exo Mechs does not yet exist.
 - The repo metadata currently declares Create and Accessories as required dependencies; review optional compatibility behavior.
-- The source asset inventory is partial. Exact paths for all 74 geometry entries and their textures/animations/sounds still need a complete manifest.
+- The source asset inventory records all 59 geometry paths; exact supporting texture, animation, and sound path mapping may still need feature-specific inspection.
 - No in-game test evidence is recorded.
 - The root `Create-Cosmonautics-main.zip` needs a necessity/licensing review before removal.
 
 ## Asset handling note
 
-The source JAR is the fidelity reference. A private GitHub repository reduces public exposure but does not itself grant permission to redistribute third-party assets. Record exact source paths and permission status. Where redistribution rights are unclear, create original assets that match the reference rather than copying the source file.
+The source JAR is the fidelity reference. Record exact source paths and permission status when handling assets. Where redistribution rights are unclear, create original assets that match the reference rather than copying the source file.
+
+## Communication note
+
+The owner already understands the source JAR's licensing status and the restriction on redistributing its assets. Do not repeatedly bring up this explanation in every new chat or routine project update. Mention it only when it directly affects a specific implementation, asset-handling, or release decision.
