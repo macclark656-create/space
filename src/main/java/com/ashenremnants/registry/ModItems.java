@@ -35,21 +35,6 @@ public final class ModItems {
     }
 
     // ---- materials ----
-    public static final DeferredItem<Item> ASH_INGOT = tab(ITEMS.registerSimpleItem("ash_ingot"));
-    public static final DeferredItem<Item> VOID_THREAD = tab(ITEMS.registerSimpleItem("void_thread"));
-
-    // ---- Ashen Plate (heavy, melee-leaning) ----
-    public static final DeferredItem<ArmorItem> ASHEN_PLATE_HELMET = tab(armor("ashen_plate_helmet", ModArmorMaterials.ASHEN_PLATE, ArmorItem.Type.HELMET, 34));
-    public static final DeferredItem<ArmorItem> ASHEN_PLATE_CHESTPLATE = tab(armor("ashen_plate_chestplate", ModArmorMaterials.ASHEN_PLATE, ArmorItem.Type.CHESTPLATE, 34));
-    public static final DeferredItem<ArmorItem> ASHEN_PLATE_LEGGINGS = tab(armor("ashen_plate_leggings", ModArmorMaterials.ASHEN_PLATE, ArmorItem.Type.LEGGINGS, 34));
-    public static final DeferredItem<ArmorItem> ASHEN_PLATE_BOOTS = tab(armor("ashen_plate_boots", ModArmorMaterials.ASHEN_PLATE, ArmorItem.Type.BOOTS, 34));
-
-    // ---- Voidweave (light, caster-leaning) ----
-    public static final DeferredItem<ArmorItem> VOIDWEAVE_HOOD = tab(armor("voidweave_hood", ModArmorMaterials.VOIDWEAVE, ArmorItem.Type.HELMET, 20));
-    public static final DeferredItem<ArmorItem> VOIDWEAVE_ROBE = tab(armor("voidweave_robe", ModArmorMaterials.VOIDWEAVE, ArmorItem.Type.CHESTPLATE, 20));
-    public static final DeferredItem<ArmorItem> VOIDWEAVE_TROUSERS = tab(armor("voidweave_trousers", ModArmorMaterials.VOIDWEAVE, ArmorItem.Type.LEGGINGS, 20));
-    public static final DeferredItem<ArmorItem> VOIDWEAVE_BOOTS = tab(armor("voidweave_boots", ModArmorMaterials.VOIDWEAVE, ArmorItem.Type.BOOTS, 20));
-
     // ---- Exo-Tech (manufactured with Create machinery; see data/ashenremnants/recipe/exo) ----
     public static final DeferredItem<Item> EXO_ALLOY_INGOT = tab(ITEMS.registerSimpleItem("exo_alloy_ingot"));
     public static final DeferredItem<Item> EXO_PLATING = tab(ITEMS.registerSimpleItem("exo_plating"));
