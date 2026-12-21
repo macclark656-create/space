@@ -163,3 +163,6 @@ Current Exo-Tech renderer inspection confirms:
 
 - Inspected the actual staged 128×128 PNG rather than relying only on its filename/README. It is currently a simple flat-color swatch atlas with geometric motifs, not finished detailed armor texturing. The 13-bone/19-cube model is likewise a compact draft.
 - The renderer and four armor registrations are implemented, but the set does not yet meet the detailed Minecraft-style final-art goal. A dedicated model/texture detail pass and approved visual reference are still needed.
+
+
+- Replaced the Auric Tesla inventory model's unsuitable full texture-atlas swatch with temporary vanilla golden-armor icons for the four slots. This is explicitly a placeholder until original piece icons are authored; it does not change the equipped 3D renderer or texture.
