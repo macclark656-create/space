@@ -1,0 +1,1450 @@
+{
+  "source": "roacw-1.2.4.jar",
+  "files": [
+    {
+      "path": "assets/roacw/geo/entity/armorset_summon/mars_railgun_cannon.geo.json",
+      "size": 9575,
+      "sha256": "fdaf24e731aae421f454aa90a5f44c747713ba44a1192e4465e1918d3a87710a"
+    },
+    {
+      "path": "assets/roacw/geo/entity/armorset_summon/mars_unstable_energy_cannon.geo.json",
+      "size": 10198,
+      "sha256": "834dbcf6e8033b3aff4d311233f1103ea6ebfba56d9beb70a38638cd7d780823"
+    },
+    {
+      "path": "assets/roacw/geo/entity/mob/plague_charger.geo.json",
+      "size": 4699,
+      "sha256": "07ef3b0d6eb4a51d1727f4587eb806437935625cd4f254698d57e85e9a862e28"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/belladonna_petal.geo.json",
+      "size": 617,
+      "sha256": "b651fbc957130ac2b38efd8e97d30db2839679d69cbc6cdeea1d3b5166774873"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/endo_hydra_beam_16.geo.json",
+      "size": 2478,
+      "sha256": "bf094576e03c2f190a5789fc9c29b69e09929b2b9fb9193a075486b757fc9d52"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/endo_hydra_beam_24.geo.json",
+      "size": 3463,
+      "sha256": "8df271fffdfca8d1c5286d6048d83520d5f02711d7fb2570e855307ddf75e91d"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/endo_hydra_beam_8.geo.json",
+      "size": 1436,
+      "sha256": "33e7e078424682b4d43eb2a2e359b63c134bf2afafaad215a6edad39961efaa3"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/energy_cannon_beam.geo.json",
+      "size": 4620,
+      "sha256": "d8c73bee0a7b80c40f4a99c710694db9f3672485dbf6389a9280fc1e59a73934"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/god_killer_dart.geo.json",
+      "size": 3122,
+      "sha256": "62d0b6691b4a3f7c32d1817dbc7eebf058cff7eb86987139dc7405670c476be8"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/homing_plague_missile.geo.json",
+      "size": 731,
+      "sha256": "f7ada4d1b1e11f02f5bba41933c977284eb8fd273d7c0d81b5a581d665276842"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/mars_missile.geo.json",
+      "size": 2822,
+      "sha256": "4e249ee14a4ae58b479c2c694dc8d8345400439396025d0dd5711951d9f76ed4"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/plague_bee.geo.json",
+      "size": 857,
+      "sha256": "1bb36091e9cbcf937c48d89fa996d0679ab3744e161c9a5fb32e5afac8d32937"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/plague_charger_stinger.geo.json",
+      "size": 874,
+      "sha256": "fb37d72eb3ce5c2020f1f3bdad344b886c9f3f88374520b15ccb87eb3fd24a89"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/plague_missile.geo.json",
+      "size": 851,
+      "sha256": "10deb6376b6584c0e20280e87c27be3e818540f296cec7a7f90063d35a8375c7"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/plague_nuke.geo.json",
+      "size": 1914,
+      "sha256": "c660be4cde5ff73ab49eec3e10a0b9299957d40afcd204a199778465386e383a"
+    },
+    {
+      "path": "assets/roacw/geo/entity/projectile/plague_rocket.geo.json",
+      "size": 785,
+      "sha256": "8433bcba1772c3097d9ea7ed02ce332002f731cb6af7d672a727fa712fbf82ba"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/baby_plaguebringer.geo.json",
+      "size": 5785,
+      "sha256": "015dc0fbf3246ddea264cbb1b9dec5651c32b7854544bea6e652d58a30bd1447"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/belladonna_spirit.geo.json",
+      "size": 2971,
+      "sha256": "4732927712ef205b10b3d73b6240a9f54080e877a99126e07e557eee393875fe"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/dark_raven.geo.json",
+      "size": 2599,
+      "sha256": "2cec094aab4aa2d7325713fe96b73bbc6928b2c70e2bc6648537015c2c299ab0"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/endo_hydra.geo.json",
+      "size": 35543,
+      "sha256": "3c4d6817537187c3b3f64bcfbbff9977b297bbe6bdb657e8f1980d9ac5d9b90b"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/hydra_body.geo.json",
+      "size": 7406,
+      "sha256": "4f7c203b00782457f2e6163fb15369996ce791e5253b94d7ccf0a5eebfff21d4"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/hydra_head.geo.json",
+      "size": 3870,
+      "sha256": "9830749d7f258bc5f450cb45bf9ccf53a60069545c5c9f59a8e1222dfd5e1a03"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/mini_plaguebringer.geo.json",
+      "size": 4247,
+      "sha256": "96f27b76e16d448f45b168b4c43d4d414768031db66d7178f37d8d75ddaa8125"
+    },
+    {
+      "path": "assets/roacw/geo/entity/summon/virili.geo.json",
+      "size": 8702,
+      "sha256": "477c173f59ccf5737c431caa9add5e7a176d865fd782df729a594d64bcd54da1"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/arsenal_t1_armor.geo.json",
+      "size": 5263,
+      "sha256": "499461558e5f187796eeb142c3a768369b54eab5eb5c1b63163ef1c3446bd971"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/arsenal_t1_armor_alt.geo.json",
+      "size": 5235,
+      "sha256": "c5e0110ea48c600c20b33fb1e5cb64987b92fee7daed65f6e0b0d1a7957035de"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/auric_tesla_armor.geo.json",
+      "size": 12415,
+      "sha256": "e29382c5172ab8ccd39ddf1e87a2b1e435a3a0b706f5ed9971d60d0575137f16"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/auric_tesla_armor_capeless.geo.json",
+      "size": 12183,
+      "sha256": "be3519edd11ce83af80b284073fba3e3f22c439b2c8a3c37d21d59be32fd21b0"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/distorted_envoy_armor.geo.json",
+      "size": 18676,
+      "sha256": "924e3ce56ad5e7ba41ed4ef8957c5994e65818a8d49df63677716bbac74ec300"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/earthen_paladin_armor.geo.json",
+      "size": 13472,
+      "sha256": "7aefb8dca41f94303da0adc4028fe1a4a858398b456d926d528e94a9aec77e44"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/fearmonger_armor.geo.json",
+      "size": 10486,
+      "sha256": "f67bc36b3544291778f1d7fb920014438206d1062879cc0b19f79cd734dc8b56"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/mars_armor.geo.json",
+      "size": 19350,
+      "sha256": "9fb8a8e7af25077049ab23a3acd162f64f5768a0b9bbea734e591d9fa819287b"
+    },
+    {
+      "path": "assets/roacw/geo/item/armor/plaguebringer_armor.geo.json",
+      "size": 17895,
+      "sha256": "890ce7cccd2e4aeda1ca101233571d97fe63b342f95e9a0f3e8798c37414932f"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/alchemical_decanter.geo.json",
+      "size": 1489,
+      "sha256": "93ea7084e4a9534f1accebbbc473fe0f2d3aeb922719c6b96c7dd0f9c9b21992"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/burst_sheath.geo.json",
+      "size": 5176,
+      "sha256": "ab92d8bed17c1d6319d12c85d32c2e274d65f70e0c9b5cd64931f7fcd0128792"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/eldritch_soul_artifact.geo.json",
+      "size": 5843,
+      "sha256": "aa78348015cb61505eb985459bd92a92e19469f5f581b2ceab6f414f8873db59"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/elemental_gauntlet.geo.json",
+      "size": 783,
+      "sha256": "d2ae6d8021033fb83882c7e9b41be3e299b8e35623bd82a3b2136fd8ab600a4d"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/elemental_gauntlet_alt.geo.json",
+      "size": 866,
+      "sha256": "059fed09c9d36eddc548353475e25cc197034152e5ec03450826ca9485b550c0"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/elemental_gauntlet_slim.geo.json",
+      "size": 787,
+      "sha256": "f00dabad7f89ff4dfbfb99c17a1920977064d04a68da3c4c8421d63231b7d442"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/elemental_quiver.geo.json",
+      "size": 4607,
+      "sha256": "3503d2095d2e69e8d74a0f01368d9f7b12c537b83f2b401c16e2b65febabc709"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/ethereal_talisman.geo.json",
+      "size": 3197,
+      "sha256": "fe80cda59bcd9000d1641090368ac9065b93e9f1ec68acba2938bf08e064deda"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/evasion_scarf.geo.json",
+      "size": 1029,
+      "sha256": "2f2c2f7536b202baf59ec021c5a438ee8bcfd57ac8ec6d5e170882e5670a2be7"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/high_ruler_shield.geo.json",
+      "size": 2056,
+      "sha256": "965fd26483fb1683d778b598e05dde53a598eaf38d23d633677afe221229f134"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/statis_curse.geo.json",
+      "size": 1620,
+      "sha256": "165684b2db60366971dc1386dff26f75f5a06e52d28e6e624e3ba023300205d2"
+    },
+    {
+      "path": "assets/roacw/geo/item/curio/wings_of_rebirth.geo.json",
+      "size": 2689,
+      "sha256": "0c136d3f2d4b0e2b55a10712065e334f179668e05e038fce11013970d1a5ece4"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/belladonna_spirit_staff.geo.json",
+      "size": 6343,
+      "sha256": "e8a61652abe50468acb1f04ac2313b063934cebda38817d1b52a82387c2f7679"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/corvid_harbinger_staff.geo.json",
+      "size": 2787,
+      "sha256": "a429c846d2b0da7a71d32b6e0a8f50a322cadc375061065d7558048ced97f683"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/defiled_greatsword.geo.json",
+      "size": 2309,
+      "sha256": "36bb7a385fc2685cd98d86576fbc9ba5a8ac75e04e6cd97b179a610540e9a7bc"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/earth_splitter.geo.json",
+      "size": 3742,
+      "sha256": "9f25ff6b37768f4652839a7ca7427519fab07dd33cf0604d871a5d39f02e3560"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/endo_hydra_staff.geo.json",
+      "size": 6048,
+      "sha256": "93a5ad0b1bcc94eb36b5a1ba28dbff700c146b64b7bfea774ce3f3cc080c4622"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/high_ruler_sword.geo.json",
+      "size": 2573,
+      "sha256": "540357e35d619ae6784faa971e87045f76a913f553cdcb1465c6441fe0fb9fe6"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/murasama_blade.geo.json",
+      "size": 8894,
+      "sha256": "61ca196ebd1f23d98384294c124f69dbd1b9443f5d9b4767723bd00d4221c454"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/phaseblade.geo.json",
+      "size": 1582,
+      "sha256": "d6dac327bb27f12648b1ef5a96ffc5989864d5d94f79d69f6de6dbae93d1621f"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/phaseslayer.geo.json",
+      "size": 1588,
+      "sha256": "ce97442869dc39108782c010b53f4e217618a1f3e19bc16d40125f8f48ae1f30"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/singularity.geo.json",
+      "size": 6683,
+      "sha256": "1906bff707a8c784350780916d640f23959fa3f228376b24ac2e661f9f5409a6"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/the_burning_sky.geo.json",
+      "size": 5822,
+      "sha256": "6a4e9589634c0aef50a6992442d009dba749f4f389808217ef565b9d12f2b959"
+    },
+    {
+      "path": "assets/roacw/geo/item/weapon/the_hive.geo.json",
+      "size": 1897,
+      "sha256": "4b6695ce520abf12d3809da63d43c71823fa2378974ee78d6faddd0d5025a234"
+    },
+    {
+      "path": "assets/roacw/geo/spell/burning_meteor.geo.json",
+      "size": 658,
+      "sha256": "2563fda937c3a007762771a69891ce9e3e81971645ab9645846af5312c9a5a19"
+    },
+    {
+      "path": "assets/roacw/geo/spell/earth_splitter_shards.geo.json",
+      "size": 839,
+      "sha256": "c98d07b7bad55f845c3a71e1cb719f886a982864f5b8b469d303a180c3130102"
+    },
+    {
+      "path": "assets/roacw/slot/sheath.png",
+      "size": 190,
+      "sha256": "aa14fee867e89c95b2a15cf18d8410ea855b5417dec2eb6894292a372553b69b"
+    },
+    {
+      "path": "assets/roacw/textures/block/auric_block.png",
+      "size": 454,
+      "sha256": "8c5a61551226325f43ce607fae982ae88896911718f45cd02f816b0fc3bc73cb"
+    },
+    {
+      "path": "assets/roacw/textures/block/auric_ore.png",
+      "size": 628,
+      "sha256": "ea3d2f230d28964be77d5f969fef0169c393590448fdd618cd721fabef4cf289"
+    },
+    {
+      "path": "assets/roacw/textures/block/deepslate_auric_ore.png",
+      "size": 608,
+      "sha256": "78f62f5372be5d43a46cf482a04245ee560a09b918015ca93619feb34e5adcce"
+    },
+    {
+      "path": "assets/roacw/textures/block/raw_auric_block.png",
+      "size": 398,
+      "sha256": "5030c791ec018c76b0cef81c8f903ec3d4bf0d9807687f08331cb74352614901"
+    },
+    {
+      "path": "assets/roacw/textures/block/shadowflame_fire.png",
+      "size": 2240,
+      "sha256": "6abe23fcf84c6718ea525de65cb59cdf88e94ab77db2982de8be9e277a3f4031"
+    },
+    {
+      "path": "assets/roacw/textures/entity/armorset_summon/mars_railgun_cannon.png",
+      "size": 29058,
+      "sha256": "9118aa328177bc1b52f6ab9cc17cfe54292af1cfd6f24845412b181d040acfcc"
+    },
+    {
+      "path": "assets/roacw/textures/entity/armorset_summon/mars_railgun_cannon_glowmask.png",
+      "size": 14443,
+      "sha256": "8e80cd597a9a0b9f6358932a975e1eae3a568891d1063a0a9fca56cf61113d0e"
+    },
+    {
+      "path": "assets/roacw/textures/entity/armorset_summon/mars_unstable_energy_cannon.png",
+      "size": 10585,
+      "sha256": "b1fcc36ed4eaa32a5a21bbe4397b5f0bd20c748fda7c172bba4ed90d21c04558"
+    },
+    {
+      "path": "assets/roacw/textures/entity/armorset_summon/mars_unstable_energy_cannon_glowmask.png",
+      "size": 3761,
+      "sha256": "55a8ee1ee65bf7b1b9c7a1bc4eece57605f734c9d631d20c9d2f6719b6205b32"
+    },
+    {
+      "path": "assets/roacw/textures/entity/mob/plague_charger.png",
+      "size": 1815,
+      "sha256": "34b3e141a52684da0829a4464b3e525ae45218c893c249e77e225fb6e0976cb5"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/belladonna_petal.png",
+      "size": 229,
+      "sha256": "86d96cf1ca582557184be1abd88fa70390692da1217404cd32b8348a55c47396"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/endo_hydra_beam.png",
+      "size": 1340,
+      "sha256": "73015921b0c97c6af69c7a370153190ee2ea27258a5d12ca82c3430eab6e72ad"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/endo_hydra_beam_glowmask.png",
+      "size": 1340,
+      "sha256": "73015921b0c97c6af69c7a370153190ee2ea27258a5d12ca82c3430eab6e72ad"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/energy_cannon_beam.png",
+      "size": 1948,
+      "sha256": "0fece3d9c919366496665fb5edac95dab465375c45d108de0a3030910999aee2"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/god_killer_dart.png",
+      "size": 958,
+      "sha256": "21b0b59147127133be25db56904a4f64882508f572471b23bb2912324bfdf2e1"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/homing_plague_missile.png",
+      "size": 2257,
+      "sha256": "4891a61c6dd3252ce8fee71908cdfe58d141dcc810ca4129e3af471e6a1ed583"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/homing_plague_missile_glowmask.png",
+      "size": 1301,
+      "sha256": "6713775ec7c901cd5c658f0bd8e594180c2336edf675b441eb167bcb15536a4c"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/mars_missile.png",
+      "size": 3948,
+      "sha256": "2ee0ecdcd3cfb6a1dde0bf9a97f7636bd7ad5a073fde79e52e4dd276373f26a8"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/mars_missile_glowmask.png",
+      "size": 1258,
+      "sha256": "ccb045e844cb5f87a37e01ee48f50cfa8d3ee54e1ecd2e70fb3bfbff13c00644"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_bee.png",
+      "size": 268,
+      "sha256": "9710d17aa0ee5f836007e0a465e79073fb1a8af33c544add1a73b2917d7e252e"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_bee_glowmask.png",
+      "size": 141,
+      "sha256": "255b2121afe6d53e17ec89d29a7696ed0f68c9d0a6c11b1a59cfe4f7ebe726d5"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_charger_stinger.png",
+      "size": 231,
+      "sha256": "19d959562092278e5689746bde691638691a999479b4c0556feb0cd0c0b24c2b"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_missile.png",
+      "size": 2783,
+      "sha256": "954edd8e1a10c6fa5624601f93d0293af536ae810898b7253a6854b3592e64de"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_missile_glowmask.png",
+      "size": 1480,
+      "sha256": "5f4d1257e43b6fc9c415a3d6ad6476f2ffc03a0c30fd523f2091d93c3a45ff69"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_nuke.png",
+      "size": 1006,
+      "sha256": "745ea1a37af980f02ea0d3c91cfe40c40dae1ad7d2cc2dad92faf6c86956ad3d"
+    },
+    {
+      "path": "assets/roacw/textures/entity/projectile/plague_rocket.png",
+      "size": 712,
+      "sha256": "8a9827de22bd12ebad3e5a44bf5852a2a9ec7d7053849ffae67093ef9a1b12f5"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/burning_meteor/burning_meteor.png",
+      "size": 5243,
+      "sha256": "8a71213cffc9abc79d841b42e0b6adaa3ee7757343b6d5afab2fe20814ee0c38"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/burning_meteor/burning_meteor_glowmask.png",
+      "size": 5243,
+      "sha256": "8a71213cffc9abc79d841b42e0b6adaa3ee7757343b6d5afab2fe20814ee0c38"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/earth_splitter/earth_splitter_shards.png",
+      "size": 1823,
+      "sha256": "2569eea097323d1895ec50c802934e8f25439de25db26fa59c1d23ea7a7e9dfc"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/earthly_virtue/earthly_virtue_shards.png",
+      "size": 11820,
+      "sha256": "dc7847d15c4f0cb9995704a19fde5979829b91c7fae32cedf75b800c922c0b5d"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/final_rend/final_rend_1.png",
+      "size": 1495,
+      "sha256": "958841b46eeb1b1c3de984fb4e03a5d66a0502c1c106bc6346f379d90ef7b61d"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/final_rend/final_rend_2.png",
+      "size": 1918,
+      "sha256": "b0bc7077d3b30971b4bacbf5a6fcbd7c133f0918cdaa791c04e2dc38837f5d95"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/final_rend/final_rend_3.png",
+      "size": 2878,
+      "sha256": "0c2e650397d167131fe783d9fb8afd31aab3ba329c105bc9e7c26a745da5f104"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/final_rend/final_rend_4.png",
+      "size": 2372,
+      "sha256": "6c7cf7cc0c67f81f5cea5c53e23e8eb512234f0e39e35f225a501d6f1c1ca8be"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/quick_strike/quick_strike_1.png",
+      "size": 1185,
+      "sha256": "57e926a7f7cf4e5f565f6d2d8647b0d8de77d48e4411e4bc9926fa76b070f3db"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/quick_strike/quick_strike_2.png",
+      "size": 1471,
+      "sha256": "dcccc7e1ebe2d8f73da6488a684e2aa11520f4859e5b8544afaa0054a16abef6"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/quick_strike/quick_strike_3.png",
+      "size": 1965,
+      "sha256": "76c5088dbcc21fcea7ff70e5b77f37a80a0229f357ec8e597deafe1170bc59eb"
+    },
+    {
+      "path": "assets/roacw/textures/entity/spell/quick_strike/quick_strike_4.png",
+      "size": 1216,
+      "sha256": "bd05669ce3d81d73e2aec80f6d1b60879e8341057f13bafaa9e917faf4d0d86c"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/baby_plaguebringer.png",
+      "size": 2095,
+      "sha256": "9a5a4ebf2e610c3b090637907ffcb5144974182b6266b6d9342b872b1f51149e"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/belladonna_spirit.png",
+      "size": 1010,
+      "sha256": "8a1b1ebe6ee9b99f5b0ebdb556b0d8bff5e4623dadc4a485c51c1e901df3ec50"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/dark_raven.png",
+      "size": 1098,
+      "sha256": "49bdffcc223011040163804fcae0ef648da812d157cc53b732c2d1a753b8f762"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/dark_raven_glowmask.png",
+      "size": 392,
+      "sha256": "da69ef4e4a253ccdb0b6a76c583f955bebab01521e808358294fbafba8f4a5ba"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/endo_hydra.png",
+      "size": 18491,
+      "sha256": "af5d19834be1bf0dcca24b37af747de7fd2299036a8f4332b6b26598e1f8d04f"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/endo_hydra_glowmask.png",
+      "size": 9146,
+      "sha256": "60da0cd749d73bb9372be4f3b0db78479e9e6d708d70edc94ad1da216b124807"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/hydra_chain.png",
+      "size": 276,
+      "sha256": "f3448542c7fb4eadf32a0130c247b802ff25caa679d0472df7cf3d0bae79e874"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/hydra_texture.png",
+      "size": 3908,
+      "sha256": "3fcd68fa3eafde1644eb15fd564a050fafc528b92526e0b906ef2754944b43ce"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/mini_plaguebringer.png",
+      "size": 4381,
+      "sha256": "62cbfd84a971c94d17b53787384574e7b554163de000d9bc6fa0a6ce8f8277ba"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/mini_plaguebringer_glowmask.png",
+      "size": 1468,
+      "sha256": "a84d97c83615d4ef2b7db940afe1821c3ce7d666af438268ec72e8bfc8c39e3e"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/virili.png",
+      "size": 4865,
+      "sha256": "ebe2782f7935a269b48d6bbd35e6aa0b608dea76e94578d89673cde9164b90a0"
+    },
+    {
+      "path": "assets/roacw/textures/entity/summon/virili_glowmask.png",
+      "size": 1346,
+      "sha256": "53fcd031350fc3a6d34a1c71ab17b5034149ca2e1f2dbb0940380cca5bbf6ab4"
+    },
+    {
+      "path": "assets/roacw/textures/gui/flight_meter_gui.png",
+      "size": 796,
+      "sha256": "e8f023ef0dff278696ec7cc84382f6a6f1689c2dd5375b24df5a81c14fa4ecb5"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/burning_meteor.png",
+      "size": 506,
+      "sha256": "8642a2f0aaaed586cfe25484a8eebe39ab5b70cc87716d8365c44ab234dc1e1b"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/earthly_virtue.png",
+      "size": 641,
+      "sha256": "88a3b66faa5a2e096e7bbab9cc04db6d66d406042dabbdc4ff893e65d4b6646f"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/impaling_column.png",
+      "size": 595,
+      "sha256": "88ae69399fee103c6e91929fed1cac24a3362df68d8dbedd77642113bd85597e"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/pestilence_cloak.png",
+      "size": 421,
+      "sha256": "6d628e4f9cb8b350b2e7edadbe467239eecdca5552b12b5391a760e5e529257a"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/summon_belladonna_spirit.png",
+      "size": 566,
+      "sha256": "a722b85b7de3115df00f7eb7fd9d1604b03b9d7d161348c49cd6a815098bdc3e"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/summon_dark_raven.png",
+      "size": 482,
+      "sha256": "0b62b5fb4e960cbf61442215c99bc262af183ece7ab2a33a1a6b213fd8a2ac10"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/summon_endo_hydra.png",
+      "size": 572,
+      "sha256": "3bcabf47137d4e64f0d47b799ff60e8e63fc7981e40c7651d5fb7c12e0aa0beb"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/summon_mini_plaguebringer.png",
+      "size": 649,
+      "sha256": "f61d27d1f2c0ea630ba0e4a3be8eb0308d865b53d07fdf51ba523eaabaf01faa"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/summon_plague_charger.png",
+      "size": 462,
+      "sha256": "5e3a8f1358ff219e356ed276132698f5f964329103a61f63b524b85dae539851"
+    },
+    {
+      "path": "assets/roacw/textures/gui/spell_icons/summon_virili.png",
+      "size": 573,
+      "sha256": "5df4f919b29444c8c9de30fc6766864421ce662272cdcf7f6b5658481d9598bd"
+    },
+    {
+      "path": "assets/roacw/textures/item/abyssal_energy.png",
+      "size": 566,
+      "sha256": "0d204070e92ddb8843b64a7a5b152bc7cb2d5e68117426be89e3da48a34dd9aa"
+    },
+    {
+      "path": "assets/roacw/textures/item/affinity_ring_brimstone.png",
+      "size": 580,
+      "sha256": "9370599d8ca22e17400cf0d2f653af85773eaca5be89c2387b355a97f9321bb9"
+    },
+    {
+      "path": "assets/roacw/textures/item/affinity_ring_dragonfire.png",
+      "size": 599,
+      "sha256": "64d6b1ae387e8e28460d35b51489d58e01ad8e634b5782bce86dadc3430b4d3e"
+    },
+    {
+      "path": "assets/roacw/textures/item/affinity_ring_earthen.png",
+      "size": 590,
+      "sha256": "0628e6aa50c8acdfd522af8ee9dd24cd96ac89d78b52c477c8d41f80aea331d2"
+    },
+    {
+      "path": "assets/roacw/textures/item/affinity_ring_exo.png",
+      "size": 667,
+      "sha256": "004bf2eafb15b0585c9e70c6f41ea14145ecf34a2931d2be075a6c62eff1509c"
+    },
+    {
+      "path": "assets/roacw/textures/item/affinity_ring_plague.png",
+      "size": 478,
+      "sha256": "4f3bcfb82f1f0d8f626ff4da9aa4dd51f8f33c5d7068de97d591f73d0481fd4a"
+    },
+    {
+      "path": "assets/roacw/textures/item/alchemical_decanter_gui.png",
+      "size": 409,
+      "sha256": "0ec1139193b2cd563d285824e935a70670a995ff4d65510e2cf0611cabf4582c"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/arsenal_t1_armor.png",
+      "size": 3273,
+      "sha256": "8d98ad9d38b922823643d0131b777f25dbd84100c4093c948959121fa4e5ea5a"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/arsenal_t1_armor_glowmask.png",
+      "size": 953,
+      "sha256": "8bbf3d6d577868867a7526aadba79663863b173f94626925a1bbb711919169cd"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/auric_tesla_armor.png",
+      "size": 9961,
+      "sha256": "03c7b0d53f96d4f61e0b1ed84819ccce50ed8054867c17d3f3f490dbb8ab8e56"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/auric_tesla_armor_glowmask.png",
+      "size": 443,
+      "sha256": "ac97c464881c693d5223bc4994ce9b8b69dd7a188b8a729bf063eb4fd4273689"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/distorted_envoy_armor.png",
+      "size": 5834,
+      "sha256": "16ab600a10428fd2aaebcb99cb30123b1fab9c53b82f663a8e25d7da901359b9"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/earthen_paladin_armor.png",
+      "size": 5698,
+      "sha256": "8ba37c2f5bc92745ed44890d2312d69fc59451e59c3984fa9aa54d7fa81edb25"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/earthen_paladin_armor_glowmask.png",
+      "size": 169,
+      "sha256": "d07ab67e33b0d9412568d748ea8e0fec1eab5cef96542168ff7511309b9a02f0"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/fearmonger_armor.png",
+      "size": 6916,
+      "sha256": "f7c6a210bc019f13b02d8ca08e69d939b0aa4e8f1617e6cd2cf856ef1f94990b"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/fearmonger_armor_glowmask.png",
+      "size": 397,
+      "sha256": "63721a038461204752551d23d69000864a86d4da51ce2d3e3959ab517f977c7c"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/mars_armor.png",
+      "size": 14014,
+      "sha256": "a83292c0d3fe3a6b5e2ec09180226803d8cd7d8afafd962e055d95a09697329e"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/mars_armor_glowmask.png",
+      "size": 3441,
+      "sha256": "07815a4ebc46370f992d59c5af7461f8cbb040d639156e5f7ed8bc203239aeb6"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/plaguebringer_armor.png",
+      "size": 6881,
+      "sha256": "122d1fab6bb53b1967ac3e6e568a922450cbd1d4d3627408bb43f6cc5b191326"
+    },
+    {
+      "path": "assets/roacw/textures/item/armor/plaguebringer_armor_glowmask.png",
+      "size": 1347,
+      "sha256": "ca9e53ced43d255022ccae614ba9104e6f9055c00e7cbbfb80f2ff75f5bbec62"
+    },
+    {
+      "path": "assets/roacw/textures/item/arsenal_boots.png",
+      "size": 284,
+      "sha256": "f83fbe978961dc0e121dc3bce2b166690b028d62892537db785b57105e86d9d0"
+    },
+    {
+      "path": "assets/roacw/textures/item/arsenal_cloak.png",
+      "size": 509,
+      "sha256": "355fa532eb5e9090e50c931c279755d7c9560f3f3823d95e594f3a3b5f871b71"
+    },
+    {
+      "path": "assets/roacw/textures/item/arsenal_pants.png",
+      "size": 298,
+      "sha256": "1cab81cb454aae736fe4477b9dd69d755fe887649878954f6f4acab5a9fdacf3"
+    },
+    {
+      "path": "assets/roacw/textures/item/arsenal_visor.png",
+      "size": 243,
+      "sha256": "c9191c06071dd01eb25f9f7a0810c33e1c32c72aaf71a520720dbc637a2e44cd"
+    },
+    {
+      "path": "assets/roacw/textures/item/ascendant_spirit_essence.png",
+      "size": 1172,
+      "sha256": "728a524ecd8526718bba58dc07fcca2fac088fdcffac4d0712194cacb7358f4e"
+    },
+    {
+      "path": "assets/roacw/textures/item/auric_codex_gui.png",
+      "size": 522,
+      "sha256": "cebc6c4687cf3772ac5a36a7fdae2e20e4826ba5d23d3a175d3239bf49ea1e46"
+    },
+    {
+      "path": "assets/roacw/textures/item/auric_ingot.png",
+      "size": 435,
+      "sha256": "afc32da4068e39766fda6c067235eb707a3541e0cf7283d68ba12a8060cbdc82"
+    },
+    {
+      "path": "assets/roacw/textures/item/auric_tesla_boots.png",
+      "size": 305,
+      "sha256": "128fe1a84888b4816e7a822bb7c2b131a26f9892301451af09e8a7376591fad6"
+    },
+    {
+      "path": "assets/roacw/textures/item/auric_tesla_cuirass.png",
+      "size": 537,
+      "sha256": "e4ca96eb1e172b643496565b48729583d00ee00a9757599ec67c727a0b0cb534"
+    },
+    {
+      "path": "assets/roacw/textures/item/auric_tesla_cuisses.png",
+      "size": 347,
+      "sha256": "4e2e124b2451c35f24b0f5c59d4e9ceaa8ba56551b2fd98b8f11c08e59ca368e"
+    },
+    {
+      "path": "assets/roacw/textures/item/auric_tesla_royal_helm.png",
+      "size": 463,
+      "sha256": "9b2c07190963be82949680063dc29506fd4ca577d914450bb31d7b6da91bd375"
+    },
+    {
+      "path": "assets/roacw/textures/item/belladonna_spirit_staff_gui.png",
+      "size": 528,
+      "sha256": "4721982a49e15cd1122dbf6e0cc79bb178e28af427bcdcbcb73a2976c857b749"
+    },
+    {
+      "path": "assets/roacw/textures/item/bitterfrost_soul.png",
+      "size": 1298,
+      "sha256": "98e8dc5a0d9d332e89cc5c4c0bf1067d88ec0dccd25375710fe83315e79502a8"
+    },
+    {
+      "path": "assets/roacw/textures/item/brimstone_rune.png",
+      "size": 573,
+      "sha256": "b43c9992e2f6eb3fb35f3e56ee12e95ef765b241cea4f5040c0a16f230ab5142"
+    },
+    {
+      "path": "assets/roacw/textures/item/brimstone_upgrade_orb.png",
+      "size": 486,
+      "sha256": "9b2a8acf5b0861dccc6749d1b6f6bfbe22b5e9ed71ae3e5a54b0c4b859d9edfe"
+    },
+    {
+      "path": "assets/roacw/textures/item/burst_sheath_gui.png",
+      "size": 297,
+      "sha256": "318198eb90afc4ebd22fd4177a3c97039bf3ae95cb7905e4b49ee58e4655e70b"
+    },
+    {
+      "path": "assets/roacw/textures/item/charged_auric_ingot.png",
+      "size": 1423,
+      "sha256": "b32952f7f5159885d5d3a6dac6f89ad7d1b3fa90c47e4a8c58dda0f4d12f74fa"
+    },
+    {
+      "path": "assets/roacw/textures/item/corvid_harbinger_staff_gui.png",
+      "size": 408,
+      "sha256": "094f7bb67965423fe5cfc570f1c23483bd41d4c7f7a7ec110b00b6a774b17608"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/alchemical_decanter.png",
+      "size": 769,
+      "sha256": "468257d417b0b3b206065cd99dea81b223427d1c9c026530e2af345f86fb6b45"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/auric_codex.png",
+      "size": 1349,
+      "sha256": "b53f7ffdc2370080cf6bcb5149f0d383d83b1d797dde1885cddfdff9e4141ca5"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/burst_sheath.png",
+      "size": 1353,
+      "sha256": "b49ae11869d65ebedf13f832f28f875e7c0ff33059c5390c8933b7a86b1a5446"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/earthen_paladin_oath.png",
+      "size": 1167,
+      "sha256": "c0114f226d046837cff8a28402596e61827e60b4db90ed51f67cd1e20f5dc8fd"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/eldritch_soul_artifact.png",
+      "size": 2620,
+      "sha256": "e15cbd7d1ec012956e732eab1a7160ad51fd5b295099ac8cb09d235af979dd48"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/eldritch_soul_artifact_glowmask.png",
+      "size": 2019,
+      "sha256": "2088a107a3fe8fc1742a45d35fcec763e05bf392442d0a8a1c9e5fe3df533de5"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/elemental_gauntlet.png",
+      "size": 1125,
+      "sha256": "328898e0589efe8145cd2221c48381ed4008f527a3d9b03a1c80754a8f2bfcbf"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/elemental_quiver.png",
+      "size": 2341,
+      "sha256": "8df99c3ac665ddae86cfd09ad5530030f35044ad58196be134b217b75942cf1b"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/elemental_quiver_glowmask.png",
+      "size": 1047,
+      "sha256": "57a3fee8594427a56482ff03bee76dca6d65745f3ca9a5f422ef3d8be8a3abb8"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/ethereal_talisman.png",
+      "size": 902,
+      "sha256": "11ceced2c4a874816692acbd1b97a6eabc197f03a5c7f3221e335f71a72bc29b"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/ethereal_talisman_glowmask.png",
+      "size": 601,
+      "sha256": "6d9a6be80580ca2d49abf2bb4312ae544c5345d0bd29fc018612afd5489dff29"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/evasion_scarf.png",
+      "size": 1158,
+      "sha256": "77f0ccbcdb97f879cd0fcf895780f310c582a0437786274861337e8983825ab8"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/high_ruler_shield.png",
+      "size": 1993,
+      "sha256": "a1c78854f651a9db17fd7daa48201a0d54affa8f42589cec39692539433de7f9"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/nightmare_tome.png",
+      "size": 1108,
+      "sha256": "73d758ec4bc37702cb4d78b7b5d1f122b56ec654880fdabfa41d01680f8cbd91"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/statis_curse.png",
+      "size": 1642,
+      "sha256": "a8542bbbc915987007255f5f7831f13508fc219a39cfe325df73390a10113d3c"
+    },
+    {
+      "path": "assets/roacw/textures/item/curio/wings_of_rebirth.png",
+      "size": 4150,
+      "sha256": "ecf847b926ed4a913aa1c8f9230f340ab4606f8e57f0aed299ac5b1cd6a04dd0"
+    },
+    {
+      "path": "assets/roacw/textures/item/defiled_greatsword_gui.png",
+      "size": 498,
+      "sha256": "bdba9df517bd3bcae175d62a399a548b390e3a4586f7e8473c468be566153f5c"
+    },
+    {
+      "path": "assets/roacw/textures/item/devourer_loot_bag.png",
+      "size": 554,
+      "sha256": "a0200627c163cf1db56a8bc8f64df55d43b087ea2c33819c1a05ee7e96660612"
+    },
+    {
+      "path": "assets/roacw/textures/item/divine_chunk.png",
+      "size": 431,
+      "sha256": "c980face9fa066635b3e6ac3b3e57d550607e690f8138f49ae8f5d8fbeb22520"
+    },
+    {
+      "path": "assets/roacw/textures/item/divine_pebble.png",
+      "size": 307,
+      "sha256": "6e9b9a5e8c988d04dfee5f6d6379ed1839f42c29c6caf5ec89f133504638937e"
+    },
+    {
+      "path": "assets/roacw/textures/item/dubious_plating.png",
+      "size": 363,
+      "sha256": "ee1946474de9a6f41f07218bb89401e2f9be051d4113739fec77a7b8326b4e4d"
+    },
+    {
+      "path": "assets/roacw/textures/item/earth_splitter_gui.png",
+      "size": 438,
+      "sha256": "595f746a547c0cdbfeb33357cd9b9b2f6bfcb57f8fb99cc64e3e80e142870cbb"
+    },
+    {
+      "path": "assets/roacw/textures/item/earthen_paladin_chestplate.png",
+      "size": 505,
+      "sha256": "7f87029ab720794dabbacfeb6abdc35fd3580783bdaaf9f0d2c3b47864ae7030"
+    },
+    {
+      "path": "assets/roacw/textures/item/earthen_paladin_greaves.png",
+      "size": 313,
+      "sha256": "a4ad67ee37cf114d0529f418bd5071660a3940cde7a21df74c393b346e7f8366"
+    },
+    {
+      "path": "assets/roacw/textures/item/earthen_paladin_helmet.png",
+      "size": 398,
+      "sha256": "6d7911d38b5be281882c539bc771b1f09a81d6a480dde04a3d89b2a47ac61e96"
+    },
+    {
+      "path": "assets/roacw/textures/item/earthen_paladin_leggings.png",
+      "size": 418,
+      "sha256": "14e06a7e4f9d3afbd98f999818e3f352a9146d045b497cf6488b571e3ae6b058"
+    },
+    {
+      "path": "assets/roacw/textures/item/earthen_paladin_oath_gui.png",
+      "size": 555,
+      "sha256": "3b6616f128fe235c9b3893d957a9005437a225d12d52020a62fe54c691245f1c"
+    },
+    {
+      "path": "assets/roacw/textures/item/eldritch_soul_artifact_gui.png",
+      "size": 2087,
+      "sha256": "65273724cebce8c3e076cae7e92639dd704801c45dbd5fcca709c6f990af4656"
+    },
+    {
+      "path": "assets/roacw/textures/item/elemental_gauntlet_gui.png",
+      "size": 535,
+      "sha256": "ec6ed04a6ee70792fa2243158f9dc99caf99d15049e7f1d8585355fe50c3f437"
+    },
+    {
+      "path": "assets/roacw/textures/item/elemental_quiver_gui.png",
+      "size": 500,
+      "sha256": "26aabd7c575915ff75f3a075e8fe7f4365d4409e8aa0f68f40def7a5b64bc8e7"
+    },
+    {
+      "path": "assets/roacw/textures/item/endo_hydra_staff_gui.png",
+      "size": 400,
+      "sha256": "b8b769bfc73844b3454b1ceb1ee34c4cb6d6ad6653eb78bd3249116294dce64d"
+    },
+    {
+      "path": "assets/roacw/textures/item/ethereal_talisman_gui.png",
+      "size": 1626,
+      "sha256": "aca655551c3e2f806dff7b54b5091d09b8f889262d48bad973325f8ef0821c93"
+    },
+    {
+      "path": "assets/roacw/textures/item/evasion_scarf_gui.png",
+      "size": 529,
+      "sha256": "860606c9cbf03d5331d4e21132e0c3f49fa498215f89045252697eea820b1e56"
+    },
+    {
+      "path": "assets/roacw/textures/item/exo_core.png",
+      "size": 413,
+      "sha256": "ca1969187087c7719885d1d5884e9dc356b3ed6291f556f09dd9634855cd603e"
+    },
+    {
+      "path": "assets/roacw/textures/item/exo_rune.png",
+      "size": 555,
+      "sha256": "57c8319a9044c49061cd6848796864d0ed20b7726feb73b894e0f832b00daee2"
+    },
+    {
+      "path": "assets/roacw/textures/item/exo_upgrade_orb.png",
+      "size": 508,
+      "sha256": "c222e985779e5bf9098c7339e153f4e46675ae60b1cebb004c06765dfa6951e8"
+    },
+    {
+      "path": "assets/roacw/textures/item/fearmonger_greathelm.png",
+      "size": 479,
+      "sha256": "36426aebdcf8a630464abd142259768cae562d0d880c77146fe5b81df93a1d7f"
+    },
+    {
+      "path": "assets/roacw/textures/item/fearmonger_greaves.png",
+      "size": 309,
+      "sha256": "173c3c7c73e31020b45f24d96218b721097c1336759139e4234967712893d7ec"
+    },
+    {
+      "path": "assets/roacw/textures/item/fearmonger_legplates.png",
+      "size": 488,
+      "sha256": "10129840aaa6da6711047d7e4aa6e0131f25848251b4771e817a217d780b5000"
+    },
+    {
+      "path": "assets/roacw/textures/item/fearmonger_platemail.png",
+      "size": 505,
+      "sha256": "a4fc3e925e91c9ac428363ccaef259f30ada1e21c8127a9b4e8de3d934ac6c5b"
+    },
+    {
+      "path": "assets/roacw/textures/item/fried_chicken.png",
+      "size": 390,
+      "sha256": "efea63d0cac9c24e656bebb02a2f20a27d8ecd112244d83ae5f8ad0c13c65ef1"
+    },
+    {
+      "path": "assets/roacw/textures/item/high_ruler_shield_gui.png",
+      "size": 563,
+      "sha256": "4baf95d82510cc9aa6e33bd0b613e3540ce09ad231d46fe17829b092793746fe"
+    },
+    {
+      "path": "assets/roacw/textures/item/high_ruler_sword_gui.png",
+      "size": 407,
+      "sha256": "92bdf1b11a3478d1a8bcccee53c33909dea69827067cca7647a15b718ee59b76"
+    },
+    {
+      "path": "assets/roacw/textures/item/ignited_fragment.png",
+      "size": 998,
+      "sha256": "c02e5ccd86708b38b772d60cbef980762f6ae9d04faa18747a051ed95b70db05"
+    },
+    {
+      "path": "assets/roacw/textures/item/infected_plating.png",
+      "size": 362,
+      "sha256": "af3ae26f1324c1312c9d073c489007053fe353bd0d79f67b9b0e93dcf3103e41"
+    },
+    {
+      "path": "assets/roacw/textures/item/mars_boosters.png",
+      "size": 408,
+      "sha256": "760cb19f5745b3c40c36a53fd17528d1b4fe312e3fd2921437d444d21d5bd21a"
+    },
+    {
+      "path": "assets/roacw/textures/item/mars_engine.png",
+      "size": 592,
+      "sha256": "733c6c3b6dfc6eeff673f41bfcdacbb29a74802dd2ca540052b2f5580caa9c35"
+    },
+    {
+      "path": "assets/roacw/textures/item/mars_leg_guards.png",
+      "size": 460,
+      "sha256": "e63771543ed5bb7257bbae9861079be0188e3060e382f5282b1bc501b6eaa3af"
+    },
+    {
+      "path": "assets/roacw/textures/item/mars_visor.png",
+      "size": 542,
+      "sha256": "4bd8734c92a6464386f2764fa6e949d93f650f83bf3f408c93ad7e2ba854ed31"
+    },
+    {
+      "path": "assets/roacw/textures/item/miracle_matter.png",
+      "size": 1725,
+      "sha256": "5570a78f94e913d8be5c95e70cdfce019b787a27741ae98b84c3d57e123ca1c0"
+    },
+    {
+      "path": "assets/roacw/textures/item/murasama_blade_gui.png",
+      "size": 374,
+      "sha256": "1e48ecc3fdf9f8263488c2bd76d448ef3e81e5b8633905361d7d64c0323d1c13"
+    },
+    {
+      "path": "assets/roacw/textures/item/mysterious_circuitry.png",
+      "size": 475,
+      "sha256": "c3e84392a2d6ddb2bd53e963c59f2c0c046c172ff17ccbf55321483784a9f052"
+    },
+    {
+      "path": "assets/roacw/textures/item/nightmare_tome_gui.png",
+      "size": 546,
+      "sha256": "0e5fc7bdff5c80278a7f3490b3f941b24982c63b67c4aed710f586d018d60a5e"
+    },
+    {
+      "path": "assets/roacw/textures/item/phaseblade_gui.png",
+      "size": 666,
+      "sha256": "6c16152da9573efa69bbec0d18abd931358b396a81d20d35dc9dc1a8e12fe2eb"
+    },
+    {
+      "path": "assets/roacw/textures/item/phaseslayer_gui.png",
+      "size": 748,
+      "sha256": "4356c9f977fbbaafef054830af3a0692da8734c0fd7fae071e0964c966701764"
+    },
+    {
+      "path": "assets/roacw/textures/item/plague_charger_spawn_egg.png",
+      "size": 445,
+      "sha256": "f9fbdfaeb2010bdb32d4004a908bd9e079ef617485f97e37c820b164fdad0b71"
+    },
+    {
+      "path": "assets/roacw/textures/item/plague_core.png",
+      "size": 479,
+      "sha256": "8ae0ba33d5930f4087066783dca3ca2ad258825c82f987682686396120d124ef"
+    },
+    {
+      "path": "assets/roacw/textures/item/plaguebringer_frame.png",
+      "size": 531,
+      "sha256": "94b103933e49584d0f7258944fb7ea195787bfba9e5744f7d678d45dd82b0215"
+    },
+    {
+      "path": "assets/roacw/textures/item/plaguebringer_leggings.png",
+      "size": 385,
+      "sha256": "1d4562ea92e03436c291ce12db2a5aad8d2b376af7b4ab179a5b098ee942822f"
+    },
+    {
+      "path": "assets/roacw/textures/item/plaguebringer_pistons.png",
+      "size": 336,
+      "sha256": "5b0bcc72b363bd16b2bac66cc8dd69e78108457d4a86a888af293ad9061390ba"
+    },
+    {
+      "path": "assets/roacw/textures/item/plaguebringer_visor.png",
+      "size": 473,
+      "sha256": "93a0d0658e533cc5345d506b84eee5d7c3ba64b14ea0372c50b1527fc799df48"
+    },
+    {
+      "path": "assets/roacw/textures/item/raw_auric_chunk.png",
+      "size": 435,
+      "sha256": "02812a68089194dd419476154f3a728d4a91392543346644c7a04932625d0fb7"
+    },
+    {
+      "path": "assets/roacw/textures/item/remnants_of_a_cruel_world_disc.png",
+      "size": 466,
+      "sha256": "2e7ea116a365636758a8253b4a89fa11de6844e6717b3c00423c34389288361b"
+    },
+    {
+      "path": "assets/roacw/textures/item/scroll_brimstone.png",
+      "size": 546,
+      "sha256": "f4adb17a284cc4cf43ddcce23884bae11c419b7120974a4d52ff8dc451ae704c"
+    },
+    {
+      "path": "assets/roacw/textures/item/scroll_dragonfire.png",
+      "size": 662,
+      "sha256": "2adf0f28b149651b65dc4ae1fa99b5e2ac0058eb6e96e308688a4ad5dca326c4"
+    },
+    {
+      "path": "assets/roacw/textures/item/scroll_earthen.png",
+      "size": 457,
+      "sha256": "14e3c663fff69dd179666dbd5c40adcd711e39b5ebb5cfdd3d3f45e47fb7a394"
+    },
+    {
+      "path": "assets/roacw/textures/item/scroll_exo.png",
+      "size": 459,
+      "sha256": "000f84fea0849b0593b2704be1a8fbf2495f48f608010f84f36a132737d345e9"
+    },
+    {
+      "path": "assets/roacw/textures/item/scroll_plague.png",
+      "size": 423,
+      "sha256": "dd63c54711bd0658241fad5712ec066e41be7d7f2d31a24f73b8d6979c468a7e"
+    },
+    {
+      "path": "assets/roacw/textures/item/statis_curse_gui.png",
+      "size": 409,
+      "sha256": "74ecec60f676bd8724942d7401c73f5370b09a376d799429cf991e45485132c6"
+    },
+    {
+      "path": "assets/roacw/textures/item/the_burning_sky_gui.png",
+      "size": 544,
+      "sha256": "81c42b5d4282d028f7c9455773dba4b8a0cc32073f7a1151b9c3e3ffd326aca8"
+    },
+    {
+      "path": "assets/roacw/textures/item/the_hive_gui.png",
+      "size": 549,
+      "sha256": "b9acf17db4dba25ba0b345ba65647c016b67508455d3615f6b31da95577c48a9"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/belladonna_spirit_staff.png",
+      "size": 1470,
+      "sha256": "fe68d7a76adecfce3dfeef8e4e00c72587e76a4f86b1bbfa35f51f2018153103"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/corvid_harbinger_staff.png",
+      "size": 1555,
+      "sha256": "f0de7579766b82aed12d909eff9be82906b274de15b360126ff856a39089a2a4"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/corvid_harbinger_staff_glowmask.png",
+      "size": 691,
+      "sha256": "e013383841d1cd5dd0e1f216a74774cccfbb465258ad6718c0cf2d12d96e3815"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/defiled_greatsword.png",
+      "size": 2379,
+      "sha256": "6ca611adcc1983f1bf319f5b879da441ce3842b891d98a6b32081dc4f7b91283"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/earth_splitter.png",
+      "size": 2186,
+      "sha256": "8f6884781c2b73a248559b8e36cebf66216d84f9847dadd099c308e231a0742c"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/endo_hydra_staff.png",
+      "size": 1361,
+      "sha256": "f3b7b8b86f69d0aa4223f101f11c787508c939901050c6d538d72a4bf822bf94"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/endo_hydra_staff_glowmask.png",
+      "size": 472,
+      "sha256": "f72924c07e1b65cf3fd6a25216332c53eb5cd373b98a592cb5401768cd2db14d"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/high_ruler_sword.png",
+      "size": 1140,
+      "sha256": "830510c160aab8d042d1d07f13fa9d813da71bb2ded62e6f89e72a4f502aad89"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/murasama_blade.png",
+      "size": 1367,
+      "sha256": "878cf72ab005f3b6d43911a93a7185b0af58a752b243b5388a3183b8408ca89b"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/murasama_blade_glowmask.png",
+      "size": 373,
+      "sha256": "b29467e53394fc620a946a7c2fdfb218851f6698e1f5a28e722c1428f4beaaf8"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/phaseblade.png",
+      "size": 7009,
+      "sha256": "2ec747b9272557ad5f6c0eab56bf6118438a024d4ada8f01ba360b1ca430f04c"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/phaseblade_glowmask.png",
+      "size": 5631,
+      "sha256": "0a01adcd0951a1340a08cd64a895b80e0feb405c3385d9ee21636ebc8d9c6dd6"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/phaseslayer.png",
+      "size": 107021,
+      "sha256": "8469fd1e48e6f03e44839ee655c28279f7283f5f4252b04e3c89a2470bcab6ac"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/phaseslayer_glowmask.png",
+      "size": 90237,
+      "sha256": "4a5841905f511d28f21aca735af0ae4bd5717636e9a6f128600bef8e417fa80c"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/singularity.png",
+      "size": 41788,
+      "sha256": "5d3b53f9baa4ea865d6fa2cf190467ce019778cedddf25d13bab852ace61559d"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/singularity_glowmask.png",
+      "size": 15585,
+      "sha256": "3a9f73617553624dc9a81e5e067acd3c8eb3802b1ced192f45e2f8d19961de4f"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/the_burning_sky.png",
+      "size": 3882,
+      "sha256": "16d5121480c63d256012d03b3014e966b388bfd1ea025adbf2156668cbb38964"
+    },
+    {
+      "path": "assets/roacw/textures/item/weapon/the_hive.png",
+      "size": 2249,
+      "sha256": "5be6b0478993533006b77111de3a8f81b19f3085418efec07f37de256b220807"
+    },
+    {
+      "path": "assets/roacw/textures/item/wings_of_rebirth_gui.png",
+      "size": 509,
+      "sha256": "fa068dad8ca944aef4791875d8abf66478a0a814894824a6ed0be4ce6d26e1cd"
+    },
+    {
+      "path": "assets/roacw/textures/item/yharon_bone.png",
+      "size": 336,
+      "sha256": "a659b13b0a72a73be528f5f3881f42e023aa408e88b7e85887d25041a24ba8d2"
+    },
+    {
+      "path": "assets/roacw/textures/item/yharon_feather.png",
+      "size": 432,
+      "sha256": "12eec017910af8a8b8ece0aa22a296b6a327cfe6e50b9aeba6f3b9d751b2886d"
+    },
+    {
+      "path": "assets/roacw/textures/item/yharon_soul_fragment.png",
+      "size": 373,
+      "sha256": "b8dd36ba7effd133217c85bd66444422245a433e6dd4d1a1ddfe768e44362814"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/armor_crunch.png",
+      "size": 437,
+      "sha256": "54fd26c97173ffc8b40f402b1ef2d3056cbe1fc52913d5b944b983b3007cf8ca"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/auric_charge.png",
+      "size": 722,
+      "sha256": "36af7fd34391f636eca0b6ba2f2e9ffff065b7c9455c997ab9535a2b6e6cfde5"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/auric_exhaustion.png",
+      "size": 541,
+      "sha256": "0fb031338d3a93f1a4091774d632f1e4bb2511d1891020b70bed0b1fbaeb3182"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/auric_rebuke.png",
+      "size": 430,
+      "sha256": "b0d8e2efac08d3f2b3bb93052145d9ba78824b4912b231ace7e02586c8fceff0"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/brimstone_flames.png",
+      "size": 288,
+      "sha256": "b85520450ff0a281cc7e88bb4901dcd015b53cbc8032e9722a936c5bbb6412e6"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/dragonfire.png",
+      "size": 513,
+      "sha256": "bf5d3a174f914d18ed38bf7496223721cd0bd1683735aaed64878a54f9567732"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/elemental_mix.png",
+      "size": 554,
+      "sha256": "2a7467789ff638d49ddb192e328c8a66639f90c94f8db09920e2b3e6e4970260"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/evasion_scarf_buff.png",
+      "size": 510,
+      "sha256": "b941c241f34e5506890e55616079b5579b10d7cd91eb21dc9a52e797eff5aaca"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/god_slayer_inferno.png",
+      "size": 510,
+      "sha256": "6a4e6fa7fd0942890a222beaceed0068c847f2def21ffa778fe94fde7f6aefe7"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/horrified.png",
+      "size": 410,
+      "sha256": "e549b9798c6bb54ca12fb65bb978268b46c6df797f79234019f2bc21206a635f"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/indulgence.png",
+      "size": 385,
+      "sha256": "ea8da51a979d0880a6ad16e62b17dba2f92796972bcd36e6bd37f1bd1297712c"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/pestilence_cloak_buff.png",
+      "size": 421,
+      "sha256": "6d628e4f9cb8b350b2e7edadbe467239eecdca5552b12b5391a760e5e529257a"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/plague.png",
+      "size": 492,
+      "sha256": "23d49a8a1f92d8a5a9a4fd493c22430a2cf48eb8cdc312f11883ddc711a0086d"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/sanctified_bedrock.png",
+      "size": 404,
+      "sha256": "3c97c24b13f6af32d189e54adca79fe93152636386473feb938ae99b6c70626d"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/shadowflame.png",
+      "size": 412,
+      "sha256": "4b0d07cd9b589a8d838e745a98900f83bec0163f5c8e171fc2ceb09eab175f57"
+    },
+    {
+      "path": "assets/roacw/textures/mob_effect/voidfrost.png",
+      "size": 576,
+      "sha256": "9ce06b01bee6985ca2fe601b8473c3c327fbf6936662924a3d11ab1de6dced12"
+    },
+    {
+      "path": "assets/roacw/textures/particle/auric_charge_lightning_frame_1.png",
+      "size": 127,
+      "sha256": "aa795804f9f4cf65337849e015a86257859067bfc864e3c1beb30184c7854042"
+    },
+    {
+      "path": "assets/roacw/textures/particle/auric_charge_lightning_frame_2.png",
+      "size": 128,
+      "sha256": "4184f1aa971bd88a8c480211b7eca52b43e844d4257d6623c772669d3f634670"
+    },
+    {
+      "path": "assets/roacw/textures/particle/auric_charge_lightning_frame_3.png",
+      "size": 128,
+      "sha256": "57a719740fe7b5ef4ea2359765c03e160cbb12ddf774721b57bb5d896430a75e"
+    },
+    {
+      "path": "assets/roacw/textures/particle/auric_charge_lightning_frame_4.png",
+      "size": 128,
+      "sha256": "371524ae593872f227c50b4b142a72bb1fee382c95ed783b9753586c42a680ce"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_0.png",
+      "size": 319,
+      "sha256": "3778ba20652c9e41dbdd79120e190eeae8d5d28d8d3180035672d045fe7a6e5f"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_1.png",
+      "size": 327,
+      "sha256": "571660cf24ce56c2e29a503844cddb519261eea0d66f90f494819031479e18c8"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_2.png",
+      "size": 292,
+      "sha256": "80ca0b40bc3d175873b4855322338ff8416544ec99b04784f68fd3e8515e5a65"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_3.png",
+      "size": 303,
+      "sha256": "df40b38084fd71c971b7935b3f933bd85475702bf0acb2b42ffef708f4aca238"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_4.png",
+      "size": 281,
+      "sha256": "3ab826394df49352a944d23e1ccca328ce1e0ab624567d6717acac1ad1829fa6"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_5.png",
+      "size": 267,
+      "sha256": "24f179de437a1b939070d62dd7de0f2e00a24560cf4747b7c7d20f94c23c193c"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_6.png",
+      "size": 206,
+      "sha256": "9d853214515d24c61785c7ca4e81a794b60123566734e17a4861c3ce7ec911a7"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_7.png",
+      "size": 241,
+      "sha256": "b5af58c83fe56bdf41e7c232953fe6661c12bdc46b0b21a880e72472dbb7902e"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_8.png",
+      "size": 278,
+      "sha256": "a13ed43f0234f99a2b49ab03c3187dbf1980ae6aee0c69fd2cfc73f117f7de48"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_cloud_frame_9.png",
+      "size": 321,
+      "sha256": "0e256c7a62cd35b7da90142b036f382c4f7796d36c096f7c4cb9cd75fec5ffb9"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_nano_green.png",
+      "size": 169,
+      "sha256": "1ca64ced23ad7ec6cfb202e9d044f1820096a5c8048928fd247fe318977aa49a"
+    },
+    {
+      "path": "assets/roacw/textures/particle/plague_nano_red.png",
+      "size": 216,
+      "sha256": "d0a3fd35522acefedee3d9f1251135d6698de8840c7fad5266632135e20440af"
+    },
+    {
+      "path": "assets/roacw/textures/particle/shadowflame_frame_1.png",
+      "size": 194,
+      "sha256": "8fe7731a10abd1620551f5df9837fa7932af6e87fdba716703d599340f956302"
+    },
+    {
+      "path": "assets/roacw/textures/particle/shadowflame_frame_2.png",
+      "size": 228,
+      "sha256": "16c7041f84b1f61992d8536ffacce9a544e3db1b2a7eea8a83a0e95ce496f586"
+    },
+    {
+      "path": "assets/roacw/textures/particle/shadowflame_frame_3.png",
+      "size": 250,
+      "sha256": "34a7bfc0c87bc7342f6a86ef9ab6108ec66b3019799176292b2ee0c5debe1f47"
+    },
+    {
+      "path": "assets/roacw/textures/particle/shadowflame_frame_4.png",
+      "size": 248,
+      "sha256": "56ad3c3871157dbbd9f2090f7b7fb070fd4250a7adf818985e7c48f6ac10ec37"
+    },
+    {
+      "path": "assets/roacw/textures/particle/shadowflame_frame_5.png",
+      "size": 188,
+      "sha256": "2b5a92fbc5578a2e567be4c2f0cee1ec5228fd13cc75ba01e2fd71f02951fe8b"
+    }
+  ]
+}
