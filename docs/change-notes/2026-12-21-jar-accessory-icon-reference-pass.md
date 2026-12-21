@@ -1,7 +1,11 @@
-# JAR accessory icon reference pass
+# Use original RoACW accessory inventory icons
 
-- Inspected `roacw-1.2.4.jar` `ROACWItemRegistry` and verified these registered Curios: `elemental_gauntlet`, `elemental_quiver`, `burst_sheath`, and `high_ruler_shield`.
-- Reviewed the JAR's GUI sprites, item textures, and item models for visual reference. The distributed project uses newly drawn 16x16 pixel icons rather than copied JAR sprite files, respecting the JAR's All Rights Reserved notice.
-- Added matching generated-item model JSON files for all four icons.
-- These are visual resource assets only. No item registrations, equipment behavior, weapon mechanics, recipes, or gameplay effects were added. They will not appear as obtainable inventory items until separately registered/implemented.
-- Build and in-game rendering validation pending.
+- Corrected the four accessory item models to reference the exact GUI/inventory sprites shipped by the installed RoACW mod namespace:
+  - Elemental Gauntlet: `roacw:item/elemental_gauntlet_gui`
+  - Elemental Quiver: `roacw:item/elemental_quiver_gui`
+  - Burst Sheath: `roacw:item/burst_sheath_gui`
+  - High Ruler Shield: `roacw:item/high_ruler_shield_gui`
+- Verified each texture path exists in `roacw-1.2.4.jar` under `assets/roacw/textures/item/`.
+- Removed the four earlier locally redrawn PNGs; no copied JAR texture files are included in this repository. Minecraft resolves the original sprites from the RoACW mod at runtime.
+- This supersedes the previous redraw-only icon pass. No registry entries, recipes, gameplay behavior, or armor assets were changed.
+- Build and in-game verification pending; RoACW must be installed alongside Ashen Remnants for these cross-mod texture references to resolve.
