@@ -154,3 +154,7 @@ Four JAR-referenced accessory icon/model pairs are now present: Elemental Gauntl
 ## Cross-mod accessory icon references — 2026-12-21
 
 The four accessory models now reference the original RoACW GUI textures by namespace. This avoids distributing copied JAR artwork, but requires the matching RoACW mod/assets to be present at runtime. Confirm the dependency/load order and check the icons in a client build.
+
+## JAR texture dependency coverage — 2026-12-21
+
+A larger set of Ashen Remnants item models now references original RoACW texture resources directly. The RoACW mod must be installed for these icons to resolve. Build and client validation are pending; check resource resolution for all `roacw:` model texture references. Custom items without exact JAR matches were intentionally not remapped.
