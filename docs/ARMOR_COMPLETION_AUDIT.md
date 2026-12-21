@@ -64,9 +64,14 @@ The JAR is a reference only and declares All Rights Reserved. Do not copy its pr
 ## Next implementation order
 
 1. Finish and validate Exo-Tech's equipped model/texture/animation pipeline.
-2. Complete Auric Tesla's Blockbench/GeckoLib bone and slot compatibility pass while preserving the independent design; then wire registrations and renderer and validate in a client. Confirm progression ingredients before authoring recipes.
+2. Finish Auric Tesla's independent visual detail pass: expand beyond the current 13-bone/19-cube blockout, author a detailed 128×128+ texture atlas and per-piece inventory icons, then validate its already-connected renderer in a client. Confirm optional Cataclysm compatibility and project progression before authoring recipes.
 3. Implement Demonshade from the owner's reference, especially its flame-like headpiece.
 4. Implement Catastrophe and Cataclysm after confirming their approved requirements and mappings.
 5. Run resource validation, Gradle build, CI, client startup, and in-game armor checks. Record each verification level separately.
 
 Do not call the armor program finished until all remaining approved sets have their intended four-piece content, original custom visuals, required safe abilities/progression, and appropriate verification. Ashen Plate and Voidweave are not part of the current lineup.
+
+
+## Auric Tesla runtime integration and visual follow-up — 2026-12-21
+
+The runtime bone adapter, renderer, material, and four item registrations are now present. The independent geometry remains a 13-bone/19-cube blockout and the 128×128 texture is a flat swatch/motif atlas; these are not final detailed armor art. Temporary inventory icons use vanilla golden armor sprites. The next armor task is visual detailing and client validation, not another registration pass. Full details and commits are in `docs/change-notes/2026-12-21-auric-tesla-runtime-integration.md`.
