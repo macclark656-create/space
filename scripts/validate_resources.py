@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate packaged JSON resources and local model texture references."""
+"""Validate packaged JSON resources, item textures, and preserved Bedrock geo assets."""
 from __future__ import annotations
 
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -21,12 +22,31 @@ def unique_object(pairs):
     return result
 
 
-json_files = sorted(RESOURCES.rglob("*.json"))
-for path in json_files:
+def read_json(path: Path):
     try:
-        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         errors.append(f"{path.relative_to(ROOT)}: {exc}")
+        return None
+
+
+def png_size(path: Path):
+    """Read PNG dimensions without adding an image-library dependency."""
+    try:
+        with path.open("rb") as stream:
+            header = stream.read(24)
+        if len(header) != 24 or header[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or header[12:16] != b"IHDR":
+            raise ValueError("not a valid PNG header")
+        return struct.unpack(">II", header[16:24])
+    except (OSError, ValueError, struct.error) as exc:
+        errors.append(f"{path.relative_to(ROOT)}: {exc}")
+        return None
+
+
+json_files = sorted(RESOURCES.rglob("*.json"))
+for path in json_files:
+    data = read_json(path)
+    if data is None:
         continue
 
     relative = path.relative_to(RESOURCES).as_posix()
@@ -59,10 +79,69 @@ for path in json_files:
                         f"({texture_file.relative_to(ROOT)})"
                     )
 
+# Bedrock/Blockbench geometry is deliberately preserved as source data. This
+# validates its structure and texture dimensions; it does not claim GeckoLib
+# can render every source feature or that an armor-item mapping is approved.
+geo_files = sorted((ASSETS / "ashenremnants" / "geo").rglob("*.geo.json"))
+for path in geo_files:
+    data = read_json(path)
+    if not isinstance(data, dict):
+        continue
+    geometries = data.get("minecraft:geometry")
+    if not isinstance(geometries, list) or not geometries:
+        errors.append(f"{path.relative_to(ROOT)}: missing non-empty 'minecraft:geometry' array")
+        continue
+    for index, geometry in enumerate(geometries):
+        if not isinstance(geometry, dict):
+            errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] must be an object")
+            continue
+        description = geometry.get("description")
+        bones = geometry.get("bones")
+        if not isinstance(description, dict):
+            errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] missing description")
+            continue
+        width, height = description.get("texture_width"), description.get("texture_height")
+        if not isinstance(width, int) or width <= 0 or not isinstance(height, int) or height <= 0:
+            errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] has invalid texture dimensions")
+        if not isinstance(bones, list) or not bones:
+            errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] has no bones")
+            continue
+        names = [bone.get("name") for bone in bones if isinstance(bone, dict)]
+        if len(names) != len(bones) or any(not isinstance(name, str) or not name for name in names):
+            errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] contains a bone without a name")
+        elif len(names) != len(set(names)):
+            errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] contains duplicate bone names")
+
+# The imported Mars source model has a matching 256x256 base texture and glow
+# mask. Keep these paths explicit so accidental moves or mismatched exports fail CI.
+mars_geo = ASSETS / "ashenremnants" / "geo" / "armor" / "mars_armor.geo.json"
+mars_base = ASSETS / "ashenremnants" / "textures" / "armor" / "mars_armor.png"
+mars_glow = ASSETS / "ashenremnants" / "textures" / "armor" / "mars_armor_glowmask.png"
+for required in (mars_geo, mars_base, mars_glow):
+    if not required.is_file():
+        errors.append(f"required imported Mars armor asset is missing: {required.relative_to(ROOT)}")
+
+if mars_geo.is_file() and mars_base.is_file() and mars_glow.is_file():
+    geo = read_json(mars_geo)
+    if isinstance(geo, dict):
+        geometries = geo.get("minecraft:geometry", [])
+        if geometries and isinstance(geometries[0], dict):
+            desc = geometries[0].get("description", {})
+            expected = (desc.get("texture_width"), desc.get("texture_height"))
+            base_size, glow_size = png_size(mars_base), png_size(mars_glow)
+            if base_size and base_size != expected:
+                errors.append(f"{mars_base.relative_to(ROOT)}: dimensions {base_size} do not match geometry {expected}")
+            if glow_size and glow_size != expected:
+                errors.append(f"{mars_glow.relative_to(ROOT)}: dimensions {glow_size} do not match geometry {expected}")
+
 if errors:
     print("Resource validation failed:")
     for error in errors:
         print(f" - {error}")
     sys.exit(1)
 
-print(f"Validated {len(json_files)} JSON resource files; no duplicate keys, malformed JSON, or missing local model textures.")
+print(
+    f"Validated {len(json_files)} JSON resources and {len(geo_files)} Bedrock geometry files; "
+    "checked JSON syntax, duplicate keys, local item textures, geometry bone structure, "
+    "and Mars base/glow texture dimensions."
+)
