@@ -1,95 +1,143 @@
-# Remnants of a Cruel World 1.2.4 — Source Asset Inventory (working)
+# Remnants of a Cruel World 1.2.4 — Source Asset Inventory
 
-This document records the source-asset audit already performed against the user-provided JAR. It is a **working inventory, not a claim that every JAR entry has been catalogued**. The earlier audit found 1,341 archive entries and 74 geometry JSON entries.
+This document is based on a fresh inspection of the user-provided `roacw-1.2.4.jar`.
 
-## Handling rules
+## Important redistribution restriction
 
-- Use the supplied JAR as a local reference for identifying the correct appearance, texture pairing, animation, and sound.
-- Do not alter source geometry, pivots, bone hierarchy, or UVs when the intended task is a faithful visual port.
-- Keep base textures, glow masks, and animated-texture metadata separate.
-- A Blockbench import only validates model/texture compatibility. It does not validate NeoForge rendering, emissive passes, animation playback, AI, attacks, or gameplay.
-- Before copying any third-party source asset into a public repository or distributable build, confirm that its licence/permission allows redistribution. This repository should track original paths and implementation notes where redistribution rights are not established.
-- Ashen Remnants must remain an original implementation; do not transplant proprietary code.
+The JAR's `META-INF/mods.toml` explicitly declares:
 
-## Confirmed geometry groups
+```toml
+license="All Rights Reserved"
+```
 
-Earlier archive inspection identified 74 `.geo.json` entries across armor, item weapons, spells, projectiles, entities, summons, and curios. The following lists capture the entries specifically identified in the audit.
+No permission to redistribute its bundled assets is included in the JAR. Therefore, **do not copy the original geometry, PNGs, animations, sounds, or other bundled assets into this GitHub repository or a distributable Ashen Remnants build unless the rights holder grants permission**. A private GitHub repository does not itself grant redistribution rights.
+
+The JAR can still be used as a local reference to inspect formats, identify asset pairings, and guide independently authored recreations. Do not transplant its code. Keep original source paths in this inventory so assets can be matched if permission is later obtained.
+
+## Archive audit
+
+| Check | Result |
+|---|---:|
+| Archive entries | 1,341 |
+| Geometry JSON files (`.geo.json`) | 59 |
+| PNG resources | 230 |
+| Animation-related JSON files | 30 |
+| Particle JSON files | 6 |
+| OGG sound files | 40 |
+| PNG animation metadata files (`.png.mcmeta`) | 35 |
+| Duplicate archive paths | 0 |
+
+The JAR manifest identifies the source mod as `roacw-1.20.1`, version `1.2.4`, authored by `Kamaarion`. Ashen Remnants targets Minecraft 1.21.1 NeoForge, so formats and renderer behavior must be checked during porting.
+
+## Complete geometry path list (59)
+
+### Armor (9)
+- `assets/roacw/geo/item/armor/arsenal_t1_armor.geo.json`
+- `assets/roacw/geo/item/armor/arsenal_t1_armor_alt.geo.json`
+- `assets/roacw/geo/item/armor/auric_tesla_armor.geo.json`
+- `assets/roacw/geo/item/armor/auric_tesla_armor_capeless.geo.json`
+- `assets/roacw/geo/item/armor/distorted_envoy_armor.geo.json`
+- `assets/roacw/geo/item/armor/earthen_paladin_armor.geo.json`
+- `assets/roacw/geo/item/armor/fearmonger_armor.geo.json`
+- `assets/roacw/geo/item/armor/mars_armor.geo.json`
+- `assets/roacw/geo/item/armor/plaguebringer_armor.geo.json`
 
 ### Weapons (12)
+- `assets/roacw/geo/item/weapon/belladonna_spirit_staff.geo.json`
+- `assets/roacw/geo/item/weapon/corvid_harbinger_staff.geo.json`
+- `assets/roacw/geo/item/weapon/defiled_greatsword.geo.json`
+- `assets/roacw/geo/item/weapon/earth_splitter.geo.json`
+- `assets/roacw/geo/item/weapon/endo_hydra_staff.geo.json`
+- `assets/roacw/geo/item/weapon/high_ruler_sword.geo.json`
+- `assets/roacw/geo/item/weapon/murasama_blade.geo.json`
+- `assets/roacw/geo/item/weapon/phaseblade.geo.json`
+- `assets/roacw/geo/item/weapon/phaseslayer.geo.json`
+- `assets/roacw/geo/item/weapon/singularity.geo.json`
+- `assets/roacw/geo/item/weapon/the_burning_sky.geo.json`
+- `assets/roacw/geo/item/weapon/the_hive.geo.json`
 
-Source geometry directory: `assets/roacw/geo/item/weapon/`
+### Curios (12)
+- `assets/roacw/geo/item/curio/alchemical_decanter.geo.json`
+- `assets/roacw/geo/item/curio/burst_sheath.geo.json`
+- `assets/roacw/geo/item/curio/eldritch_soul_artifact.geo.json`
+- `assets/roacw/geo/item/curio/elemental_gauntlet.geo.json`
+- `assets/roacw/geo/item/curio/elemental_gauntlet_alt.geo.json`
+- `assets/roacw/geo/item/curio/elemental_gauntlet_slim.geo.json`
+- `assets/roacw/geo/item/curio/elemental_quiver.geo.json`
+- `assets/roacw/geo/item/curio/ethereal_talisman.geo.json`
+- `assets/roacw/geo/item/curio/evasion_scarf.geo.json`
+- `assets/roacw/geo/item/curio/high_ruler_shield.geo.json`
+- `assets/roacw/geo/item/curio/statis_curse.geo.json`
+- `assets/roacw/geo/item/curio/wings_of_rebirth.geo.json`
 
-| Model | Base texture | Glow mask / animation note |
-|---|---|---|
-| belladonna_spirit_staff | yes | — |
-| corvid_harbinger_staff | yes | separate glow mask |
-| defiled_greatsword | yes | — |
-| earth_splitter | yes | — |
-| endo_hydra_staff | yes | separate glow mask |
-| high_ruler_sword | yes | — |
-| murasama_blade | yes | separate glow mask |
-| phaseblade | yes | separate glow mask; animated texture metadata |
-| phaseslayer | yes | separate glow mask; animated texture metadata |
-| singularity | yes | separate glow mask; animated texture metadata |
-| the_burning_sky | yes | — |
-| the_hive | yes | — |
+### Entity, summon, and projectile models (24)
+- `assets/roacw/geo/entity/armorset_summon/mars_railgun_cannon.geo.json`
+- `assets/roacw/geo/entity/armorset_summon/mars_unstable_energy_cannon.geo.json`
+- `assets/roacw/geo/entity/mob/plague_charger.geo.json`
+- `assets/roacw/geo/entity/projectile/belladonna_petal.geo.json`
+- `assets/roacw/geo/entity/projectile/endo_hydra_beam_16.geo.json`
+- `assets/roacw/geo/entity/projectile/endo_hydra_beam_24.geo.json`
+- `assets/roacw/geo/entity/projectile/endo_hydra_beam_8.geo.json`
+- `assets/roacw/geo/entity/projectile/energy_cannon_beam.geo.json`
+- `assets/roacw/geo/entity/projectile/god_killer_dart.geo.json`
+- `assets/roacw/geo/entity/projectile/homing_plague_missile.geo.json`
+- `assets/roacw/geo/entity/projectile/mars_missile.geo.json`
+- `assets/roacw/geo/entity/projectile/plague_bee.geo.json`
+- `assets/roacw/geo/entity/projectile/plague_charger_stinger.geo.json`
+- `assets/roacw/geo/entity/projectile/plague_missile.geo.json`
+- `assets/roacw/geo/entity/projectile/plague_nuke.geo.json`
+- `assets/roacw/geo/entity/projectile/plague_rocket.geo.json`
+- `assets/roacw/geo/entity/summon/baby_plaguebringer.geo.json`
+- `assets/roacw/geo/entity/summon/belladonna_spirit.geo.json`
+- `assets/roacw/geo/entity/summon/dark_raven.geo.json`
+- `assets/roacw/geo/entity/summon/endo_hydra.geo.json`
+- `assets/roacw/geo/entity/summon/hydra_body.geo.json`
+- `assets/roacw/geo/entity/summon/hydra_head.geo.json`
+- `assets/roacw/geo/entity/summon/mini_plaguebringer.geo.json`
+- `assets/roacw/geo/entity/summon/virili.geo.json`
 
-Matching texture directory: `assets/roacw/textures/item/weapon/`
+### Spell models (2)
+- `assets/roacw/geo/spell/burning_meteor.geo.json`
+- `assets/roacw/geo/spell/earth_splitter_shards.geo.json`
 
-### Standalone spell geometry (2)
+## Supporting resources found
 
-- `burning_meteor`
-- `earth_splitter_shards`
+- **230 PNG resources:** includes model textures, glow masks, item icons, GUI textures, particles, and other images. Not all PNGs are model textures.
+- **30 animation-related JSON files:** includes armor, entity, projectile, summon, item, attack, and player-casting animation definitions.
+- **6 particle JSON files:** Auric Charge Lightning, Booster Exhaust, Plague Cloud, Plague Nano green/red, and Shadowflame.
+- **40 OGG sounds:** includes weapon, spell, projectile, summon, and other sound effects.
+- **35 PNG animation metadata files:** `.png.mcmeta` files that must remain paired with their exact texture when authorized for use.
 
-### Projectile geometry (13)
+Exact supporting paths can be re-listed from the supplied JAR when implementation reaches a particular model. Preserve base textures, glow masks, and animation metadata as separate resources; do not flatten glow masks into base textures.
 
-- `belladonna_petal`
-- `endo_hydra_beam_8`
-- `endo_hydra_beam_16`
-- `endo_hydra_beam_24`
-- `energy_cannon_beam`
-- `god_killer_dart`
-- `homing_plague_missile`
-- `mars_missile`
-- `plague_bee`
-- `plague_charger_stinger`
-- `plague_missile`
-- `plague_nuke`
-- `plague_rocket`
+## Existing repository overlap check
 
-### Particle / visual-effect definitions identified
+A repository tree audit found one geometry JSON file under `assets/blockbench`: the earlier custom Demonshade draft. It is not an extracted RoACW asset, was previously rejected by the project owner, and is not approved for use. No original RoACW `.geo.json` files are currently present in the repository.
 
-- Auric Charge Lightning
-- Booster Exhaust
-- Plague Cloud
-- Plague Nano particles (green and red variants)
-- Shadowflame
-
-### Animation and sound families identified
-
-The archive audit also found projectile animation files, spell-casting animation JSON, and related audio. Examples include Endo Hydra beam, Energy Cannon beam, and Plague Bee projectile animations; burning meteor impact, Burning Sky cast, Endo Hydra firing/summon, Energy Cannon charge/fire, Hive nuke/rocket, Mars missile explosion, Plague missile/rocket/nuke, and weapon-swing sounds.
-
-These names are a discovery summary, not a complete sound-file manifest. Exact file paths and animation-controller relationships still need a full archive pass.
+The repository also contains texture files in both root-level `assets/ashenremnants` and `src/main/resources/assets/ashenremnants` locations. Treat these as a potential duplicate-layout issue; compare contents and build/resource usage before deleting or moving anything.
 
 ## Blockbench verification reported by project owner
 
 - Six source armor test models: user reported successful geometry-first, matching-texture-second imports.
 - All 12 weapon models: user reported successful imports using that workflow.
 - Spell/projectile test pack: user reported successful imports using that workflow.
-- Exo-Tech / Mars armor: original `mars_armor.geo.json` imports at the correct position and `mars_armor.png` displays correctly. Keep `mars_armor_glowmask.png` separate.
+- Exo-Tech / Mars armor: `mars_armor.geo.json` reportedly imports at the correct position and `mars_armor.png` displays correctly. Keep `mars_armor_glowmask.png` separate.
 
-## Known remaining work
+These are Blockbench import checks only. They do not prove NeoForge rendering, emissive passes, animation playback, entity AI, attacks, or gameplay.
 
-1. Complete a path-by-path manifest for all 74 geometry entries, including entities, summons, curios, and all armor.
-2. Complete exact texture, glow-mask, animation, particle, and sound path manifests.
-3. Map each asset to its intended Ashen Remnants item/entity and record licence/redistribution status.
-4. Integrate authorized model/texture assets into the NeoForge renderer and verify in-game.
-5. Implement actual emissive rendering for glow masks; brightened preview textures are not emissive.
-6. Keep Demonshade as custom work based on the user's supplied reference sprite. Earlier generic drafts were rejected and must not be treated as approved.
+## Required workflow
+
+1. Inspect the exact source geometry and all same-purpose texture, glow-mask, animation, metadata, and sound dependencies before implementing a feature.
+2. Check the asset's licence/permission before copying it into GitHub or a mod build.
+3. If redistribution is not authorized, use the source only as a reference and create an independently authored replacement; do not copy the original file and rename it.
+4. Map each authorized asset to the corresponding Ashen Remnants item/entity and verify it in-game.
+5. Implement a real emissive rendering path for glow masks; a brightened preview texture is not emissive.
+6. Keep Demonshade as custom work based on the user's supplied reference sprite. The rejected draft is not an approved model.
 
 ## Status
 
-Inventory: **partial / working**.  
-Blockbench checks: user-reported success for the groups listed above.  
-In-game validation: **not established**.  
-Full JAR extraction/import: **not complete**.
+- Source archive audit: **freshly checked; 1,341 entries, 59 geometry JSON files, no duplicate archive paths**.
+- Original asset redistribution: **not authorized by the JAR metadata; no original model/texture files copied to GitHub**.
+- Repository source-asset extraction: **not performed**.
+- Blockbench checks: user-reported for the groups listed above.
+- In-game validation: **not established**.
