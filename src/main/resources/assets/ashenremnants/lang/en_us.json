@@ -53,5 +53,19 @@
   "spell.ashenremnants.exo_discharge": "Exo Discharge",
   "spell.ashenremnants.exo_discharge.guide": "Dump the suit's stored charge in a ring around you, shocking and briefly slowing nearby enemies. Stronger when the full Exo-Tech set is worn.",
   "spell.ashenremnants.exo_discharge.set_bonus": "+25% damage with the full Exo-Tech set",
-  "item.ashenremnants.exo_mechs_core": "Exo Mechs Core"
+  "item.ashenremnants.exo_mechs_core": "Exo Mechs Core",
+  "item.ashenremnants.affinity_ring_brimstone": "Brimstone Affinity Ring",
+  "item.ashenremnants.affinity_ring_dragonfire": "Dragonfire Affinity Ring",
+  "item.ashenremnants.affinity_ring_earthen": "Earthen Affinity Ring",
+  "item.ashenremnants.affinity_ring_exo": "Exo Affinity Ring",
+  "item.ashenremnants.affinity_ring_plague": "Plague Affinity Ring",
+  "item.ashenremnants.alchemical_decanter": "Alchemical Decanter",
+  "item.ashenremnants.auric_codex": "Auric Codex",
+  "item.ashenremnants.earthen_paladin_oath": "Earthen Paladin Oath",
+  "item.ashenremnants.eldritch_soul_artifact": "Eldritch Soul Artifact",
+  "item.ashenremnants.ethereal_talisman": "Ethereal Talisman",
+  "item.ashenremnants.evasion_scarf": "Evasion Scarf",
+  "item.ashenremnants.nightmare_tome": "Nightmare Tome",
+  "item.ashenremnants.statis_curse": "Statis Curse",
+  "item.ashenremnants.wings_of_rebirth": "Wings of Rebirth"
 }
