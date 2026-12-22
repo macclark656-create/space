@@ -1,0 +1,63 @@
+package com.ashenremnants.spell;
+
+import com.ashenremnants.AshenRemnants;
+import io.redspace.ironsspellbooks.api.config.DefaultConfig;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.api.spells.CastSource;
+import io.redspace.ironsspellbooks.api.spells.CastType;
+import io.redspace.ironsspellbooks.api.spells.SpellAnimations;
+import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.api.util.AnimationHolder;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+
+/** Original, non-damaging visual prototype for the Earthly Virtue presentation.
+ * Source behavior and final art are not yet verified.
+ */
+public class EarthlyVirtueSpell extends AbstractSpell {
+    private static final ResourceLocation ID =
+            ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthly_virtue");
+    private final DefaultConfig config = new DefaultConfig()
+            .setMinRarity(SpellRarity.UNCOMMON)
+            .setSchoolResource(SchoolRegistry.HOLY_RESOURCE)
+            .setMaxLevel(5)
+            .setCooldownSeconds(20)
+            .build();
+
+    public EarthlyVirtueSpell() {
+        this.manaCostPerLevel = 4;
+        this.baseManaCost = 20;
+        this.castTime = 20;
+    }
+
+    @Override public CastType getCastType() { return CastType.LONG; }
+    @Override public DefaultConfig getDefaultConfig() { return config; }
+    @Override public ResourceLocation getSpellResource() { return ID; }
+    @Override public AnimationHolder getCastStartAnimation() { return SpellAnimations.PREPARE_CROSS_ARMS; }
+    @Override public AnimationHolder getCastFinishAnimation() { return SpellAnimations.CAST_T_POSE; }
+
+    @Override
+    public void onCast(Level level, int spellLevel, LivingEntity entity,
+                       CastSource source, MagicData magicData) {
+        if (level instanceof ServerLevel server) {
+            double radius = 1.0 + 0.2 * Math.max(1, Math.min(5, spellLevel));
+            for (int i = 0; i < 32; i++) {
+                double angle = 2.0 * Math.PI * i / 32.0;
+                server.sendParticles(ParticleTypes.END_ROD,
+                        entity.getX() + radius * Math.cos(angle),
+                        entity.getY() + 0.15,
+                        entity.getZ() + radius * Math.sin(angle),
+                        1, 0.02, 0.08, 0.02, 0.01);
+            }
+            server.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                    entity.getX(), entity.getY() + 0.8, entity.getZ(),
+                    16, 0.35, 0.4, 0.35, 0.02);
+        }
+        super.onCast(level, spellLevel, entity, source, magicData);
+    }
+}
