@@ -37,6 +37,10 @@ public class FinalRendSpell extends AbstractSpell {
         castTime = 70;
     }
 
+    private float getDamage(int spellLevel, LivingEntity caster) {
+        return getSpellPower(spellLevel, caster);
+    }
+
     @Override public CastType getCastType() { return CastType.LONG; }
     @Override public DefaultConfig getDefaultConfig() { return config; }
     @Override public ResourceLocation getSpellResource() { return ID; }
