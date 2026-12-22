@@ -30,12 +30,24 @@ public class SummonDarkRavenSpell extends AbstractSpell {
         castTime = 20;
         baseManaCost = 50;
     }
+    @Override public int getRecastCount(int level, LivingEntity caster) { return 2; }
+    @Override public io.redspace.ironsspellbooks.api.spells.ICastDataSerializable getEmptyCastData() {
+        return new io.redspace.ironsspellbooks.capabilities.magic.SummonedEntitiesCastData();
+    }
+    @Override public void onRecastFinished(net.minecraft.server.level.ServerPlayer player,
+            io.redspace.ironsspellbooks.capabilities.magic.RecastInstance recast,
+            io.redspace.ironsspellbooks.capabilities.magic.RecastResult result,
+            io.redspace.ironsspellbooks.api.spells.ICastDataSerializable data) {
+        if (io.redspace.ironsspellbooks.capabilities.magic.SummonManager.recastFinishedHelper(
+                player, recast, result, data)) super.onRecastFinished(player, recast, result, data);
+    }
     @Override public CastType getCastType() { return CastType.LONG; }
     @Override public DefaultConfig getDefaultConfig() { return config; }
     @Override public ResourceLocation getSpellResource() { return ID; }
     @Override public void onCast(Level level, int spellLevel, LivingEntity caster,
                                  CastSource source, MagicData magicData) {
-        if (level instanceof ServerLevel server) {
+        if (level instanceof ServerLevel server && !magicData.getPlayerRecasts().hasRecastForSpell(this)) {
+            var data = new io.redspace.ironsspellbooks.capabilities.magic.SummonedEntitiesCastData();
             for (int i = 0; i < DarkRavenScaling.summonCount(spellLevel); i++) {
                 var raven = ModRavens.DARK_RAVEN.get().create(server);
                 if (raven == null) continue;
@@ -44,8 +56,13 @@ public class SummonDarkRavenSpell extends AbstractSpell {
                         caster.getYRot(), 0);
                 raven.initialize(caster, DarkRavenScaling.health(spellLevel, 1),
                         DarkRavenScaling.damage(getSpellPower(spellLevel, caster), 1));
-                server.addFreshEntity(raven);
+                if (server.addFreshEntity(raven))
+                    io.redspace.ironsspellbooks.capabilities.magic.SummonManager.initSummon(caster, raven, 12000, data);
             }
+            magicData.getPlayerRecasts().addRecast(
+                    new io.redspace.ironsspellbooks.capabilities.magic.RecastInstance(
+                            getSpellId(), spellLevel, getRecastCount(spellLevel, caster), 12000, source, data),
+                    magicData);
         }
         super.onCast(level, spellLevel, caster, source, magicData);
     }
