@@ -16,6 +16,20 @@ public final class SourceWeaponRenderer extends GeoItemRenderer<SourceWeaponItem
 
             @Override
             public ResourceLocation getTextureResource(SourceWeaponItem item) {
+                // GeckoLib binds a texture directly, rather than using the block atlas's
+                // animated-sprite ticker. Bind a cropped source frame instead of the
+                // entire vertical animation sheet.
+                int frames = switch (weapon) {
+                    case "phaseblade" -> 8;
+                    case "phaseslayer" -> 21;
+                    case "singularity" -> 10;
+                    default -> 0;
+                };
+                if (frames > 0) {
+                    int ticksPerFrame = weapon.equals("phaseblade") ? 2 : 1;
+                    long frame = net.minecraft.Util.getMillis() / (50L * ticksPerFrame) % frames;
+                    return ResourceLocation.fromNamespaceAndPath("roacw", "textures/item/weapon/" + weapon + "_frame_" + frame + ".png");
+                }
                 return ResourceLocation.fromNamespaceAndPath("roacw", "textures/item/weapon/" + weapon + ".png");
             }
 
