@@ -43,7 +43,8 @@ public class FinalRendSpell extends AbstractSpell {
         // The reference multiplies spell power by 1.5 and adds weapon damage.
         // The original Exo magic power attribute is not yet ported.
         return getSpellPower(spellLevel, caster) * 1.5f
-                + (float) caster.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                + (float) caster.getAttributeValue(Attributes.ATTACK_DAMAGE)
+                + getRecastCount(spellLevel, caster); // reference bonus damage
     }
 
     @Override public CastType getCastType() { return CastType.LONG; }
