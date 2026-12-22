@@ -29,7 +29,7 @@ public final class DreadPulse {
     private final LivingEntity owner;
     private final Vec3 origin;
     private final float radius, threshold;
-    private final int duration;
+    private final int duration, amplifier;
     private final Set<UUID> affected = new HashSet<>();
     private float current;
 
@@ -40,6 +40,7 @@ public final class DreadPulse {
         this.radius = radius;
         this.threshold = threshold;
         this.duration = duration;
+        this.amplifier = Math.max(0, Math.round((threshold - 20) / 5));
     }
 
     public static void start(ServerLevel level, LivingEntity owner, float radius, float threshold, int duration) {
@@ -76,7 +77,7 @@ public final class DreadPulse {
                 || target.getType().is(IMMUNE) || affected.contains(target.getUUID())
                 || distance > current * current || (previous > 0 && distance <= previous * previous)
                 || target.getHealth() > threshold) continue;
-            target.addEffect(new MobEffectInstance(ModEffects.DREAD, duration, 0));
+            target.addEffect(new MobEffectInstance(ModEffects.DREAD, duration, amplifier));
             affected.add(target.getUUID());
         }
     }
