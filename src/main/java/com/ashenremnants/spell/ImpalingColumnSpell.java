@@ -27,9 +27,12 @@ public class ImpalingColumnSpell extends AbstractSpell {
     public ImpalingColumnSpell() {
         manaCostPerLevel = 15;
         baseSpellPower = 10;
+        spellPowerPerLevel = 5;
+        castTime = 15;
+        baseManaCost = 75;
     }
 
-    @Override public CastType getCastType() { return CastType.INSTANT; }
+    @Override public CastType getCastType() { return CastType.LONG; }
     @Override public DefaultConfig getDefaultConfig() { return config; }
     @Override public ResourceLocation getSpellResource() { return ID; }
 
