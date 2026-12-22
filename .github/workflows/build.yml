@@ -35,6 +35,9 @@ jobs:
       - name: Import original RoACW assets (not legacy data packs)
         run: python scripts/import-roacw-assets.py 'roacw-1.2.4 (1).jar' --assets-only
 
+      - name: Link source weapon inventory icons
+        run: python scripts/link-roacw-weapon-icons.py 'roacw-1.2.4 (1).jar'
+
       - name: Inventory source weapon assets
         run: python scripts/audit-roacw-weapons.py 'roacw-1.2.4 (1).jar' --output roacw-weapon-inventory.json
 
