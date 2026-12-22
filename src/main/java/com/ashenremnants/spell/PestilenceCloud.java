@@ -1,7 +1,6 @@
 package com.ashenremnants.spell;
 
 import java.util.ArrayList;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -39,7 +38,6 @@ public final class PestilenceCloud {
         visual.setRadiusPerTick(0);
         visual.setRadiusOnUse(0);
         visual.setDurationOnUse(0);
-        visual.setParticle(ParticleTypes.ENTITY_EFFECT);
     }
 
     public static void launch(ServerLevel level, LivingEntity owner, float radius,
