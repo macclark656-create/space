@@ -11,7 +11,7 @@ import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
@@ -42,18 +42,10 @@ public class PestilenceCloakSpell extends AbstractSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity caster,
                        CastSource source, MagicData magicData) {
-        if (!level.isClientSide) {
+        if (level instanceof ServerLevel server) {
             int rank = Math.max(1, Math.min(3, spellLevel));
-            AreaEffectCloud cloud = new AreaEffectCloud(level, caster.getX(), caster.getY(), caster.getZ());
-            cloud.setOwner(caster);
-            cloud.setRadius(5.0F + 2.5F * (rank - 1));
-            cloud.setDuration(200 + 100 * (rank - 1));
-            cloud.setWaitTime(0);
-            cloud.setRadiusPerTick(0);
-            cloud.setRadiusOnUse(0);
-            cloud.setDurationOnUse(0);
-            cloud.addEffect(new MobEffectInstance(ModEffects.PLAGUE, 200, rank - 1));
-            level.addFreshEntity(cloud);
+            PestilenceCloud.launch(server, caster, 5.0F + 2.5F * (rank - 1),
+                    200 + 100 * (rank - 1), rank);
         }
         super.onCast(level, spellLevel, caster, source, magicData);
     }
