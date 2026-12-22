@@ -9,6 +9,7 @@ import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import net.minecraft.core.particles.ParticleTypes;
+import io.redspace.ironsspellbooks.capabilities.magic.RecastInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import net.minecraft.resources.ResourceLocation;
@@ -54,6 +55,7 @@ public class QuickStrikeSpell extends AbstractSpell {
         return caster.getLookAngle().dot(toward.normalize()) >= 0.5;
     }
 
+    @Override public int getRecastCount(int spellLevel, LivingEntity caster) { return spellLevel; }
     @Override public CastType getCastType() { return CastType.LONG; }
     @Override public DefaultConfig getDefaultConfig() { return config; }
     @Override public ResourceLocation getSpellResource() { return ID; }
@@ -62,6 +64,12 @@ public class QuickStrikeSpell extends AbstractSpell {
     public void onCast(Level level, int spellLevel, LivingEntity caster,
                        CastSource source, MagicData magicData) {
         if (level instanceof ServerLevel server) {
+            // The original grants level-dependent recasts for 300 ticks.
+            var recasts = magicData.getPlayerRecasts();
+            if (!recasts.hasRecastForSpell(getSpellId())) {
+                recasts.addRecast(new RecastInstance(getSpellId(), spellLevel,
+                        getRecastCount(spellLevel, caster), 300, source, null), magicData);
+            }
             double reach = 3.25;
             Vec3 center = caster.position().add(0, caster.getBbHeight() * 0.3, 0)
                     .add(caster.getLookAngle().scale(reach));
