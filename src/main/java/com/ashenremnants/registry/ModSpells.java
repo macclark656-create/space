@@ -2,6 +2,7 @@ package com.ashenremnants.registry;
 
 import com.ashenremnants.AshenRemnants;
 import com.ashenremnants.spell.ExoDischargeSpell;
+import com.ashenremnants.spell.EarthlyVirtueSpell;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -14,6 +15,9 @@ public final class ModSpells {
 
     public static final DeferredHolder<AbstractSpell, ExoDischargeSpell> EXO_DISCHARGE =
             SPELLS.register("exo_discharge", ExoDischargeSpell::new);
+
+    public static final DeferredHolder<AbstractSpell, EarthlyVirtueSpell> EARTHLY_VIRTUE =
+            SPELLS.register("earthly_virtue", EarthlyVirtueSpell::new);
 
     private ModSpells() {}
 }
