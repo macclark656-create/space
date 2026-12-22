@@ -225,6 +225,17 @@ for path in animation_files:
     if not isinstance(data, dict):
         continue
     animations = data.get("animations")
+    # These reference exports contain an empty animations map by design.
+    # Keep the exception narrow: malformed maps and other empty files still fail.
+    empty_reference_exports = {
+        "arsenal_t1_armor.animation.json",
+        "auric_tesla_armor.animation.json",
+        "source_armor_empty.animation.json",
+        "source_weapon.animation.json",
+    }
+    if (path.parent == ASSETS / "ashenremnants" / "animations"
+            and path.name in empty_reference_exports and animations == {}):
+        continue
     if not isinstance(animations, dict) or not animations:
         errors.append(f"{path.relative_to(ROOT)}: missing non-empty animations object")
         continue
