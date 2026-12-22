@@ -35,6 +35,11 @@ jobs:
       - name: Import original RoACW assets (not legacy data packs)
         run: python scripts/import-roacw-assets.py 'roacw-1.2.4 (1).jar' --assets-only
 
+      - name: Split animated source weapon textures
+        run: |
+          python -m pip install Pillow
+          python scripts/split-roacw-weapon-frames.py
+
       - name: Import missing source item names
         run: python scripts/import-roacw-item-names.py
 
