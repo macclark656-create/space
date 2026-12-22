@@ -35,7 +35,10 @@ jobs:
 
       - name: Extract source armor inventory icons
         id: armor
-        run: python scripts/extract_source_armor_icons.py
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/extract_source_armor_icons.py 2>&1 | tee armor-extraction.log
 
       - name: Generate Arsenal resources
         id: generate
@@ -66,7 +69,10 @@ jobs:
           if-no-files-found: error
 
       - name: Validate JSON resources and model textures
-        run: python scripts/validate_resources.py
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/validate_resources.py 2>&1 | tee resource-validation.log
 
       - name: Build JAR
         id: compile
@@ -117,6 +123,8 @@ jobs:
         with:
           name: gradle-diagnostics
           path: |
+            armor-extraction.log
+            resource-validation.log
             dependency-fetch.log
             gradle-build.log
             build/reports/**
