@@ -4,6 +4,7 @@ import com.ashenremnants.AshenRemnants;
 import com.ashenremnants.spell.ExoDischargeSpell;
 import com.ashenremnants.spell.EarthlyVirtueSpell;
 import com.ashenremnants.spell.DreadSpell;
+import com.ashenremnants.spell.FinalRendSpell;
 import com.ashenremnants.spell.QuickStrikeSpell;
 import com.ashenremnants.spell.PestilenceCloakSpell;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
@@ -30,6 +31,9 @@ public final class ModSpells {
 
     public static final DeferredHolder<AbstractSpell, QuickStrikeSpell> QUICK_STRIKE =
             SPELLS.register("quick_strike", QuickStrikeSpell::new);
+
+    public static final DeferredHolder<AbstractSpell, FinalRendSpell> FINAL_REND =
+            SPELLS.register("final_rend", FinalRendSpell::new);
 
     private ModSpells() {}
 }
