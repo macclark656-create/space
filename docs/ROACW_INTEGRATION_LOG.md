@@ -31,3 +31,7 @@ Append future changes, commit IDs, tests and remaining blockers here.
 
 ## Build inventory step
 - Commit 999c1a0 adds the weapon audit to the build workflow and uploads its JSON inventory as a separate artifact. This is not a gameplay port. The workflow has not been verified to run successfully.
+
+## Source weapon inventory icons
+- Commit bf7b61d adds a script linking the 11 registered weapon item models to original RoACW GUI PNGs, checking each imported texture exists. Commit 8f798d1 runs it after asset import in the build workflow.
+- This changes inventory models only; it does not implement held 3D rendering, abilities or spells. No build or in-game verification has been completed.
