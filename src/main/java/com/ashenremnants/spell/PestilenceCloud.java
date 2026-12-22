@@ -70,7 +70,8 @@ public final class PestilenceCloud {
             owner.addEffect(new MobEffectInstance(ModEffects.PESTILENCE_CLOAK_BUFF, 10, 0, false, false));
         }
         if (age % 20 == 0) {
-            AABB bounds = visual.getBoundingBox().inflate(radius);
+            AABB bounds = new AABB(p.x - radius, p.y - 0.25, p.z - radius,
+                    p.x + radius, p.y + 0.5, p.z + radius);
             for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, bounds,
                     t -> t.isAlive() && !(t instanceof Player) && t != owner && !owner.isAlliedTo(t))) {
                 target.hurt(level.damageSources().indirectMagic(visual, owner), damage);
