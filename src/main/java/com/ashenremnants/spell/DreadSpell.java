@@ -62,7 +62,7 @@ public class DreadSpell extends AbstractSpell {
                             && !t.getType().is(DREAD_IMMUNE)
                             && caster.distanceToSqr(t) <= radius * radius
                             && t.getHealth() <= threshold)) {
-                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,
                         100 + 20 * (rank - 1), 1));
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
                         100 + 20 * (rank - 1), rank - 1));
