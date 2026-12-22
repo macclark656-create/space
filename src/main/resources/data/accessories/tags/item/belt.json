@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "ashenremnants:ashen_sash"
+    "ashenremnants:ashen_sash",
+    "ashenremnants:alchemical_decanter",
+    "ashenremnants:ethereal_talisman",
+    "ashenremnants:eldritch_soul_artifact"
   ]
 }
