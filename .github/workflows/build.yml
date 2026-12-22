@@ -60,6 +60,16 @@ jobs:
       - name: Build JAR
         run: gradle build --no-daemon
 
+      - name: Audit original versus built JAR
+        run: |
+          python scripts/audit-jar-content.py 'roacw-1.2.4 (1).jar' "$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' | head -n 1)"
+      - name: Upload content audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: jar-content-audit
+          path: jar-content-audit.json
+          if-no-files-found: error
+
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
