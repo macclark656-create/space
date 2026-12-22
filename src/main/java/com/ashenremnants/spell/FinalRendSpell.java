@@ -9,6 +9,8 @@ import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import io.redspace.ironsspellbooks.damage.DamageSources;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +40,10 @@ public class FinalRendSpell extends AbstractSpell {
     }
 
     private float getDamage(int spellLevel, LivingEntity caster) {
-        return getSpellPower(spellLevel, caster);
+        // The reference multiplies spell power by 1.5 and adds weapon damage.
+        // The original Exo magic power attribute is not yet ported.
+        return getSpellPower(spellLevel, caster) * 1.5f
+                + (float) caster.getAttributeValue(Attributes.ATTACK_DAMAGE);
     }
 
     @Override public CastType getCastType() { return CastType.LONG; }
@@ -57,7 +62,8 @@ public class FinalRendSpell extends AbstractSpell {
                     t -> t != caster && t.isAlive() && !caster.isAlliedTo(t)
                             && caster.distanceToSqr(t) < reach * reach
                             && caster.hasLineOfSight(t))) {
-                target.hurt(caster.damageSources().mobAttack(caster), getDamage(spellLevel, caster));
+                DamageSources.applyDamage(target, getDamage(spellLevel, caster),
+                        getDamageSource(caster).setIFrames(0).setLifestealPercent(1.0f));
             }
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, center.x, center.y, center.z,
                     32, 0.7, 0.4, 0.7, 0.05);
