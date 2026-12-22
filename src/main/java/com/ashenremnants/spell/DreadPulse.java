@@ -56,7 +56,7 @@ public final class DreadPulse {
                 continue;
             }
             pulse.tick();
-            if (pulse.ticks >= 8) it.remove();
+            if (pulse.current >= pulse.radius) it.remove();
         }
     }
 
