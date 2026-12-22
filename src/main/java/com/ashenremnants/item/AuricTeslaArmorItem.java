@@ -13,12 +13,15 @@ import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.function.Consumer;
 
 /** Auric Tesla armor rendered from the independently authored runtime geometry. */
 public final class AuricTeslaArmorItem extends ArmorItem implements GeoItem {
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.auric_tesla.idle");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public AuricTeslaArmorItem(net.minecraft.core.Holder<ArmorMaterial> material, Type type, Properties properties) {
@@ -27,7 +30,9 @@ public final class AuricTeslaArmorItem extends ArmorItem implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // No idle animation is registered: the inspected source animation contains no bone channels.
+        // Original subtle decorative motion; not copied from the reference JAR.
+        controllers.add(new AnimationController<>(this, "auric_tesla_idle", 0,
+                state -> state.setAndContinue(IDLE)));
     }
 
     @Override
