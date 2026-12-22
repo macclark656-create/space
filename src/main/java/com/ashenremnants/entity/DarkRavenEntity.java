@@ -16,6 +16,15 @@ import java.util.UUID;
 
 /** Server-authoritative summon. Charge state is transient; ownership and lifetime persist. */
 public class DarkRavenEntity extends PathfinderMob {
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> PHASE =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(DarkRavenEntity.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
+    @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(PHASE, 0);
+    }
+    public int chargePhase() { return entityData.get(PHASE); }
+    private void phase(int value) { entityData.set(PHASE, value); }
     private UUID ownerId;
     private float damage = 2;
     private int remaining = 12000;
@@ -68,25 +77,32 @@ public class DarkRavenEntity extends PathfinderMob {
             windup = dash = 0;
         }
         if (target == null) {
+            phase(0);
             Vec3 follow = owner.position().add(0, 1.5, 0).subtract(position());
             setDeltaMovement(follow.length() > 2 ? follow.normalize().scale(0.3) : Vec3.ZERO);
             return;
         }
         getLookControl().setLookAt(target, 30, 30);
         if (dash > 0) {
+            phase(2);
             setDeltaMovement(destination.subtract(position()).normalize().scale(0.9));
             if (distanceToSqr(target) < 2.25 && victims.add(target.getUUID())) {
                 target.hurt(damageSources().mobAttack(this), damage);
+                playSound(net.minecraft.sounds.SoundEvents.PHANTOM_BITE, 0.6f, 1.2f);
             }
-            if (--dash == 0) { cooldown = 20; victims.clear(); }
+            if (--dash == 0) { phase(0); cooldown = 20; victims.clear(); }
         } else if (windup > 0) {
+            phase(1);
             setDeltaMovement(Vec3.ZERO);
             if (--windup == 0) {
                 destination = target.getEyePosition().add(target.position().subtract(position()).normalize().scale(3));
                 dash = 12;
+                phase(2);
+                playSound(net.minecraft.sounds.SoundEvents.PHANTOM_FLAP, 0.6f, 1.3f);
                 victims.clear();
             }
         } else if (cooldown == 0) {
+            phase(0);
             double distance = distanceTo(target);
             if (distance > 8 && distance < 24 && random.nextFloat() < 0.15f) {
                 Vec3 p = target.position().subtract(target.getLookAngle().scale(4)).add(0, 1, 0);
@@ -94,7 +110,7 @@ public class DarkRavenEntity extends PathfinderMob {
                     teleportTo(p.x, p.y, p.z);
                 }
             }
-            if (distance < 8) windup = 12;
+            if (distance < 8) { windup = 12; phase(1); }
             else setDeltaMovement(target.getEyePosition().subtract(position()).normalize().scale(0.35));
         }
     }
