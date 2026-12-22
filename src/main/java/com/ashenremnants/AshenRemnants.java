@@ -17,6 +17,8 @@ public class AshenRemnants {
         ModItems.TABS.register(modBus);
         ModEffects.EFFECTS.register(modBus);
         ModSpells.SPELLS.register(modBus);
+        com.ashenremnants.registry.ModRavens.ENTITIES.register(modBus);
+        modBus.addListener(com.ashenremnants.registry.ModRavens::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.PestilenceCloud::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.DreadPulse::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.BurningMeteorFlight::onServerTick);

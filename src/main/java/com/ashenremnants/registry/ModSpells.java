@@ -41,5 +41,8 @@ public final class ModSpells {
     public static final DeferredHolder<AbstractSpell, com.ashenremnants.spell.ImpalingColumnSpell> IMPALING_COLUMN =
             SPELLS.register("impaling_column", com.ashenremnants.spell.ImpalingColumnSpell::new);
 
+    public static final DeferredHolder<AbstractSpell, com.ashenremnants.spell.SummonDarkRavenSpell> SUMMON_DARK_RAVEN =
+            SPELLS.register("summon_dark_raven", com.ashenremnants.spell.SummonDarkRavenSpell::new);
+
     private ModSpells() {}
 }
