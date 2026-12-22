@@ -17,5 +17,8 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, PlagueEffect> PLAGUE =
             EFFECTS.register("plague", PlagueEffect::new);
 
+    public static final DeferredHolder<MobEffect, com.ashenremnants.effect.PestilenceCloakBuffEffect> PESTILENCE_CLOAK_BUFF =
+            EFFECTS.register("pestilence_cloak_buff", com.ashenremnants.effect.PestilenceCloakBuffEffect::new);
+
     private ModEffects() {}
 }
