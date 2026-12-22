@@ -125,7 +125,10 @@ for path in geo_files:
     data = read_json(path)
     if not isinstance(data, dict):
         continue
-    for index, geometry in enumerate(data.get("minecraft:geometry", [])):
+    geometries = data.get("minecraft:geometry")
+    if not isinstance(geometries, list):
+        continue
+    for index, geometry in enumerate(geometries):
         if not isinstance(geometry, dict) or not isinstance(geometry.get("bones"), list):
             continue
         bones = geometry["bones"]
