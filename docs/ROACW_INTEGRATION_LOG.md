@@ -28,3 +28,6 @@ Append future changes, commit IDs, tests and remaining blockers here.
 - Commit 844374b adds scripts/audit-roacw-weapons.py to inventory geometry, textures, item models and related assets directly from the source JAR.
 - Inspection of the supplied JAR found 12 weapon geometry files, including singularity, which is not among the 11 previously registered generic swords. This is an asset inventory, not a gameplay implementation.
 - The audit script has not been run in the build workflow. Weapon rendering, unique behavior and spells remain unverified and unfinished.
+
+## Build inventory step
+- Commit 999c1a0 adds the weapon audit to the build workflow and uploads its JSON inventory as a separate artifact. This is not a gameplay port. The workflow has not been verified to run successfully.
