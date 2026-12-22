@@ -58,6 +58,12 @@ jobs:
       - name: Link source weapon inventory icons
         run: python scripts/link-roacw-weapon-icons.py 'roacw-1.2.4 (1).jar'
 
+      - name: Validate JSON resources and model textures
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/validate_resources.py 2>&1 | tee resource-validation.log
+
       - name: Build JAR
         id: compile
         shell: bash
@@ -82,12 +88,6 @@ jobs:
           name: roacw-weapon-inventory
           path: roacw-weapon-inventory.json
           if-no-files-found: error
-
-      - name: Validate JSON resources and model textures
-        shell: bash
-        run: |
-          set -o pipefail
-          python scripts/validate_resources.py 2>&1 | tee resource-validation.log
 
       - name: Export original item reference
         run: python scripts/export-roacw-item-reference.py 'roacw-1.2.4 (1).jar' roacw-item-reference/items.json
