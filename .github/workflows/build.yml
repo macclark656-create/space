@@ -58,16 +58,6 @@ jobs:
       - name: Link source weapon inventory icons
         run: python scripts/link-roacw-weapon-icons.py 'roacw-1.2.4 (1).jar'
 
-      - name: Inventory source weapon assets
-        run: python scripts/audit-roacw-weapons.py 'roacw-1.2.4 (1).jar' --output roacw-weapon-inventory.json
-
-      - name: Upload source weapon inventory
-        uses: actions/upload-artifact@v4
-        with:
-          name: roacw-weapon-inventory
-          path: roacw-weapon-inventory.json
-          if-no-files-found: error
-
       - name: Validate JSON resources and model textures
         shell: bash
         run: |
@@ -80,6 +70,24 @@ jobs:
         run: |
           set -o pipefail
           gradle build --no-daemon --stacktrace --console=plain 2>&1 | tee gradle-build.log
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ashen-remnants-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Inventory source weapon assets
+        run: python scripts/audit-roacw-weapons.py 'roacw-1.2.4 (1).jar' --output roacw-weapon-inventory.json
+
+      - name: Upload source weapon inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: roacw-weapon-inventory
+          path: roacw-weapon-inventory.json
+          if-no-files-found: error
 
       - name: Export original item reference
         run: python scripts/export-roacw-item-reference.py 'roacw-1.2.4 (1).jar' roacw-item-reference/items.json
@@ -108,14 +116,6 @@ jobs:
           name: jar-content-audit
           path: jar-content-audit.json
           if-no-files-found: error
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ashen-remnants-jar
-          path: build/libs/*.jar
-          if-no-files-found: error
-          retention-days: 14
 
       - name: Upload Gradle diagnostic reports on failure
         if: failure()
