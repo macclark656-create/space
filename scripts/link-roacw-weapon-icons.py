@@ -21,9 +21,12 @@ with ZipFile(args.jar) as jar:
         texture = f"assets/roacw/textures/item/{name}_gui.png"
         if texture not in names or not (root / texture).is_file():
             raise SystemExit(f"Missing imported source icon: {texture}")
+        model = f"assets/roacw/models/item/{name}_{'held' if name == 'murasama_blade' else 'model'}.json"
+        if model not in names or not (root / model).is_file():
+            raise SystemExit(f"Missing imported source model: {model}")
         target = root / f"assets/ashenremnants/models/item/{name}.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps({
-            "parent": f"roacw:item/{name}_model"
+            "parent": f"roacw:item/{name}_{'held' if name == 'murasama_blade' else 'model'}"
         }, indent=2) + "\n", encoding="utf-8")
 print(f"Linked {len(weapons)} source weapon model transforms")
