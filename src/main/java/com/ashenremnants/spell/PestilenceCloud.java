@@ -55,7 +55,7 @@ public final class PestilenceCloud {
     }
 
     private boolean tick() {
-        if (visual.isRemoved() || !owner.isAlive() || owner.level() != level || ++age > lifetime) {
+        if (visual.isRemoved() || owner.isRemoved() || !owner.isAlive() || owner.level() != level || ++age > lifetime) {
             visual.discard();
             return true;
         }
@@ -68,8 +68,9 @@ public final class PestilenceCloud {
             owner.addEffect(new MobEffectInstance(ModEffects.PESTILENCE_CLOAK_BUFF, 10, 0, false, false));
         }
         if (age % 20 == 0) {
-            AABB bounds = new AABB(p.x - radius, p.y - 0.25, p.z - radius,
-                    p.x + radius, p.y + 0.5, p.z + radius);
+            // Reference damage query inflates the cloud entity's bounding box
+            // in all three axes, unlike the separate owner-buff box.
+            AABB bounds = visual.getBoundingBox().inflate(radius);
             for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, bounds,
                     t -> t.isAlive() && !(t instanceof Player) && t != owner && !owner.isAlliedTo(t))) {
                 target.hurt(level.damageSources().indirectMagic(visual, owner), damage);
