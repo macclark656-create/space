@@ -1,4 +1,68 @@
 {
   "format_version": "1.8.0",
-  "animations": {}
+  "animations": {
+    "animation.auric_tesla.idle": {
+      "loop": true,
+      "animation_length": 4,
+      "bones": {
+        "maskDecor": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "2.0": [
+              0,
+              0,
+              1
+            ],
+            "4.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "pauldronDecorTilt": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "2.0": [
+              0,
+              0,
+              1
+            ],
+            "4.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "pauldronDecorTilt2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "2.0": [
+              0,
+              0,
+              -1
+            ],
+            "4.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
 }
