@@ -27,12 +27,15 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Fetch mod dependencies
+        id: deps
         run: bash scripts/fetch-deps.sh
 
       - name: Extract source armor inventory icons
+        id: armor
         run: python scripts/extract_source_armor_icons.py
 
       - name: Generate Arsenal resources
+        id: generate
         run: gradle generateArsenalIcons generateArsenalTextures --no-daemon
 
       - name: Import original RoACW assets (not legacy data packs)
@@ -63,6 +66,7 @@ jobs:
         run: python scripts/validate_resources.py
 
       - name: Build JAR
+        id: compile
         shell: bash
         run: |
           set -o pipefail
@@ -115,3 +119,13 @@ jobs:
             build/test-results/**
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Record build step outcomes
+        if: always()
+        env:
+          DEPS: ${{ steps.deps.outcome }}
+          ARMOR: ${{ steps.armor.outcome }}
+          GENERATE: ${{ steps.generate.outcome }}
+          COMPILE: ${{ steps.compile.outcome }}
+        run: |
+          printf 'Dependencies: %s\nArmor assets: %s\nResource generation: %s\nCompilation: %s\n' "$DEPS" "$ARMOR" "$GENERATE" "$COMPILE" >> "$GITHUB_STEP_SUMMARY"
