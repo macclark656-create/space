@@ -19,5 +19,6 @@ public class AshenRemnants {
         ModSpells.SPELLS.register(modBus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.DreadPulse::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.BurningMeteorFlight::onServerTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.ImpalingColumnStrike::onServerTick);
     }
 }
