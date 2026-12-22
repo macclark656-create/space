@@ -9,7 +9,6 @@ import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -53,7 +52,6 @@ public class PestilenceCloakSpell extends AbstractSpell {
             cloud.setRadiusPerTick(0);
             cloud.setRadiusOnUse(0);
             cloud.setDurationOnUse(0);
-            cloud.setParticle(ParticleTypes.ENTITY_EFFECT);
             cloud.addEffect(new MobEffectInstance(ModEffects.PLAGUE, 200, rank - 1));
             level.addFreshEntity(cloud);
         }
