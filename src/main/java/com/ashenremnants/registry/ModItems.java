@@ -71,6 +71,10 @@ public final class ModItems {
             new com.ashenremnants.item.SourceWeaponItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
                     .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)), "the_hive")));
 
+    public static final DeferredItem<SwordItem> SINGULARITY = tab(ITEMS.register("singularity", () ->
+            new com.ashenremnants.item.SourceWeaponItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)), "singularity")));
+
     // ---- materials ----
     public static final DeferredItem<Item> EXO_PRISM = ITEMS.registerSimpleItem("exo_prism");
     public static final DeferredItem<Item> MYSTERIOUS_CIRCUITRY = ITEMS.registerSimpleItem("mysterious_circuitry");
