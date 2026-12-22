@@ -11,6 +11,10 @@ import io.redspace.ironsspellbooks.api.spells.SpellAnimations;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import net.minecraft.core.particles.ParticleTypes;
+import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.damage.DamageSources;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -48,16 +52,22 @@ public class EarthlyVirtueSpell extends AbstractSpell {
     public void onCast(Level level, int spellLevel, LivingEntity entity,
                        CastSource source, MagicData magicData) {
         if (level instanceof ServerLevel server) {
-            // The reference spell includes healing. Restrict this partial implementation
-            // to the caster and explicitly allied living entities.
-            float healing = 4.0f + Math.max(0, Math.min(3, spellLevel) - 1);
-            entity.heal(healing);
-            for (LivingEntity ally : server.getEntitiesOfClass(LivingEntity.class,
+            // Reference: other living entities within five blocks are healed if
+            // eligible (including players), otherwise damaged and lifted.
+            // Geo power is not yet ported; use Holy power for both halves.
+            float healing = getSpellPower(spellLevel, entity) * 1.2f;
+            float damage = getSpellPower(spellLevel, entity) * 1.5f;
+            for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class,
                     entity.getBoundingBox().inflate(5.0),
-                    target -> target != entity && target.isAlive()
-                            && entity.isAlliedTo(target)
-                            && entity.distanceToSqr(target) <= 25.0)) {
-                ally.heal(healing);
+                    t -> t != entity && t.isAlive() && entity.distanceToSqr(t) <= 25.0)) {
+                if (Utils.shouldHealEntity(entity, target)
+                        || (entity instanceof Player && target instanceof Player)) {
+                    target.heal(healing);
+                } else if (!entity.isAlliedTo(target)
+                        && DamageSources.applyDamage(target, damage, getDamageSource(entity))) {
+                    target.setDeltaMovement(target.getDeltaMovement().add(0, 0.8, 0));
+                    target.hurtMarked = true;
+                }
             }
             // The reference places twelve shard effects around a five-block ring.
             double radius = 5.0;
