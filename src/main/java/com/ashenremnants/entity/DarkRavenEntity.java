@@ -30,11 +30,13 @@ public class DarkRavenEntity extends PathfinderMob {
     private int remaining = 12000;
     private int windup, dash, cooldown;
     private Vec3 destination;
+    private Vec3 chargeDirection = Vec3.ZERO;
     private final Set<UUID> victims = new HashSet<>();
 
     public DarkRavenEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         setNoGravity(true);
+        this.moveControl = new RavenMoveControl(this);
     }
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
@@ -57,7 +59,7 @@ public class DarkRavenEntity extends PathfinderMob {
     private boolean valid(LivingEntity target, LivingEntity owner) {
         return target != null && target.isAlive() && target != owner && target != this
                 && !(target instanceof DarkRavenEntity)
-                && !owner.isAlliedTo(target) && target.distanceToSqr(owner) < 1024;
+                && !owner.isAlliedTo(target) && target.distanceToSqr(owner) < 576;
     }
     @Override public void tick() {
         super.tick();
@@ -79,24 +81,26 @@ public class DarkRavenEntity extends PathfinderMob {
         if (target == null) {
             phase(0);
             Vec3 follow = owner.position().add(0, 1.5, 0).subtract(position());
-            setDeltaMovement(follow.length() > 2 ? follow.normalize().scale(0.3) : Vec3.ZERO);
+            if (follow.length() > 2) getMoveControl().setWantedPosition(owner.getX(), owner.getY() + 1.5, owner.getZ(), 0.3);
+            else getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
             return;
         }
         getLookControl().setLookAt(target, 30, 30);
         if (dash > 0) {
             phase(2);
-            setDeltaMovement(destination.subtract(position()).normalize().scale(0.9));
+            getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, 2.5);
             if (distanceToSqr(target) < 2.25 && victims.add(target.getUUID())) {
                 target.hurt(damageSources().mobAttack(this), damage);
                 playSound(net.minecraft.sounds.SoundEvents.PHANTOM_BITE, 0.6f, 1.2f);
             }
-            if (--dash == 0) { phase(0); cooldown = 20; victims.clear(); }
+            if (--dash == 0 || position().distanceToSqr(destination) < 1) { dash = 0; phase(0); cooldown = 20; victims.clear(); }
         } else if (windup > 0) {
             phase(1);
-            setDeltaMovement(Vec3.ZERO);
+            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
             if (--windup == 0) {
-                destination = target.getEyePosition().add(target.position().subtract(position()).normalize().scale(3));
-                dash = 12;
+                chargeDirection = target.position().subtract(position()).normalize();
+                destination = target.position().add(chargeDirection.scale(5)).add(0, 1.75, 0);
+                dash = 40;
                 phase(2);
                 playSound(net.minecraft.sounds.SoundEvents.PHANTOM_FLAP, 0.6f, 1.3f);
                 victims.clear();
@@ -104,14 +108,20 @@ public class DarkRavenEntity extends PathfinderMob {
         } else if (cooldown == 0) {
             phase(0);
             double distance = distanceTo(target);
-            if (distance > 8 && distance < 24 && random.nextFloat() < 0.15f) {
-                Vec3 p = target.position().subtract(target.getLookAngle().scale(4)).add(0, 1, 0);
-                if (level().noCollision(this, getBoundingBox().move(p.subtract(position())))) {
-                    teleportTo(p.x, p.y, p.z);
+            if (distance > 8 && distance < 24 && random.nextFloat() < 0.2f) {
+                for (int attempt = 0; attempt < 8; attempt++) {
+                    double angle = random.nextDouble() * Math.PI * 2;
+                    double radius = 3 + random.nextDouble() * 3;
+                    Vec3 p = target.position().add(Math.cos(angle) * radius, 1.75, Math.sin(angle) * radius);
+                    if (level().noCollision(this, getBoundingBox().move(p.subtract(position())))) {
+                        teleportTo(p.x, p.y, p.z);
+                        distance = distanceTo(target);
+                        break;
+                    }
                 }
             }
-            if (distance < 8) { windup = 12; phase(1); }
-            else setDeltaMovement(target.getEyePosition().subtract(position()).normalize().scale(0.35));
+            if (distance < 8) { windup = 8; phase(1); }
+            else getMoveControl().setWantedPosition(target.getX(), target.getY() + 1.75, target.getZ(), 0.35);
         }
     }
     @Override public boolean isAlliedTo(Entity other) {
