@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "ashenremnants:voidthread_amulet"
+    "ashenremnants:voidthread_amulet",
+    "ashenremnants:evasion_scarf",
+    "ashenremnants:statis_curse"
   ]
 }
