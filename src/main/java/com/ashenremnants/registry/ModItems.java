@@ -36,6 +36,41 @@ public final class ModItems {
         return item;
     }
 
+    // Source weapon items: registered and exposed in the main creative tab.
+    public static final DeferredItem<SwordItem> BELLADONNA_SPIRIT_STAFF = tab(ITEMS.register("belladonna_spirit_staff", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> CORVID_HARBINGER_STAFF = tab(ITEMS.register("corvid_harbinger_staff", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> DEFILED_GREATSWORD = tab(ITEMS.register("defiled_greatsword", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> EARTH_SPLITTER = tab(ITEMS.register("earth_splitter", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> ENDO_HYDRA_STAFF = tab(ITEMS.register("endo_hydra_staff", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> HIGH_RULER_SWORD = tab(ITEMS.register("high_ruler_sword", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> MURASAMA_BLADE = tab(ITEMS.register("murasama_blade", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> PHASEBLADE = tab(ITEMS.register("phaseblade", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> PHASESLAYER = tab(ITEMS.register("phaseslayer", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> THE_BURNING_SKY = tab(ITEMS.register("the_burning_sky", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+    public static final DeferredItem<SwordItem> THE_HIVE = tab(ITEMS.register("the_hive", () ->
+            new SwordItem(ModTiers.ASHEN, new Item.Properties().stacksTo(1)
+                    .attributes(SwordItem.createAttributes(ModTiers.ASHEN, 3, -2.4F)))));
+
     // ---- materials ----
     public static final DeferredItem<Item> EXO_PRISM = ITEMS.registerSimpleItem("exo_prism");
     public static final DeferredItem<Item> MYSTERIOUS_CIRCUITRY = ITEMS.registerSimpleItem("mysterious_circuitry");
