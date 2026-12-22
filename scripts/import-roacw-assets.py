@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy original RoACW assets without rewriting their internal resource IDs.
+"""Copy original RoACW assets and data without rewriting resource IDs.
 Usage: python3 scripts/import-roacw-assets.py /path/to/roacw-1.2.4.jar
 This imports resources only; it does not port Java classes or register items.
 """
@@ -16,7 +16,7 @@ count = 0
 with ZipFile(args.jar) as archive:
     for entry in archive.infolist():
         name = entry.filename
-        if entry.is_dir() or not name.startswith("assets/roacw/"):
+        if entry.is_dir() or not name.startswith(("assets/roacw/", "data/roacw/")):
             continue
         parts = PurePosixPath(name).parts
         if ".." in parts or "\\" in name:
