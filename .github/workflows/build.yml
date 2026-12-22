@@ -32,14 +32,14 @@ jobs:
       - name: Generate Arsenal resources
         run: gradle generateArsenalIcons generateArsenalTextures --no-daemon
 
+      - name: Import original RoACW assets (not legacy data packs)
+        run: python scripts/import-roacw-assets.py 'roacw-1.2.4 (1).jar' --assets-only
+
       - name: Validate JSON resources and model textures
         run: python scripts/validate_resources.py
 
       - name: Fetch mod dependencies
         run: bash scripts/fetch-deps.sh
-
-      - name: Import original RoACW assets (not legacy data packs)
-        run: python scripts/import-roacw-assets.py 'roacw-1.2.4 (1).jar' --assets-only
 
       - name: Build JAR
         run: gradle build --no-daemon
