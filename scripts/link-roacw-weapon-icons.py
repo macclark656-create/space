@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Use source GUI textures for registered weapon items, after asset import."""
+"""Link registered weapons to the original source geometry display transforms."""
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -24,7 +24,6 @@ with ZipFile(args.jar) as jar:
         target = root / f"assets/ashenremnants/models/item/{name}.json"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps({
-            "parent": "minecraft:item/generated",
-            "textures": {"layer0": f"roacw:item/{name}_gui"}
+            "parent": f"roacw:item/{name}_model"
         }, indent=2) + "\n", encoding="utf-8")
-print(f"Linked {len(weapons)} source weapon inventory icons")
+print(f"Linked {len(weapons)} source weapon model transforms")
