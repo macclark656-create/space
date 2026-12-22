@@ -20,7 +20,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 /** Partial Dread implementation. Uses vanilla weakness as a temporary effect;
- * the original custom Dread effect and expanding pulse remain to be implemented.
+ * Slowness approximates the original movement penalty; the custom effect and
+ * expanding pulse remain to be implemented.
  */
 public class DreadSpell extends AbstractSpell {
     private static final ResourceLocation ID =
@@ -61,6 +62,8 @@ public class DreadSpell extends AbstractSpell {
                             && !t.getType().is(DREAD_IMMUNE)
                             && caster.distanceToSqr(t) <= radius * radius
                             && t.getHealth() <= threshold)) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                        100 + 20 * (rank - 1), 1));
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
                         100 + 20 * (rank - 1), rank - 1));
             }
