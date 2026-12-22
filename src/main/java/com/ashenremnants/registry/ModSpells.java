@@ -35,5 +35,8 @@ public final class ModSpells {
     public static final DeferredHolder<AbstractSpell, FinalRendSpell> FINAL_REND =
             SPELLS.register("final_rend", FinalRendSpell::new);
 
+    public static final DeferredHolder<AbstractSpell, com.ashenremnants.spell.BurningMeteorSpell> BURNING_METEOR =
+            SPELLS.register("burning_meteor", com.ashenremnants.spell.BurningMeteorSpell::new);
+
     private ModSpells() {}
 }
