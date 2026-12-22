@@ -39,3 +39,7 @@ Append future changes, commit IDs, tests and remaining blockers here.
 ## Initial weapon hit effects
 
 Added SourceWeaponItem and wired the 11 registered weapons to it. These are provisional vanilla status effects, not verified reproductions of RoACW attacks. Unique held models, spell casting and source-specific attack logic remain unimplemented. No successful build or in-game test has been verified.
+
+## Source JAR spell inspection
+
+Commit 367f3b3 records weapon spell presets and levels recovered from the original JAR's initializeSpellContainer bytecode. Eight weapons have presets: Belladonna Spirit Staff, Corvid Harbinger, Earth Splitter, Endo Hydra Staff, Murasama Blade, Phaseblade, Phaseslayer, and The Burning Sky. See docs/roacw-weapon-spells.json. These are source references only; the spell classes and their entities have not yet been ported to NeoForge 1.21.1. The provisional hit effects added earlier are not source-derived and should not be treated as faithful attacks. Original 3D rendering and attack logic still require porting and testing.
