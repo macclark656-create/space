@@ -23,3 +23,8 @@ Append future changes, commit IDs, tests and remaining blockers here.
 
 ## Validation ordering
 - Commit eb7a4ca moves original asset import before resource validation, so the validation step can inspect imported resources. No workflow run was returned for this commit at the time of checking. This does not implement unique weapon or spell behavior; those remain outstanding.
+
+## Source weapon inventory
+- Commit 844374b adds scripts/audit-roacw-weapons.py to inventory geometry, textures, item models and related assets directly from the source JAR.
+- Inspection of the supplied JAR found 12 weapon geometry files, including singularity, which is not among the 11 previously registered generic swords. This is an asset inventory, not a gameplay implementation.
+- The audit script has not been run in the build workflow. Weapon rendering, unique behavior and spells remain unverified and unfinished.
