@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ashenremnants:item/corvid_harbinger_staff_gui"
+  }
+}
