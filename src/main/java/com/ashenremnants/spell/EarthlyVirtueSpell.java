@@ -59,9 +59,10 @@ public class EarthlyVirtueSpell extends AbstractSpell {
                             && entity.distanceToSqr(target) <= 25.0)) {
                 ally.heal(healing);
             }
-            double radius = 1.0 + 0.2 * Math.max(1, Math.min(3, spellLevel));
-            for (int i = 0; i < 32; i++) {
-                double angle = 2.0 * Math.PI * i / 32.0;
+            // The reference places twelve shard effects around a five-block ring.
+            double radius = 5.0;
+            for (int i = 0; i < 12; i++) {
+                double angle = 2.0 * Math.PI * i / 12.0;
                 server.sendParticles(ParticleTypes.END_ROD,
                         entity.getX() + radius * Math.cos(angle),
                         entity.getY() + 0.15,
