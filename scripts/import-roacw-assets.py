@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Copy original RoACW assets without rewriting their internal resource IDs.
+Usage: python3 scripts/import-roacw-assets.py /path/to/roacw-1.2.4.jar
+This imports resources only; it does not port Java classes or register items.
+"""
+import argparse
+from pathlib import Path, PurePosixPath
+from zipfile import ZipFile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("jar", type=Path)
+parser.add_argument("--destination", type=Path, default=Path("src/main/resources"))
+args = parser.parse_args()
+root = args.destination.resolve()
+count = 0
+with ZipFile(args.jar) as archive:
+    for entry in archive.infolist():
+        name = entry.filename
+        if entry.is_dir() or not name.startswith("assets/roacw/"):
+            continue
+        parts = PurePosixPath(name).parts
+        if ".." in parts or "\\" in name:
+            raise ValueError("Unsafe archive path: " + name)
+        target = root.joinpath(*parts)
+        if not target.resolve().is_relative_to(root):
+            raise ValueError("Unsafe destination: " + name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(archive.read(entry))
+        count += 1
+print(f"Imported {count} original RoACW asset files.")
