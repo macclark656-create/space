@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "text": "Remnants of a Cruel World"
+    },
+    "description": {
+      "text": "Your journey starts, in the remnants of a cruel world."
+    },
+    "background": "minecraft:textures/block/stone.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "first_join": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
