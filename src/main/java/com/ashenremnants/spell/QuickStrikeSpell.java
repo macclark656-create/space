@@ -1,0 +1,63 @@
+package com.ashenremnants.spell;
+
+import com.ashenremnants.AshenRemnants;
+import io.redspace.ironsspellbooks.api.config.DefaultConfig;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.api.spells.CastSource;
+import io.redspace.ironsspellbooks.api.spells.CastType;
+import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Partial Quick Strike port. Recast sequence, original slash animation and
+ * custom visual entity are pending; lightning is a temporary school mapping. */
+public class QuickStrikeSpell extends AbstractSpell {
+    private static final ResourceLocation ID =
+            ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "quick_strike");
+    private final DefaultConfig config = new DefaultConfig()
+            .setMinRarity(SpellRarity.LEGENDARY)
+            .setSchoolResource(SchoolRegistry.LIGHTNING_RESOURCE)
+            .setMaxLevel(5)
+            .setCooldownSeconds(16)
+            .setAllowCrafting(false)
+            .build();
+
+    public QuickStrikeSpell() {
+        manaCostPerLevel = 15;
+        baseManaCost = 50;
+        baseSpellPower = 5;
+        spellPowerPerLevel = 3;
+        castTime = 6;
+    }
+
+    @Override public CastType getCastType() { return CastType.LONG; }
+    @Override public DefaultConfig getDefaultConfig() { return config; }
+    @Override public ResourceLocation getSpellResource() { return ID; }
+
+    @Override
+    public void onCast(Level level, int spellLevel, LivingEntity caster,
+                       CastSource source, MagicData magicData) {
+        if (level instanceof ServerLevel server) {
+            double reach = 3.25;
+            Vec3 center = caster.position().add(0, caster.getBbHeight() * 0.3, 0)
+                    .add(caster.getLookAngle().scale(reach));
+            AABB area = new AABB(center, center).inflate(reach * 2, reach, reach * 2);
+            for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class, area,
+                    t -> t != caster && t.isAlive() && !caster.isAlliedTo(t)
+                            && caster.distanceToSqr(t) < reach * reach
+                            && caster.hasLineOfSight(t))) {
+                target.hurt(caster.damageSources().mobAttack(caster), getDamage(spellLevel, caster));
+            }
+            server.sendParticles(ParticleTypes.ELECTRIC_SPARK, center.x, center.y, center.z,
+                    18, 0.5, 0.3, 0.5, 0.05);
+        }
+        super.onCast(level, spellLevel, caster, source, magicData);
+    }
+}
