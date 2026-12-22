@@ -15,3 +15,8 @@
 - Build the mod, test in game, and publish a verified JAR artifact. No finished build is claimed by this log.
 
 Append future changes, commit IDs, tests and remaining blockers here.
+
+## Asset packaging update
+- Commit 336cedf adds --assets-only to the importer, allowing legacy data packs to be withheld until migrated.
+- Commit 41a581e adds the importer to the NeoForge build workflow, using the same source JAR path as the existing armor icon extraction step. It packages original assets under their original namespace, after resource validation and before the Gradle build.
+- No workflow run was returned for commit 41a581e when checked. No successful build or in-game compatibility test has been verified. Packaging assets does not register spells, port Java behavior, or connect renderers. Legacy data remains excluded.
