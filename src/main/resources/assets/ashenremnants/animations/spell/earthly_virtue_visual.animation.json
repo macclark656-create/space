@@ -1,0 +1,62 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.earthly_virtue_visual.cast": {
+      "loop": false,
+      "animation_length": 1,
+      "bones": {
+        "orbit": {
+          "scale": {
+            "0.0": [
+              0.1,
+              0.1,
+              0.1
+            ],
+            "0.35": [
+              1,
+              1,
+              1
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.earthly_virtue_visual.idle": {
+      "loop": true,
+      "animation_length": 4,
+      "bones": {
+        "orbit": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.0": [
+              0,
+              360,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
