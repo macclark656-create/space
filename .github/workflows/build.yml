@@ -38,6 +38,9 @@ jobs:
       - name: Fetch mod dependencies
         run: bash scripts/fetch-deps.sh
 
+      - name: Import original RoACW assets (not legacy data packs)
+        run: python scripts/import-roacw-assets.py 'roacw-1.2.4 (1).jar' --assets-only
+
       - name: Build JAR
         run: gradle build --no-daemon
 
