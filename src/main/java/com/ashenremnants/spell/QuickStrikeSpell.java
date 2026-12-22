@@ -9,6 +9,8 @@ import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import io.redspace.ironsspellbooks.damage.DamageSources;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +40,10 @@ public class QuickStrikeSpell extends AbstractSpell {
     }
 
     private float getDamage(int spellLevel, LivingEntity caster) {
-        return getSpellPower(spellLevel, caster);
+        // The reference adds weapon damage to spell power divided by 1.5.
+        // ATTACK_DAMAGE is the available 1.21.1 weapon-damage approximation.
+        return getSpellPower(spellLevel, caster) / 1.5f
+                + (float) caster.getAttributeValue(Attributes.ATTACK_DAMAGE);
     }
 
     /** Limit the strike to the forward arc rather than hitting behind the caster. */
@@ -66,7 +71,8 @@ public class QuickStrikeSpell extends AbstractSpell {
                             && caster.distanceToSqr(t) < reach * reach
                             && caster.hasLineOfSight(t)
                             && inStrikeArc(caster, t))) {
-                target.hurt(caster.damageSources().mobAttack(caster), getDamage(spellLevel, caster));
+                DamageSources.applyDamage(target, getDamage(spellLevel, caster),
+                        getDamageSource(caster).setIFrames(0).setLifestealPercent(0.35f));
             }
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, center.x, center.y, center.z,
                     18, 0.5, 0.3, 0.5, 0.05);
