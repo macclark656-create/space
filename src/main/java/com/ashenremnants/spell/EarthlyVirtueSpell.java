@@ -16,8 +16,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
-/** Original, non-damaging visual prototype for the Earthly Virtue presentation.
- * Source behavior and final art are not yet verified.
+/** Partial Earthly Virtue implementation: allied healing and cast particles.
+ * Source ground effects, hostile effects and final art remain unimplemented.
  */
 public class EarthlyVirtueSpell extends AbstractSpell {
     private static final ResourceLocation ID =
@@ -48,6 +48,17 @@ public class EarthlyVirtueSpell extends AbstractSpell {
     public void onCast(Level level, int spellLevel, LivingEntity entity,
                        CastSource source, MagicData magicData) {
         if (level instanceof ServerLevel server) {
+            // The reference spell includes healing. Restrict this partial implementation
+            // to the caster and explicitly allied living entities.
+            float healing = 4.0f + Math.max(0, Math.min(3, spellLevel) - 1);
+            entity.heal(healing);
+            for (LivingEntity ally : server.getEntitiesOfClass(LivingEntity.class,
+                    entity.getBoundingBox().inflate(5.0),
+                    target -> target != entity && target.isAlive()
+                            && entity.isAlliedTo(target)
+                            && entity.distanceToSqr(target) <= 25.0)) {
+                ally.heal(healing);
+            }
             double radius = 1.0 + 0.2 * Math.max(1, Math.min(3, spellLevel));
             for (int i = 0; i < 32; i++) {
                 double angle = 2.0 * Math.PI * i / 32.0;
