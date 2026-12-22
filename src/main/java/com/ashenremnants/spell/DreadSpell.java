@@ -1,6 +1,7 @@
 package com.ashenremnants.spell;
 
 import com.ashenremnants.AshenRemnants;
+import com.ashenremnants.registry.ModEffects;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
@@ -15,13 +16,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
-/** Partial Dread implementation. Uses vanilla weakness as a temporary effect;
- * Slowness approximates the original movement penalty; the custom effect and
- * expanding pulse remain to be implemented.
+/** Partial Dread implementation. Uses the initial custom Dread effect;
+ * exact rank scaling, flee AI and expanding pulse remain to be implemented.
  */
 public class DreadSpell extends AbstractSpell {
     private static final ResourceLocation ID =
@@ -62,10 +61,9 @@ public class DreadSpell extends AbstractSpell {
                             && !t.getType().is(DREAD_IMMUNE)
                             && caster.distanceToSqr(t) <= radius * radius
                             && t.getHealth() <= threshold)) {
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,
-                        100 + 20 * (rank - 1), 1));
-                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
-                        100 + 20 * (rank - 1), rank - 1));
+                // Base-rank Dread effect; exact rank scaling and flee AI are pending.
+                target.addEffect(new MobEffectInstance(ModEffects.DREAD,
+                        100 + 20 * (rank - 1), 0));
             }
             // Concentric smoke rings show the spell's area at the instant of casting.
             // This is a visual approximation, not a timed expanding animation.
