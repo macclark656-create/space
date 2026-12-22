@@ -217,6 +217,28 @@ if auric_lang.is_file():
             if not isinstance(translations.get(key), str) or not translations[key]:
                 errors.append(f"{auric_lang.relative_to(ROOT)}: missing Auric Tesla localization key {key!r}")
 
+# Check authored animation resources without assuming every channel uses
+# numeric vectors: GeckoLib also supports expressions and keyframe objects.
+animation_files = sorted((ASSETS / "ashenremnants" / "animations").rglob("*.animation.json"))
+for path in animation_files:
+    data = read_json(path)
+    if not isinstance(data, dict):
+        continue
+    animations = data.get("animations")
+    if not isinstance(animations, dict) or not animations:
+        errors.append(f"{path.relative_to(ROOT)}: missing non-empty animations object")
+        continue
+    for name, animation in animations.items():
+        if not isinstance(animation, dict):
+            errors.append(f"{path.relative_to(ROOT)}: animation {name!r} must be an object")
+            continue
+        length = animation.get("animation_length")
+        if length is not None and (type(length) not in (int, float) or length <= 0):
+            errors.append(f"{path.relative_to(ROOT)}: animation {name!r} has invalid length")
+        bones = animation.get("bones")
+        if not isinstance(bones, dict):
+            errors.append(f"{path.relative_to(ROOT)}: animation {name!r} has no bones object")
+
 if errors:
     print("Resource validation failed:")
     for error in errors:
