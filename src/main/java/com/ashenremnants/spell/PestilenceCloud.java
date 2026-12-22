@@ -65,7 +65,7 @@ public final class PestilenceCloud {
         AABB ownerArea = new AABB(p.x-radius, p.y-1, p.z-radius,
                 p.x+radius, p.y+3.5, p.z+radius);
         if (ownerArea.contains(owner.position())) {
-            owner.addEffect(new MobEffectInstance(ModEffects.PESTILENCE_CLOAK_BUFF, 10, 0, false, false));
+            owner.addEffect(new MobEffectInstance(ModEffects.PESTILENCE_CLOAK_BUFF, 10, 0, true, false, false));
         }
         if (age % 20 == 0) {
             // Reference damage query inflates the cloud entity's bounding box
