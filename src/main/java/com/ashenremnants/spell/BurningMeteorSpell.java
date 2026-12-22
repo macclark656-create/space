@@ -34,7 +34,8 @@ public class BurningMeteorSpell extends AbstractSpell {
         castTime = 20;
     }
 
-    @Override public CastType getCastType() { return CastType.LONG; }
+    @Override public CastType getCastType() { return CastType.CONTINUOUS; }
+    @Override public int getCastTime(int spellLevel) { return BurningMeteorParameters.castTime(spellLevel); }
     @Override public DefaultConfig getDefaultConfig() { return config; }
     @Override public ResourceLocation getSpellResource() { return ID; }
 
