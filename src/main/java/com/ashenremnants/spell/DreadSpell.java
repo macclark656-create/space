@@ -67,13 +67,19 @@ public class DreadSpell extends AbstractSpell {
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
                         100 + 20 * (rank - 1), rank - 1));
             }
-            for (int i = 0; i < 32; i++) {
-                double angle = 2 * Math.PI * i / 32;
-                server.sendParticles(ParticleTypes.SMOKE,
-                        caster.getX() + radius * Math.cos(angle),
-                        caster.getY() + 0.2,
-                        caster.getZ() + radius * Math.sin(angle),
-                        1, 0.02, 0.1, 0.02, 0.01);
+            // Concentric smoke rings show the spell's area at the instant of casting.
+            // This is a visual approximation, not a timed expanding animation.
+            for (int ring = 1; ring <= 4; ring++) {
+                double ringRadius = radius * ring / 4.0;
+                int points = 16 * ring;
+                for (int i = 0; i < points; i++) {
+                    double angle = 2 * Math.PI * i / points;
+                    server.sendParticles(ParticleTypes.SMOKE,
+                            caster.getX() + ringRadius * Math.cos(angle),
+                            caster.getY() + 0.2,
+                            caster.getZ() + ringRadius * Math.sin(angle),
+                            1, 0.02, 0.1, 0.02, 0.01);
+                }
             }
         }
         super.onCast(level, spellLevel, caster, source, magicData);
