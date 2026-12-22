@@ -118,6 +118,36 @@ for path in geo_files:
         elif len(names) != len(set(names)):
             errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] contains duplicate bone names")
 
+# Validate the hierarchy for every packaged geometry, not just the Auric model.
+# A missing parent or a cycle can prevent an otherwise valid JSON model from
+# loading. This check does not establish that the renderer supports the model.
+for path in geo_files:
+    data = read_json(path)
+    if not isinstance(data, dict):
+        continue
+    for index, geometry in enumerate(data.get("minecraft:geometry", [])):
+        if not isinstance(geometry, dict) or not isinstance(geometry.get("bones"), list):
+            continue
+        bones = geometry["bones"]
+        parents = {
+            bone["name"]: bone.get("parent")
+            for bone in bones
+            if isinstance(bone, dict) and isinstance(bone.get("name"), str)
+        }
+        for name, parent in parents.items():
+            if parent is not None and (not isinstance(parent, str) or parent not in parents):
+                errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] bone {name!r} has missing or invalid parent {parent!r}")
+                continue
+            seen = set()
+            current = name
+            while isinstance(current, str) and current in parents:
+                if current in seen:
+                    errors.append(f"{path.relative_to(ROOT)}: geometry[{index}] bone hierarchy cycle at {current!r}")
+                    break
+                seen.add(current)
+                current = parents[current]
+
+
 # The imported Mars source model has a matching 256x256 base texture and glow
 # mask. Keep these paths explicit so accidental moves or mismatched exports fail CI.
 mars_geo = ASSETS / "ashenremnants" / "geo" / "armor" / "mars_armor.geo.json"
