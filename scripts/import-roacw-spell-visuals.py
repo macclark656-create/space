@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("--jar", type=Path, default=Path("roacw-1.2.4 (1).jar"))
+p.add_argument("--jar", type=Path, default=Path("roacw-1.2.4.jar"))
 p.add_argument("--destination", type=Path, default=Path("src/main/resources"))
 args = p.parse_args()
 root = args.destination.resolve()
@@ -19,6 +19,12 @@ prefixes = (
     "assets/roacw/textures/entity/spell/",
     "assets/roacw/textures/gui/spell_icons/",
     "assets/roacw/animations/entity/summon/",
+    "assets/roacw/geo/entity/projectile/endo_hydra_beam_",
+    "assets/roacw/geo/entity/projectile/belladonna_petal.",
+    "assets/roacw/textures/entity/projectile/endo_hydra_beam",
+    "assets/roacw/textures/entity/projectile/belladonna_petal.",
+    "assets/roacw/animations/entity/projectile/endo_hydra_beam.",
+    "assets/roacw/textures/mob_effect/pestilence_cloak_buff.",
     "assets/roacw/geo/entity/summon/",
     "assets/roacw/textures/entity/summon/",
 )
