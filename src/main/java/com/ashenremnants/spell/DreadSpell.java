@@ -10,6 +10,9 @@ import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -22,6 +25,9 @@ import net.minecraft.world.level.Level;
 public class DreadSpell extends AbstractSpell {
     private static final ResourceLocation ID =
             ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "dread");
+    private static final TagKey<EntityType<?>> DREAD_IMMUNE = TagKey.create(
+            Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "dread_immune_entities"));
     private final DefaultConfig config = new DefaultConfig()
             .setMinRarity(SpellRarity.RARE)
             .setSchoolResource(SchoolRegistry.FIRE_RESOURCE)
@@ -52,6 +58,7 @@ public class DreadSpell extends AbstractSpell {
             for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class,
                     caster.getBoundingBox().inflate(radius),
                     t -> t != caster && t.isAlive() && !caster.isAlliedTo(t)
+                            && !t.getType().is(DREAD_IMMUNE)
                             && caster.distanceToSqr(t) <= radius * radius
                             && t.getHealth() <= threshold)) {
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
