@@ -1,0 +1,28 @@
+{
+  "belladonna_spirit_staff": {
+    "summon_belladonna_spirit": 5
+  },
+  "corvid_harbinger_staff": {
+    "summon_dark_raven": 5
+  },
+  "earth_splitter": {
+    "impaling_column": 8,
+    "earthly_virtue": 5
+  },
+  "endo_hydra_staff": {
+    "summon_endo_hydra": 3
+  },
+  "murasama_blade": {
+    "quick_strike": 5,
+    "final_rend": 1
+  },
+  "phaseblade": {
+    "quick_strike": 8
+  },
+  "phaseslayer": {
+    "quick_strike": 8
+  },
+  "the_burning_sky": {
+    "burning_sky": 8
+  }
+}
