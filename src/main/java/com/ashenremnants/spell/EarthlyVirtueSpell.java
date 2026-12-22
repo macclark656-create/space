@@ -23,16 +23,19 @@ public class EarthlyVirtueSpell extends AbstractSpell {
     private static final ResourceLocation ID =
             ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthly_virtue");
     private final DefaultConfig config = new DefaultConfig()
-            .setMinRarity(SpellRarity.UNCOMMON)
+            .setMinRarity(SpellRarity.RARE)
             .setSchoolResource(SchoolRegistry.HOLY_RESOURCE)
-            .setMaxLevel(5)
-            .setCooldownSeconds(20)
+            .setMaxLevel(3)
+            .setCooldownSeconds(60)
+            .setAllowCrafting(false)
             .build();
 
     public EarthlyVirtueSpell() {
-        this.manaCostPerLevel = 4;
-        this.baseManaCost = 20;
-        this.castTime = 20;
+        this.manaCostPerLevel = 15;
+        this.baseManaCost = 75;
+        this.baseSpellPower = 4;
+        this.spellPowerPerLevel = 1;
+        this.castTime = 15;
     }
 
     @Override public CastType getCastType() { return CastType.LONG; }
@@ -45,7 +48,7 @@ public class EarthlyVirtueSpell extends AbstractSpell {
     public void onCast(Level level, int spellLevel, LivingEntity entity,
                        CastSource source, MagicData magicData) {
         if (level instanceof ServerLevel server) {
-            double radius = 1.0 + 0.2 * Math.max(1, Math.min(5, spellLevel));
+            double radius = 1.0 + 0.2 * Math.max(1, Math.min(3, spellLevel));
             for (int i = 0; i < 32; i++) {
                 double angle = 2.0 * Math.PI * i / 32.0;
                 server.sendParticles(ParticleTypes.END_ROD,
