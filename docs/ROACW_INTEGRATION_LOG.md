@@ -20,3 +20,6 @@ Append future changes, commit IDs, tests and remaining blockers here.
 - Commit 336cedf adds --assets-only to the importer, allowing legacy data packs to be withheld until migrated.
 - Commit 41a581e adds the importer to the NeoForge build workflow, using the same source JAR path as the existing armor icon extraction step. It packages original assets under their original namespace, after resource validation and before the Gradle build.
 - No workflow run was returned for commit 41a581e when checked. No successful build or in-game compatibility test has been verified. Packaging assets does not register spells, port Java behavior, or connect renderers. Legacy data remains excluded.
+
+## Validation ordering
+- Commit eb7a4ca moves original asset import before resource validation, so the validation step can inspect imported resources. No workflow run was returned for this commit at the time of checking. This does not implement unique weapon or spell behavior; those remain outstanding.
