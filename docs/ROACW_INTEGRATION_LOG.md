@@ -35,3 +35,7 @@ Append future changes, commit IDs, tests and remaining blockers here.
 ## Source weapon inventory icons
 - Commit bf7b61d adds a script linking the 11 registered weapon item models to original RoACW GUI PNGs, checking each imported texture exists. Commit 8f798d1 runs it after asset import in the build workflow.
 - This changes inventory models only; it does not implement held 3D rendering, abilities or spells. No build or in-game verification has been completed.
+
+## Initial weapon hit effects
+
+Added SourceWeaponItem and wired the 11 registered weapons to it. These are provisional vanilla status effects, not verified reproductions of RoACW attacks. Unique held models, spell casting and source-specific attack logic remain unimplemented. No successful build or in-game test has been verified.
