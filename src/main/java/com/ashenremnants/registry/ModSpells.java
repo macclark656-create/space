@@ -38,5 +38,8 @@ public final class ModSpells {
     public static final DeferredHolder<AbstractSpell, com.ashenremnants.spell.BurningMeteorSpell> BURNING_METEOR =
             SPELLS.register("burning_meteor", com.ashenremnants.spell.BurningMeteorSpell::new);
 
+    public static final DeferredHolder<AbstractSpell, com.ashenremnants.spell.ImpalingColumnSpell> IMPALING_COLUMN =
+            SPELLS.register("impaling_column", com.ashenremnants.spell.ImpalingColumnSpell::new);
+
     private ModSpells() {}
 }
