@@ -32,7 +32,6 @@ public final class DreadPulse {
     private final int duration;
     private final Set<UUID> affected = new HashSet<>();
     private float current;
-    private int ticks;
 
     private DreadPulse(ServerLevel level, LivingEntity owner, float radius, float threshold, int duration) {
         this.level = level;
@@ -63,7 +62,6 @@ public final class DreadPulse {
     private void tick() {
         float previous = current;
         current = Math.min(radius, current + 1.5f);
-        ticks++;
         for (int i = 0; i < 96; i++) {
             double angle = 2 * Math.PI * i / 96;
             level.sendParticles(ParticleRegistry.DRAGON_FIRE_PARTICLE.get(),
@@ -76,7 +74,7 @@ public final class DreadPulse {
             double distance = target.distanceToSqr(origin);
             if (target == owner || !target.isAlive() || owner.isAlliedTo(target)
                 || target.getType().is(IMMUNE) || affected.contains(target.getUUID())
-                || distance > current * current || distance <= previous * previous
+                || distance > current * current || (previous > 0 && distance <= previous * previous)
                 || target.getHealth() > threshold) continue;
             target.addEffect(new MobEffectInstance(ModEffects.DREAD, duration, 0));
             affected.add(target.getUUID());
