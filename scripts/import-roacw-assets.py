@@ -10,6 +10,7 @@ from zipfile import ZipFile
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("jar", type=Path)
 parser.add_argument("--destination", type=Path, default=Path("src/main/resources"))
+parser.add_argument("--assets-only", action="store_true", help="Exclude legacy data packs pending migration")
 args = parser.parse_args()
 root = args.destination.resolve()
 count = 0
@@ -17,6 +18,8 @@ with ZipFile(args.jar) as archive:
     for entry in archive.infolist():
         name = entry.filename
         if entry.is_dir() or not name.startswith(("assets/roacw/", "data/roacw/")):
+            continue
+        if args.assets_only and name.startswith("data/"):
             continue
         parts = PurePosixPath(name).parts
         if ".." in parts or "\\" in name:
