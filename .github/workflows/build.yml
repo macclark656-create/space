@@ -141,3 +141,10 @@ jobs:
           COMPILE: ${{ steps.compile.outcome }}
         run: |
           printf 'Dependencies: %s\nArmor assets: %s\nResource generation: %s\nCompilation: %s\n' "$DEPS" "$ARMOR" "$GENERATE" "$COMPILE" >> "$GITHUB_STEP_SUMMARY"
+          for log in dependency-fetch.log armor-extraction.log gradle-build.log; do
+            if [ -f "$log" ]; then
+              printf '\n### %s\n\n```text\n' "$log" >> "$GITHUB_STEP_SUMMARY"
+              tail -n 35 "$log" >> "$GITHUB_STEP_SUMMARY"
+              printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
