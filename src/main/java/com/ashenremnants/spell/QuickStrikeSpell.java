@@ -41,6 +41,14 @@ public class QuickStrikeSpell extends AbstractSpell {
         return getSpellPower(spellLevel, caster);
     }
 
+    /** Limit the strike to the forward arc rather than hitting behind the caster. */
+    private boolean inStrikeArc(LivingEntity caster, LivingEntity target) {
+        Vec3 toward = target.getBoundingBox().getCenter()
+                .subtract(caster.getEyePosition());
+        if (toward.lengthSqr() < 1.0e-6) return true;
+        return caster.getLookAngle().dot(toward.normalize()) >= 0.5;
+    }
+
     @Override public CastType getCastType() { return CastType.LONG; }
     @Override public DefaultConfig getDefaultConfig() { return config; }
     @Override public ResourceLocation getSpellResource() { return ID; }
@@ -56,7 +64,8 @@ public class QuickStrikeSpell extends AbstractSpell {
             for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class, area,
                     t -> t != caster && t.isAlive() && !caster.isAlliedTo(t)
                             && caster.distanceToSqr(t) < reach * reach
-                            && caster.hasLineOfSight(t))) {
+                            && caster.hasLineOfSight(t)
+                            && inStrikeArc(caster, t))) {
                 target.hurt(caster.damageSources().mobAttack(caster), getDamage(spellLevel, caster));
             }
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, center.x, center.y, center.z,
