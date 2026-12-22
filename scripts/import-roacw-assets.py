@@ -31,3 +31,11 @@ with ZipFile(args.jar) as archive:
         target.write_bytes(archive.read(entry))
         count += 1
 print(f"Imported {count} original RoACW asset files.")
+
+# The original Burning Sky model references a legacy particle texture namespace.
+# Reuse its original weapon texture rather than inventing a replacement.
+source = root / "assets/roacw/textures/item/weapon/the_burning_sky.png"
+legacy = root / "assets/remnants_of_a_cruel_world/textures/item/burning_sky.png"
+if source.is_file():
+    legacy.parent.mkdir(parents=True, exist_ok=True)
+    legacy.write_bytes(source.read_bytes())
