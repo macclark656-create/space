@@ -39,3 +39,19 @@ legacy = root / "assets/remnants_of_a_cruel_world/textures/item/burning_sky.png"
 if source.is_file():
     legacy.parent.mkdir(parents=True, exist_ok=True)
     legacy.write_bytes(source.read_bytes())
+
+
+# Minecraft's animation metadata requires integer tick durations. The source
+# contains fractional frametimes; round up to avoid overly rapid flashing.
+import json
+import math
+for meta in (root / "assets/roacw").rglob("*.png.mcmeta"):
+    try:
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        animation = data.get("animation", {})
+        duration = animation.get("frametime")
+        if isinstance(duration, float) and not duration.is_integer():
+            animation["frametime"] = math.ceil(duration)
+            meta.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    except (ValueError, TypeError):
+        raise ValueError("Invalid animation metadata: " + str(meta))
