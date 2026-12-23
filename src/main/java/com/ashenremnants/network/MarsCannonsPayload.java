@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Server-authoritative requests; no client-supplied entity IDs or targets. */
 public record MarsCannonsPayload(int action, int targetEntityId) implements CustomPacketPayload {
-    public static final int SUMMON = 0, DISMISS = 1, RAILGUN = 2, ENERGY = 3, SELECT_TARGET = 4;
+    public static final int SUMMON = 0, DISMISS = 1, RAILGUN = 2, ENERGY = 3, SELECT_TARGET = 4, SPECIAL_RAILGUN = 5;
     public static final Type<MarsCannonsPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "mars_cannons"));
     public static final StreamCodec<RegistryFriendlyByteBuf, MarsCannonsPayload> CODEC =
@@ -44,9 +44,9 @@ public record MarsCannonsPayload(int action, int targetEntityId) implements Cust
                     }
                 }
                 case DISMISS -> MarsCannonsActivation.dismiss(player, 40);
-                case RAILGUN, ENERGY -> {
+                case RAILGUN, SPECIAL_RAILGUN, ENERGY -> {
                     var entity = MarsCannonsSessions.cannon(player, payload.action() == RAILGUN);
-                    if (entity instanceof MarsCannonEntity cannon) cannon.requestAttack();
+                    if (entity instanceof MarsCannonEntity cannon) cannon.requestAttack(payload.action() == SPECIAL_RAILGUN);
                 }
                 default -> { }
             }
