@@ -106,3 +106,12 @@ This checkpoint supersedes any older table above where it conflicts with the cur
 | 10. Demonshade | No dedicated armor item class/registration found in the current Java tree; no source-JAR armor item class | NOT STARTED | Obtain/confirm approved external design and ability requirements; keep tenth in sequence. |
 
 No in-game, dedicated-server, or multiplayer test is claimed by this source inspection. A registered item, renderer class, or passing CI run is not sufficient evidence of armor completion.
+
+
+## Auric Tesla update — 2026-12-23
+
+- `ArmorAbilityHandler.auricDash`: fixed the confirmed flat-16 healing mismatch. Successful hits now measure target health plus absorption before/after the hit and award `10 + 0.20 × measured damage`.
+- Knockback is now limited to successful hits.
+- Reference basis: previously inspected RoACW 1.2.4 bytecode finding recorded in `docs/REFERENCE_JAR_WORK_LIST.md`; no fresh full JAR audit is claimed.
+- Status: PARTIAL. Build/CI, client, server, in-game, and multiplayer checks remain pending. Vanilla Arrow darts are still an approximation.
+- Commit: `e8c57b777eb6556c049767b0909cc4115e8b5a0c`.
