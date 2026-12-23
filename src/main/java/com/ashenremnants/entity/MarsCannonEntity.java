@@ -11,7 +11,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Visual-only, transient follower. No combat or collision behavior. */
-public abstract class MarsCannonEntity extends Entity {
+public abstract class MarsCannonEntity extends Entity implements software.bernie.geckolib.animatable.GeoEntity {
+    private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animationCache =
+            software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+
+    @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache() {
+        return animationCache;
+    }
+
+    @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {}
+
+    public boolean isRailgun() { return side == 1; }
     private UUID ownerId;
     private final int side;
 
