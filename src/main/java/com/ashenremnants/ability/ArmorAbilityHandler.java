@@ -11,6 +11,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.AABB;
@@ -36,6 +38,8 @@ public final class ArmorAbilityHandler {
     private static final String PLAGUE_READY = "ashenremnants_plague_ready";
     private static final String PLAGUE_UNTIL = "ashenremnants_plague_until";
     private static final String PLAGUE_GRANTED = "ashenremnants_plague_granted";
+    private static final String PLAGUE_NEXT_BEE = "ashenremnants_plague_next_bee";
+    private static final int PLAGUE_BEE_INTERVAL = 20 * 5;
 
     private static final long AURIC_REVIVE_COOLDOWN = 20L * (15 + 60 * 5); // charge duration, then five-minute exhaustion
     private static final long AURIC_DASH_COOLDOWN = 20L * 30; // compiled source: 600 ticks
@@ -199,6 +203,7 @@ public final class ArmorAbilityHandler {
         }
         data.putLong(PLAGUE_READY, now + PLAGUE_COOLDOWN);
         data.putLong(PLAGUE_UNTIL, now + PLAGUE_DURATION);
+        data.putLong(PLAGUE_NEXT_BEE, now + PLAGUE_BEE_INTERVAL);
         if (!player.getAbilities().mayfly) {
             player.getAbilities().mayfly = true;
             data.putBoolean(PLAGUE_GRANTED, true);
@@ -228,9 +233,44 @@ public final class ArmorAbilityHandler {
             player.getAbilities().mayfly = true;
             player.onUpdateAbilities();
         }
+        if (now >= data.getLong(PLAGUE_NEXT_BEE)) {
+            spawnPlagueBeeWave(player);
+            data.putLong(PLAGUE_NEXT_BEE, now + PLAGUE_BEE_INTERVAL);
+        }
         if (player.tickCount % 20 == 0) {
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     "Plaguebringer Flight: " + Math.max(0, (int) ((until - now + 19) / 20)) + "s"), true);
+        }
+    }
+
+    /**
+     * Recreates the reference jet-boost support wave cadence. The reference uses
+     * a custom PlagueBeeEntity; until that entity is independently recreated,
+     * vanilla bees provide server-side targeting/attack behavior without copying
+     * the reference mod's proprietary implementation or assets.
+     */
+    private static void spawnPlagueBeeWave(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
+                player.getBoundingBox().inflate(24.0),
+                target -> target != player && target.isAlive() && target instanceof Enemy);
+        if (targets.isEmpty()) return;
+
+        int count = 1 + player.getRandom().nextInt(3);
+        for (int i = 0; i < count; i++) {
+            LivingEntity target = targets.get(player.getRandom().nextInt(targets.size()));
+            double angle = player.getRandom().nextDouble() * Math.PI * 2.0;
+            double radius = 1.25 + player.getRandom().nextDouble() * 0.75;
+            double x = player.getX() + Math.cos(angle) * radius;
+            double y = player.getY() + 0.5 + player.getRandom().nextDouble() * 1.5;
+            double z = player.getZ() + Math.sin(angle) * radius;
+
+            Bee bee = new Bee(net.minecraft.world.entity.EntityType.BEE, level);
+            bee.setPos(x, y, z);
+            bee.setTarget(target);
+            Vec3 initial = target.getEyePosition().subtract(bee.position()).normalize().scale(0.8);
+            bee.setDeltaMovement(initial);
+            level.addFreshEntity(bee);
         }
     }
 
@@ -240,6 +280,7 @@ public final class ArmorAbilityHandler {
         player.getAbilities().mayfly = false;
         player.onUpdateAbilities();
         data.putBoolean(PLAGUE_GRANTED, false);
+        data.putLong(PLAGUE_NEXT_BEE, 0L);
     }
 
     private static void sendCooldown(ServerPlayer player, String name, long ticks) {
