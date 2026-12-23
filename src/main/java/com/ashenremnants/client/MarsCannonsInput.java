@@ -48,7 +48,14 @@ public final class MarsCannonsInput {
                 PacketDistributor.sendToServer(new MarsCannonsPayload(action, -1));
             }
         }
-        consume(ENERGY, MarsCannonsPayload.ENERGY, active);
+        while (ENERGY.consumeClick()) {
+            if (active) {
+                int targetId = mc.player.isCrouching() ? -1
+                        : mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit
+                        ? hit.getEntity().getId() : -1;
+                PacketDistributor.sendToServer(new MarsCannonsPayload(MarsCannonsPayload.ENERGY, targetId));
+            }
+        }
         while (TARGET.consumeClick()) {
             if (active) {
                 int targetId = mc.player.isCrouching() ? -1
