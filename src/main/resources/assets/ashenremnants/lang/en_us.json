@@ -1,4 +1,9 @@
 {
+  "key.categories.ashenremnants": "Ashen Remnants",
+  "key.ashenremnants.mars_summon": "Summon Mars Cannons",
+  "key.ashenremnants.mars_dismiss": "Dismiss Mars Cannons",
+  "key.ashenremnants.mars_railgun": "Mars Railgun Attack",
+  "key.ashenremnants.mars_energy": "Mars Energy Cannon Attack",
   "spell.ashenremnants.earthly_virtue": "Earthly Virtue",
   "item.ashenremnants.singularity": "Singularity",
   "itemGroup.ashenremnants": "Ashen Remnants",
