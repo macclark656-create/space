@@ -28,7 +28,9 @@ public class DarkRavenEntity extends PathfinderMob {
     private UUID ownerId;
     private float damage = 2;
     private int remaining = 12000;
-    private int windup, dash, cooldown;
+    private int windup, dash, cooldown, lostSight, unreachableTicks;
+    private UUID unreachableId;
+    private double chargeCeilingY;
     private Vec3 destination;
     private Vec3 chargeDirection = Vec3.ZERO;
     private final Set<UUID> victims = new HashSet<>();
@@ -59,6 +61,7 @@ public class DarkRavenEntity extends PathfinderMob {
     private boolean valid(LivingEntity target, LivingEntity owner) {
         return target != null && target.isAlive() && target != owner && target != this
                 && !(target instanceof DarkRavenEntity)
+                && !(unreachableTicks > 0 && target.getUUID().equals(unreachableId))
                 && !owner.isAlliedTo(target) && target.distanceToSqr(owner) < 576;
     }
     @Override public void tick() {
@@ -70,6 +73,7 @@ public class DarkRavenEntity extends PathfinderMob {
             return;
         }
         if (cooldown > 0) cooldown--;
+        if (unreachableTicks > 0) unreachableTicks--;
         LivingEntity target = getTarget();
         if (!valid(target, owner)) {
             target = owner.getLastHurtMob();
@@ -77,6 +81,7 @@ public class DarkRavenEntity extends PathfinderMob {
             if (!valid(target, owner)) target = null;
             setTarget(target);
             windup = dash = 0;
+            victims.clear(); lostSight = 0;
         }
         if (target == null) {
             phase(0);
@@ -86,19 +91,43 @@ public class DarkRavenEntity extends PathfinderMob {
             return;
         }
         getLookControl().setLookAt(target, 30, 30);
+        if (dash == 0 && !hasLineOfSight(target)) {
+            if (++lostSight >= 40) {
+                unreachableId = target.getUUID(); unreachableTicks = 100;
+                setTarget(null); windup = 0; phase(0); return;
+            }
+            getMoveControl().setWantedPosition(target.getX(), target.getY() + 1.75, target.getZ(), 0.6);
+            return;
+        }
+        lostSight = 0;
         if (dash > 0) {
             phase(2);
-            getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, 2.5);
-            if (distanceToSqr(target) < 2.25 && victims.add(target.getUUID())) {
+            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
+            Vec3 previous = position();
+            Vec3 delta = destination.subtract(previous);
+            double length = delta.length();
+            Vec3 step = length < 0.001 ? Vec3.ZERO : delta.scale(Math.min(2.5, length) / length);
+            Vec3 next = previous.add(step);
+            double ground = groundY(next);
+            if (Double.isFinite(ground)) next = new Vec3(next.x, Math.max(next.y, Math.min(chargeCeilingY, ground + 1.25)), next.z);
+            step = next.subtract(previous);
+            if (!canOccupy(next)) { finishCharge(true); return; }
+            setDeltaMovement(Vec3.ZERO);
+            move(net.minecraft.world.entity.MoverType.SELF, step);
+            if (position().distanceToSqr(next) > 0.04) { finishCharge(true); return; }
+            if (getBoundingBox().expandTowards(previous.subtract(position())).inflate(0.5)
+                    .intersects(target.getBoundingBox()) && victims.add(target.getUUID())) {
                 target.hurt(damageSources().mobAttack(this), damage);
                 playSound(net.minecraft.sounds.SoundEvents.PHANTOM_BITE, 0.6f, 1.2f);
             }
-            if (--dash == 0 || position().distanceToSqr(destination) < 1) { dash = 0; phase(0); cooldown = 20; victims.clear(); }
+            if (--dash == 0 || position().distanceToSqr(destination) < 1) finishCharge(false);
         } else if (windup > 0) {
             phase(1);
             getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0);
             if (--windup == 0) {
                 chargeDirection = target.position().subtract(position()).normalize();
+                if (chargeDirection.lengthSqr() < 0.001) chargeDirection = getLookAngle();
+                chargeCeilingY = Math.max(getY(), target.getY() + 1.75);
                 destination = target.position().add(chargeDirection.scale(5)).add(0, 1.75, 0);
                 dash = 40;
                 phase(2);
@@ -108,11 +137,11 @@ public class DarkRavenEntity extends PathfinderMob {
         } else if (cooldown == 0) {
             phase(0);
             double distance = distanceTo(target);
-            if (distance > 8 && distance < 24 && random.nextFloat() < 0.2f) {
+            if (distance > 0 && distance < 24 && random.nextFloat() < 0.2f) {
                 for (int attempt = 0; attempt < 8; attempt++) {
                     double angle = random.nextDouble() * Math.PI * 2;
                     double radius = 3 + random.nextDouble() * 3;
-                    Vec3 p = target.position().add(Math.cos(angle) * radius, 1.75, Math.sin(angle) * radius);
+                    Vec3 p = target.position().add(Math.cos(angle) * radius, random.nextDouble() * 1.5, Math.sin(angle) * radius);
                     if (level().noCollision(this, getBoundingBox().move(p.subtract(position())))) {
                         teleportTo(p.x, p.y, p.z);
                         distance = distanceTo(target);
@@ -120,8 +149,33 @@ public class DarkRavenEntity extends PathfinderMob {
                     }
                 }
             }
-            if (distance < 8) { windup = 8; phase(1); }
+            if (distance <= 10) { windup = 8; phase(1); }
             else getMoveControl().setWantedPosition(target.getX(), target.getY() + 1.75, target.getZ(), 0.35);
+        }
+    }
+    private boolean canOccupy(Vec3 p) {
+        return level().noCollision(this, getBoundingBox().move(p.subtract(position())).inflate(0.05));
+    }
+    private double groundY(Vec3 p) {
+        double bottom = Math.max(level().getMinBuildHeight(), p.y - 16);
+        var hit = level().clip(new net.minecraft.world.level.ClipContext(
+                new Vec3(p.x, Math.min(level().getMaxBuildHeight(), p.y + 2), p.z),
+                new Vec3(p.x, bottom, p.z),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
+                ? hit.getLocation().y : Double.NEGATIVE_INFINITY;
+    }
+    private void finishCharge(boolean blocked) {
+        dash = windup = 0;
+        phase(0);
+        cooldown = 15 + random.nextInt(21);
+        victims.clear();
+        setDeltaMovement(Vec3.ZERO);
+        if (blocked && getTarget() != null) {
+            unreachableId = getTarget().getUUID();
+            unreachableTicks = 100;
+            setTarget(null);
         }
     }
     @Override public boolean isAlliedTo(Entity other) {
