@@ -20,6 +20,7 @@ public class AshenRemnants {
         com.ashenremnants.registry.ModRavens.ENTITIES.register(modBus);
         modBus.addListener(com.ashenremnants.registry.ModRavens::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.ability.MarsCannonsSessions::onServerTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent event) -> com.ashenremnants.ability.MarsCannonsSessions.clear());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.PestilenceCloud::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.DreadPulse::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.BurningMeteorFlight::onServerTick);
