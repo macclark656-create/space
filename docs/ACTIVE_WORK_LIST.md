@@ -107,3 +107,12 @@ The owner clarified that the other armor sets are acceptable and that these five
 ## Development milestone roadmap
 
 The working milestone plan is maintained in [`docs/DEVELOPMENT_MILESTONES.md`](DEVELOPMENT_MILESTONES.md). It contains 17 milestones, per-set checklists, acceptance criteria, and explicit verification boundaries. The full class-by-class reference JAR audit remains incomplete until every relevant compiled class and archive entry has been inspected; do not treat the existing resource inventory as proof that the full JAR audit is finished.
+
+
+## Direct JAR audit checkpoint — 2026-12-23
+
+The archive has now been directly enumerated: 1,341 entries, including 443 class files, 379 JSON, 230 PNG, 40 OGG, and 36 mcmeta files. All 443 class-file structures were parsed and indexed. The full behavioral audit is still in progress; see `docs/REFERENCE_JAR_WORK_LIST.md` and `docs/DEVELOPMENT_MILESTONES.md`.
+
+**Most concrete immediate code defect found in the current armor source:** `ArmorAbilityHandler.auricDash` grants a fixed 16 health for each successful hit. The confirmed reference rule is 10 health plus 20% of the actual damage dealt. Fix and test this calculation before starting the custom God Killer Dart implementation. Preserve the eight-dart count and current server-authoritative activation. Do not claim the dart feature complete while it remains a vanilla Arrow approximation.
+
+After that, continue the existing owner-approved order: Earthen Paladin, Plaguebringer, Arsenal T1, Mars / Exo-Tech, then Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, and Demonshade. Catastrophe, Cataclysm, and Demonshade remain the final three. Accessories remain paused.
