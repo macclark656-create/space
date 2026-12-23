@@ -86,11 +86,21 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
     }
 
     private void follow(net.minecraft.world.entity.player.Player owner) {
-        double yaw = Math.toRadians(owner.getYRot());
+        // Anchor the pair to the player's body, not the camera/head yaw. This
+        // keeps the cannons from orbiting whenever the player looks around.
+        float bodyYaw = owner.yBodyRot;
+        double yaw = Math.toRadians(bodyYaw);
         Vec3 offset = new Vec3(-Math.cos(yaw) * side * 1.5, 1.3,
                 -Math.sin(yaw) * side * 1.5);
-        setPos(owner.position().add(offset));
-        setYRot(owner.getYRot());
+        Vec3 target = owner.position().add(offset);
+
+        // Smoothly catch up instead of snapping to a new offset every tick.
+        if (tickCount <= 1 || distanceToSqr(target) > 64.0) {
+            setPos(target);
+        } else {
+            setPos(position().lerp(target, 0.32));
+        }
+        setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), bodyYaw));
     }
 
     @Override public void tick() {
