@@ -14,5 +14,8 @@ public final class EarthenAllyEffect extends MobEffect {
         addAttributeModifier(Attributes.ARMOR,
                 ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthen_ally_armor"),
                 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        addAttributeModifier(Attributes.ARMOR_TOUGHNESS,
+                ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthen_ally_toughness"),
+                0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 }
