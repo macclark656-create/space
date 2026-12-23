@@ -222,3 +222,12 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 
 - Four armor items are registered, but inventory and equipped visuals are temporary vanilla iron placeholders. The original independent 3D model, textures, glow layer, and piece-specific icons are not done.
 - Source +125 mana and +5% spell power attributes are confirmed but not yet implemented. Repair/progression mapping is unknown. Build workflow for the latest progress commit is still running; no client/in-game test has been performed.
+
+
+## Armor ability follow-up — 2026-12-23
+
+- Auric Tesla God Killer Darts are still vanilla Arrow stand-ins. Server-side homing, delayed steering, retargeting, all-eight launch, damage, and lifetime are implemented and builds #690/#691 passed, but the custom dart entity/model, reference proximity-hit behavior, and God Slayer Inferno effect remain incomplete.
+- Plaguebringer support waves now spawn 1–3 vanilla Bee approximations every 5 seconds during the 20-second boost when hostile targets are within 24 blocks. The reference custom Plague Bee projectile/model/animation and dedicated jet booster visuals are not implemented. Bee damage/effect refinement is in commit `1c7508a1738bc1191c1a075771e51b59fedd95c6`; build #696 is pending.
+- Arsenal T1 shock protection remains blocked on identifying the exact Arsenal weapon shock effect; do not substitute broad immunity.
+- No in-game or multiplayer verification has been performed for these updates. Successful CI runs establish compile/resource packaging only.
+- Owner work order: finish Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech first; then Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. The last three must remain the final three armor sets.
