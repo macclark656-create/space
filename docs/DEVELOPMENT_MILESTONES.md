@@ -380,3 +380,27 @@ All approved scope is implemented, documented, packaged, and tested to the level
 - Keep accessories paused unless the owner explicitly resumes them.
 - Preserve the exact ten-set order above.
 - Update this document whenever milestone status changes, with a dated note and evidence.
+
+
+## 2026-12-23 direct archive inventory checkpoint
+
+The supplied JAR was opened and inventoried directly in this session. Confirmed counts: 1,341 ZIP entries; 443 class files; 379 JSON files; 230 PNG files; 40 OGG files; 36 `.mcmeta` files; and 5 other files. All 443 class-file structures parsed successfully, indexing 3,496 methods and 1,902 fields. Major resource groups include 59 geometry JSON files, 22 animation JSON files, 143 model files, 56 recipes, and the effect/entity/network/spell/armor class families. The metadata declares Forge 1.20.1 and All Rights Reserved.
+
+This updates the previous inventory counts; use these directly measured counts as the current baseline. Archive enumeration and class-structure indexing are complete. Method-by-method bytecode behavior analysis and full source-to-project mapping are still incomplete. Milestone 1 therefore remains **IN PROGRESS**, not complete. See `docs/REFERENCE_JAR_WORK_LIST.md` for the detailed inventory and coverage boundary.
+
+### Current source comparison checkpoint
+
+| Scheduled set | Current source evidence | Status and confirmed gap |
+|---|---|---|
+| Auric Tesla | `AuricTeslaArmorItem`, `AuricTeslaArmorRenderer`, `ArmorAbilityHandler`, `AuricChargeEffect`, `ModItems` | PARTIAL. Four-piece registration/renderer and chestplate revive exist. Dash currently uses vanilla Arrows rather than custom homing darts. Confirmed defect: successful dash hits add a fixed 16 health; reference rule is 10 health plus 20% of actual damage dealt per successful hit. |
+| Earthen Paladin | `EarthenPaladinArmorItem`, `EarthenPaladinArmorRenderer`, `ArmorAbilityHandler`, `EarthenProtectionEffect`, `EarthenAllyEffect` | PARTIAL. Four-piece activation and effects exist. Modifier cleanup, accurate recipient behavior, visual/presentation, progression, and runtime testing remain to be verified. |
+| Plaguebringer | `PlaguebringerArmorItem`, `PlaguebringerArmorRenderer`, `ArmorAbilityHandler`, `PlagueEffect` | APPROXIMATION. Bounded flight and timed support waves exist, but support entities are vanilla Bees rather than the source's custom Plague Bee. Directional jet control and dedicated booster/canister visuals remain. |
+| Arsenal T1 | `ArsenalT1ArmorItem`, `ArsenalT1ArmorRenderer`, `ModItems` | PARTIAL. Four armor pieces and renderer exist. Item class has no dedicated ability/tooltip implementation. Exact source self-shock target remains unidentified; no broad immunity should be added. |
+| Mars / Exo-Tech | `ExoTechArmorItem`, `ExoTechArmorRenderer`, `MarsFlightLimit`, `MarsCannonsActivation`, `MarsCannonsArmor`, `MarsRailgunEntity`, `MarsEnergyCannonEntity` | PARTIAL. Bounded flight, cannon entities, renderers, animation and glow hookup exist. User-reported tracking/placement concerns and flight/cannon lifecycle behavior still require client/server in-game validation. |
+| Fearmonger | `FearmongerArmorItem`, `FearmongerArmorRenderer`, registration/resources | LATER. Keep in scheduled position 6; verify actual passive attributes, visuals, recipes and any source ability before calling complete. |
+| Distorted Envoy | `DistortedEnvoyArmorItem`, `DistortedEnvoyArmorRenderer`, registration/resources | LATER. Keep in scheduled position 7; inspect source animation and verify actual passive attributes/visuals before completion. |
+| Catastrophe | No matching source-JAR armor item class; no current dedicated project armor item class found in the inspected Java tree | NOT STARTED. Remains owner-approved position 8; requires another approved design/ability reference. |
+| Cataclysm | No matching source-JAR armor item class; no current dedicated project armor item class found in the inspected Java tree | NOT STARTED. Remains owner-approved position 9; requires another approved design/ability reference. |
+| Demonshade | No matching source-JAR armor item class; no current dedicated project armor item class found in the inspected Java tree | NOT STARTED. Remains owner-approved position 10; requires another approved design/ability reference. |
+
+The source comparison above is a focused armor checkpoint, not a complete comparison of all 443 source classes or all mod features. The exact owner order remains unchanged. Accessories stay paused. Safe spell presentation follows the armor work.
