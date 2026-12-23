@@ -184,7 +184,9 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         if (!MarsCannonsSessions.owns(owner, this)) return;
 
         net.minecraft.world.entity.LivingEntity target = MarsCannonsSessions.selectedTarget(owner);
-        if (target == null) target = findLockTarget(owner, level, 28.0);
+        // The Unstable Cannon must honor the player's explicit lock; never silently
+        // substitute a nearby enemy. The railgun may still use aim-assisted targeting.
+        if (target == null && isRailgun()) target = findLockTarget(owner, level, 28.0);
         Vec3 muzzle = position().add(0.0, 0.15, 0.0);
         Vec3 aimPoint = target != null ? target.getBoundingBox().getCenter()
                 : owner.getEyePosition().add(owner.getLookAngle().scale(28.0));
