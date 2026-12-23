@@ -23,6 +23,16 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
                     net.minecraft.network.syncher.EntityDataSerializers.INT);
     private int animationTicks;
+    private long nextAttackTick;
+
+    /** Start the existing charge/action animation sequence on the server. */
+    public boolean requestAttack() {
+        if (!(level() instanceof ServerLevel server) || entityData.get(ANIMATION) != 1
+                || server.getGameTime() < nextAttackTick) return false;
+        nextAttackTick = server.getGameTime() + 80;
+        setAnimationState(2, 15);
+        return true;
+    }
 
     /** Server-side animation states: 0 spawn, 1 idle, 2 charge, 3 action. */
     public void setAnimationState(int state, int ticks) {
@@ -88,7 +98,10 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
                 return;
             }
             follow(owner);
-            if (animationTicks > 0 && --animationTicks == 0) setAnimationState(1, 0);
+            if (animationTicks > 0 && --animationTicks == 0) {
+                if (entityData.get(ANIMATION) == 2) setAnimationState(3, isRailgun() ? 43 : 20);
+                else setAnimationState(1, 0);
+            }
         }
     }
 
