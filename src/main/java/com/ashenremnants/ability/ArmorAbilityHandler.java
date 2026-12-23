@@ -22,7 +22,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.Comparator;
@@ -78,7 +78,7 @@ public final class ArmorAbilityHandler {
     }
 
     @SubscribeEvent
-    public static void onPlagueBeeHit(LivingHurtEvent event) {
+    public static void onPlagueBeeHit(LivingDamageEvent.Post event) {
         if (event.getSource().getEntity() instanceof Bee bee
                 && bee.getPersistentData().hasUUID("ashenremnants_plague_owner")) {
             event.getEntity().addEffect(new MobEffectInstance(ModEffects.PLAGUE, 200, 0));
