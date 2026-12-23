@@ -14,6 +14,9 @@ public final class EarthenProtectionEffect extends MobEffect {
         addAttributeModifier(Attributes.ARMOR,
                 ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthen_self_armor"),
                 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        addAttributeModifier(Attributes.ARMOR_TOUGHNESS,
+                ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthen_self_toughness"),
+                0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         addAttributeModifier(Attributes.MOVEMENT_SPEED,
                 ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "earthen_self_speed"),
                 -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
