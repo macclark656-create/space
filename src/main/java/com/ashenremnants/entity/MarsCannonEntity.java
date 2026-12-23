@@ -139,7 +139,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), aimYaw));
             setXRot(net.minecraft.util.Mth.rotLerp(0.32F, getXRot(), aimPitch));
         } else {
-            setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), bodyYaw));
+            setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), headYaw));
             setXRot(net.minecraft.util.Mth.rotLerp(0.32F, getXRot(), 0.0F));
         }
     }
