@@ -81,11 +81,16 @@ public final class MarsCannonsSessions {
 
     /** Set a manually selected target after server-side range and visibility validation. */
     public static boolean selectTarget(ServerPlayer owner, int entityId) {
-        if (entityId < 0) { SELECTED_TARGETS.remove(owner.getUUID()); return true; }
+        if (entityId < 0) {
+            SELECTED_TARGETS.remove(owner.getUUID());
+            syncTarget(owner, -1);
+            return true;
+        }
         if (!(owner.serverLevel().getEntity(entityId) instanceof LivingEntity target)
                 || target == owner || !target.isAlive() || target.isSpectator()
                 || owner.distanceToSqr(target) > 40.0 * 40.0 || !owner.hasLineOfSight(target)) return false;
         SELECTED_TARGETS.put(owner.getUUID(), target.getUUID());
+        syncTarget(owner, target.getId());
         return true;
     }
 
@@ -97,7 +102,19 @@ public final class MarsCannonsSessions {
         if (found instanceof LivingEntity target && target.isAlive() && !target.isSpectator()
                 && owner.distanceToSqr(target) <= 40.0 * 40.0 && owner.hasLineOfSight(target)) return target;
         SELECTED_TARGETS.remove(owner.getUUID());
+        syncTarget(owner, -1);
         return null;
+    }
+
+    private static void syncTarget(ServerPlayer owner, int entityId) {
+        Session session = ACTIVE.get(owner.getUUID());
+        if (session == null) return;
+        if (session.railgun() instanceof com.ashenremnants.entity.MarsCannonEntity railgun) {
+            railgun.setLockTargetEntityId(entityId);
+        }
+        if (session.energy() instanceof com.ashenremnants.entity.MarsCannonEntity energy) {
+            energy.setLockTargetEntityId(entityId);
+        }
     }
 
     public static void onServerTick(ServerTickEvent.Post event) {
