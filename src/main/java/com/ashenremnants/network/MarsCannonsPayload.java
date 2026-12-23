@@ -44,8 +44,23 @@ public record MarsCannonsPayload(int action, int targetEntityId) implements Cust
                     }
                 }
                 case DISMISS -> MarsCannonsActivation.dismiss(player, 40);
-                case RAILGUN, SPECIAL_RAILGUN, ENERGY -> {
-                    var entity = MarsCannonsSessions.cannon(player, payload.action() == RAILGUN);
+                case ENERGY -> {
+                    if (payload.targetEntityId() >= 0) {
+                        if (MarsCannonsSessions.selectTarget(player, payload.targetEntityId())) {
+                            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                                    "Unstable Cannon: target locked"), true);
+                        }
+                    } else if (player.isCrouching()) {
+                        MarsCannonsSessions.selectTarget(player, -1);
+                        player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                                "Unstable Cannon: target cleared"), true);
+                    } else {
+                        var entity = MarsCannonsSessions.cannon(player, false);
+                        if (entity instanceof MarsCannonEntity cannon) cannon.requestAttack();
+                    }
+                }
+                case RAILGUN, SPECIAL_RAILGUN -> {
+                    var entity = MarsCannonsSessions.cannon(player, true);
                     if (entity instanceof MarsCannonEntity cannon) cannon.requestAttack(payload.action() == SPECIAL_RAILGUN);
                 }
                 default -> { }
