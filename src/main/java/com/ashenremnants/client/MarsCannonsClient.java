@@ -45,7 +45,7 @@ public final class MarsCannonsClient {
             float yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
             float pitch = net.minecraft.util.Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
             super.applyRotations(entity, poseStack, ageInTicks, yaw, partialTick);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(pitch));
+            poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
         }
     }
 
