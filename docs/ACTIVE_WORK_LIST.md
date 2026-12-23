@@ -123,3 +123,12 @@ After that, continue the existing owner-approved order: Earthen Paladin, Plagueb
 Targeted reference bytecode now independently confirms the Auric dash heal formula (10 health + 20% of actual damage), God Killer Dart homing/lifetime constants, Earthen pulse modifiers/timing, and Plaguebringer bee wave constants. It also confirms the source uses custom Plague Bee and a dedicated directional jetpack controller. The reference Plaguebringer packet contains a "30s Flight" text string, but its active duration constant is 400 ticks (20 seconds); use the compiled value and keep the discrepancy documented.
 
 This strengthens the existing next-task priority: correct the current fixed 16-health Auric heal, then replace vanilla Arrow darts with the independently authored custom entity. Do not treat the bytecode review as a complete JAR audit; the remaining class families are still open.
+
+
+## Auric Tesla correction — 2026-12-23
+
+- [x] Correct the fixed 16-health-per-hit Auric Dash healing mismatch. Each successful hit now awards 10 health plus 20% of measured damage removed from the target's health and absorption.
+- [ ] Build and test the correction; specifically verify armor/absorption and multiple-target behavior in game.
+- [ ] Replace the vanilla Arrow stand-ins with an independently authored custom homing dart, following the documented reference constants and behavior.
+
+Implementation commit: `e8c57b777eb6556c049767b0909cc4115e8b5a0c`. Change note: `docs/change-notes/2026-12-23-auric-dash-healing-fix.md`. The next task remains the custom Auric dart; do not start another armor set before completing the first five in order.
