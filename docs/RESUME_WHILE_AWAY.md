@@ -238,3 +238,12 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 - Registered `arsenal_t1_visor`, `arsenal_t1_cloak`, `arsenal_t1_pants`, and `arsenal_t1_boots`. Source protection, durability multiplier, enchantment override, and non-damageable behavior were confirmed from the uploaded JAR.
 - All visuals are temporary vanilla iron placeholders. Independently author the recognizable hooded poncho/shoulder silhouette, texture/glow art, and four inventory icons. Add the source-confirmed +125 mana and +5% spell power attributes, verify material sound/repair behavior, and create a progression recipe only after its source ingredients are confirmed.
 - CI run `50880823771` for the progress documentation commit was in progress when checked. No build pass or in-game rendering test is claimed.
+
+
+## Armor ability continuation — 2026-12-23
+
+- Plaguebringer now has a 5-second bee-wave schedule during its 20-second flight boost. The current independent implementation uses 1–3 vanilla Bee entities when hostile targets are within 24 blocks; bees are configured for 3 attack damage and apply the existing Plague effect for 200 ticks on hit. This is a gameplay approximation, not the reference custom Plague Bee projectile. Custom bee visuals/animation and jet booster visuals remain outstanding. Wave scheduling build #689 passed; bee hit-effect refinement commit `1c7508a1738bc1191c1a075771e51b59fedd95c6` is pending build #696.
+- Auric Tesla's eight God Killer Dart arrow stand-ins now have server-side homing: 6-tick delay, up to 14 degrees of steering per tick, target reacquisition every 5 ticks, a search radius growing from 10 to 40 blocks, 100-tick no-target expiry, and 200-tick lifetime. All eight launch even when no target is initially present. Builds #690 and #691 passed. Custom dart entity/model, reference proximity hit, and God Slayer Inferno are still outstanding.
+- Plague flight cleanup now clears its bee-wave timer without revoking flight it did not grant. Build #695 passed.
+- Current active code commits: `37388b0`, `c4dc515`, `b6b0c1d`, `b6d3004`, and `1c7508a`. Progress, source audit, known issues, and Issue #3 record the current state and owner work order.
+- No in-game or multiplayer testing has been performed. CI compilation and packaging must not be reported as gameplay verification.
