@@ -404,3 +404,10 @@ This updates the previous inventory counts; use these directly measured counts a
 | Demonshade | No matching source-JAR armor item class; no current dedicated project armor item class found in the inspected Java tree | NOT STARTED. Remains owner-approved position 10; requires another approved design/ability reference. |
 
 The source comparison above is a focused armor checkpoint, not a complete comparison of all 443 source classes or all mod features. The exact owner order remains unchanged. Accessories stay paused. Safe spell presentation follows the armor work.
+
+
+### Targeted bytecode evidence added — 2026-12-23
+
+Targeted bytecode inspection now covers the Auric revive/dash packet, Earthen pulse packet, Plaguebringer boost packet and jetpack controller, Mars flight handler, God Killer Dart, Plague Bee, railgun cannon, Arsenal T1 armor item, Fearmonger armor item, Distorted Envoy armor item, and main server events. Confirmed values and class names are recorded in `docs/REFERENCE_JAR_WORK_LIST.md`.
+
+A source/reference discrepancy is now explicitly recorded: the Plaguebringer packet's text string says "30s Flight", but the compiled active-duration constant is 400 ticks (20 seconds). The compiled constant remains the behavior baseline. Targeted bytecode review does not finish Milestone 1; remaining class families still require behavior inspection.
