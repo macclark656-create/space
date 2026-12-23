@@ -99,9 +99,39 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             }
             follow(owner);
             if (animationTicks > 0 && --animationTicks == 0) {
-                if (entityData.get(ANIMATION) == 2) setAnimationState(3, isRailgun() ? 43 : 20);
+                if (entityData.get(ANIMATION) == 2) {
+                    setAnimationState(3, isRailgun() ? 43 : 20);
+                    performGameAttack(owner, level);
+                }
                 else setAnimationState(1, 0);
             }
+        }
+    }
+
+    /** Prototype Minecraft-only attack effects; tune against the source encounter later. */
+    private void performGameAttack(ServerPlayer owner, ServerLevel level) {
+        if (!MarsCannonsSessions.owns(owner, this)) return;
+        if (isRailgun()) {
+            var targets = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                    getBoundingBox().inflate(2.5), target -> target != owner && target.isAlive()
+                            && owner.hasLineOfSight(target));
+            for (var target : targets) {
+                target.hurt(level.damageSources().playerAttack(owner), 6.0F);
+            }
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK,
+                    getX(), getY(), getZ(), 1, 0, 0, 0, 0);
+        } else {
+            var start = owner.getEyePosition();
+            var end = owner.pick(24.0, 1.0F, false).getLocation();
+            var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(
+                    owner, start, end, owner.getBoundingBox().expandTowards(end.subtract(start)).inflate(1.0),
+                    target -> target instanceof net.minecraft.world.entity.LivingEntity && target.isAlive(),
+                    start.distanceToSqr(end));
+            if (hit != null) {
+                hit.getEntity().hurt(level.damageSources().playerAttack(owner), 8.0F);
+            }
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                    getX(), getY(), getZ(), 8, 0.15, 0.15, 0.15, 0.03);
         }
     }
 
