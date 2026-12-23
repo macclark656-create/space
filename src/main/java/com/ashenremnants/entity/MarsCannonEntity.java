@@ -25,6 +25,9 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> OWNER_ENTITY_ID =
             net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
                     net.minecraft.network.syncher.EntityDataSerializers.INT);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> LOCK_TARGET_ENTITY_ID =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
     private int animationTicks;
     private long nextAttackTick;
     private boolean specialSpinAttack;
@@ -72,6 +75,11 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         }));
     }
 
+    /** Update the server-authoritative target that both cannons track. */
+    public void setLockTargetEntityId(int entityId) {
+        if (!level().isClientSide) entityData.set(LOCK_TARGET_ENTITY_ID, entityId);
+    }
+
     public boolean isRailgun() { return side == 1; }
     private UUID ownerId;
     private final int side;
@@ -86,6 +94,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
     public void initialize(ServerPlayer owner) {
         ownerId = owner.getUUID();
         entityData.set(OWNER_ENTITY_ID, owner.getId());
+        entityData.set(LOCK_TARGET_ENTITY_ID, -1);
         setAnimationState(0, 40);
         follow(owner);
     }
@@ -110,7 +119,26 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         } else {
             setPos(position().lerp(target, 0.32));
         }
-        setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), bodyYaw));
+        // Keep the cannon bodies anchored to the player's torso, but aim their
+        // barrels toward the selected target. The target entity ID is synchronized
+        // so every tracking client sees the same aiming direction.
+        Vec3 aim = owner.getLookAngle();
+        int targetId = entityData.get(LOCK_TARGET_ENTITY_ID);
+        Entity targetEntity = targetId < 0 ? null : level().getEntity(targetId);
+        if (targetEntity instanceof net.minecraft.world.entity.LivingEntity living
+                && living.isAlive()) {
+            aim = living.getBoundingBox().getCenter().subtract(position()).normalize();
+        }
+        if (aim.lengthSqr() > 1.0E-6) {
+            float aimYaw = (float) (Math.toDegrees(Math.atan2(-aim.x, aim.z)));
+            float aimPitch = (float) (-Math.toDegrees(Math.asin(
+                    net.minecraft.util.Mth.clamp(aim.y / aim.length(), -1.0, 1.0))));
+            setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), aimYaw));
+            setXRot(net.minecraft.util.Mth.rotLerp(0.32F, getXRot(), aimPitch));
+        } else {
+            setYRot(net.minecraft.util.Mth.rotLerp(0.32F, getYRot(), bodyYaw));
+            setXRot(net.minecraft.util.Mth.rotLerp(0.32F, getXRot(), 0.0F));
+        }
     }
 
     @Override public void tick() {
@@ -285,6 +313,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
         builder.define(ANIMATION, 0);
         builder.define(OWNER_ENTITY_ID, -1);
+        builder.define(LOCK_TARGET_ENTITY_ID, -1);
     }
     @Override protected void readAdditionalSaveData(CompoundTag tag) { discard(); }
     @Override protected void addAdditionalSaveData(CompoundTag tag) {}
