@@ -149,7 +149,7 @@ public final class ArmorAbilityHandler {
             Arrow dart = new Arrow(net.minecraft.world.entity.EntityType.ARROW, level);
             dart.setOwner(player);
             dart.setPos(center.add(offset));
-            dart.setBaseDamage(6.0);
+            dart.setBaseDamage(8.0);
             Vec3 aim = target.getEyePosition().subtract(dart.position()).normalize();
             dart.shoot(aim.x, aim.y, aim.z, 1.4F, 0.0F);
             level.addFreshEntity(dart);
