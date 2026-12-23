@@ -14,7 +14,7 @@ Reference: owner-supplied `roacw-1.2.4.jar` (local inspection only; the JAR decl
 - Revive sets health to 10.0 (5 hearts) and applies Auric Charge for 300 ticks (15 seconds).
 - On Auric Charge removal, the reference adds Auric Exhaustion for 6,000 ticks (5 minutes). Therefore total time from revive until the revive can trigger again is approximately 5 minutes 15 seconds.
 - `net.kamaarion.roacw.effects.AuricChargeEffect` constants: +50% armor, +50% armor toughness, +25% movement speed, +20% spell resistance, +5 attack damage, +10% spell power per amplifier level; heals 2 health every 40 ticks at amplifier 0.
-- `net.kamaarion.roacw.network.armorset_abilities.PacketAuricTeslaDashC2S`: requires all four Auric Tesla pieces; 8 God Killer Darts; 24-block dart target search; dash velocity magnitude 4.0; 30 damage in the forward hit area; 1.2 knockback; 20% damage returned plus 10 health per successful hit; compiled cooldown 600 ticks (30 seconds). Tooltip says 1 minute, so compiled code is the selected behavior.
+- `net.kamaarion.roacw.network.armorset_abilities.PacketAuricTeslaDashC2S`: requires all four Auric Tesla pieces; 8 God Killer Darts; 24-block dart target search; God Killer Dart damage 8.0, launch speed 1.4, 14-degree-per-tick homing turn, 6-tick homing delay, and 200-tick lifetime; dash velocity magnitude 4.0; 30 damage in the forward hit area; 1.2 knockback; 20% damage returned plus 10 health per successful hit; compiled cooldown 600 ticks (30 seconds). Tooltip says 1 minute, so compiled code is the selected behavior.
 - Ashen Remnants currently approximates the eight God Killer Darts with eight server-spawned arrows. The reference dart's custom model/homing behavior is not yet reproduced.
 
 ### Earthen Paladin
