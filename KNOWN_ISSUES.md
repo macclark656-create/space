@@ -231,3 +231,14 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 - Arsenal T1 shock protection remains blocked on identifying the exact Arsenal weapon shock effect; do not substitute broad immunity.
 - No in-game or multiplayer verification has been performed for these updates. Successful CI runs establish compile/resource packaging only.
 - Owner work order: finish Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech first; then Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. The last three must remain the final three armor sets.
+
+
+## 2026-12-23 reference audit findings
+
+- **Audit coverage:** archive inventory is complete (1,341 entries; 443 class files parsed), but method-by-method bytecode inspection and full feature comparison remain incomplete.
+- **Auric Tesla dash healing:** current `ArmorAbilityHandler.auricDash` awards fixed 16 health per successful target hit. The reference rule is 10 health plus 20% of actual damage dealt. This is a confirmed implementation mismatch.
+- **Auric Tesla darts:** current implementation uses vanilla Arrow entities; custom homing, retargeting, proximity-hit behavior, lifetime, and dedicated visuals remain incomplete.
+- **Plaguebringer support waves:** current implementation uses vanilla Bee entities instead of an original custom Plague Bee entity; dedicated booster/canister visuals and directional jet control remain incomplete.
+- **Arsenal T1 self-shock protection:** exact source shock effect/handler remains unidentified. Do not add broad immunity.
+- **Mars / Exo-Tech:** bounded flight and cannon code exist, but look tracking, placement, lock-on, lifecycle behavior, and equipped visual quality need in-game validation.
+- No in-game or multiplayer test is claimed by the archive/source audit.
