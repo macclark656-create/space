@@ -120,30 +120,78 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         }
     }
 
-    /** Prototype Minecraft-only attack effects; tune against the source encounter later. */
+    /** Server-authoritative attacks with visible beam, muzzle, and impact particles. */
     private void performGameAttack(ServerPlayer owner, ServerLevel level) {
         if (!MarsCannonsSessions.owns(owner, this)) return;
+
+        net.minecraft.world.entity.LivingEntity target = findLockTarget(owner, level, 28.0);
+        Vec3 muzzle = position().add(0.0, 0.15, 0.0);
+        Vec3 aimPoint = target != null ? target.getBoundingBox().getCenter()
+                : owner.getEyePosition().add(owner.getLookAngle().scale(28.0));
+
         if (isRailgun()) {
-            var targets = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                    getBoundingBox().inflate(2.5), target -> target != owner && target.isAlive()
-                            && owner.hasLineOfSight(target));
-            for (var target : targets) {
-                target.hurt(level.damageSources().playerAttack(owner), 6.0F);
+            // Bright, fast rail shot: muzzle flash, a tight electric trail, and impact burst.
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLASH,
+                    muzzle.x, muzzle.y, muzzle.z, 1, 0, 0, 0, 0);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 3);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.END_ROD, 1);
+            if (target != null && target.hurt(level.damageSources().playerAttack(owner), 12.0F)) {
+                Vec3 impact = target.getBoundingBox().getCenter();
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,
+                        impact.x, impact.y, impact.z, 18, 0.35, 0.35, 0.35, 0.18);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                        impact.x, impact.y, impact.z, 24, 0.4, 0.4, 0.4, 0.12);
             }
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK,
-                    getX(), getY(), getZ(), 1, 0, 0, 0, 0);
         } else {
-            var start = owner.getEyePosition();
-            var end = owner.pick(24.0, 1.0F, false).getLocation();
-            var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(
-                    owner, start, end, owner.getBoundingBox().expandTowards(end.subtract(start)).inflate(1.0),
-                    target -> target instanceof net.minecraft.world.entity.LivingEntity && target.isAlive(),
-                    start.distanceToSqr(end));
-            if (hit != null) {
-                hit.getEntity().hurt(level.damageSources().playerAttack(owner), 8.0F);
+            // Unstable cannon acquires the closest visible target near the owner's aim,
+            // then draws a sustained-looking energy beam and damages that locked target.
+            level.sendParticles(net.minecraft.core.particles.FLASH,
+                    muzzle.x, muzzle.y, muzzle.z, 1, 0, 0, 0, 0);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.END_ROD, 2);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.PORTAL, 3);
+            if (target != null && target.hurt(level.damageSources().playerAttack(owner), 8.0F)) {
+                Vec3 impact = target.getBoundingBox().getCenter();
+                level.sendParticles(net.minecraft.core.particles.POOF,
+                        impact.x, impact.y, impact.z, 10, 0.3, 0.3, 0.3, 0.06);
+                level.sendParticles(net.minecraft.core.particles.END_ROD,
+                        impact.x, impact.y, impact.z, 16, 0.25, 0.25, 0.25, 0.08);
             }
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
-                    getX(), getY(), getZ(), 8, 0.15, 0.15, 0.15, 0.03);
+        }
+    }
+
+    /** Select a visible living target close to the player's crosshair, with a small lock-on cone. */
+    private net.minecraft.world.entity.LivingEntity findLockTarget(ServerPlayer owner, ServerLevel level,
+                                                                     double range) {
+        Vec3 eye = owner.getEyePosition();
+        Vec3 look = owner.getLookAngle().normalize();
+        double minDot = Math.cos(Math.toRadians(13.0));
+        return level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                        owner.getBoundingBox().inflate(range),
+                        candidate -> candidate != owner && candidate.isAlive() && !candidate.isSpectator()
+                                && owner.hasLineOfSight(candidate))
+                .stream()
+                .filter(candidate -> {
+                    Vec3 direction = candidate.getBoundingBox().getCenter().subtract(eye);
+                    return direction.lengthSqr() <= range * range
+                            && direction.normalize().dot(look) >= minDot;
+                })
+                .min(java.util.Comparator.comparingDouble(candidate -> {
+                    Vec3 direction = candidate.getBoundingBox().getCenter().subtract(eye).normalize();
+                    // Favor targets nearest the crosshair, then nearer targets.
+                    return (1.0 - direction.dot(look)) * 20.0
+                            + eye.distanceTo(candidate.getBoundingBox().getCenter()) * 0.01;
+                })).orElse(null);
+    }
+
+    /** Draw a particle beam without creating a client-only projectile entity. */
+    private static void sendBeam(ServerLevel level, Vec3 from, Vec3 to,
+                                 net.minecraft.core.particles.SimpleParticleType particle, int density) {
+        Vec3 delta = to.subtract(from);
+        int steps = Math.max(1, (int) Math.ceil(delta.length() * 2.0));
+        for (int i = 0; i <= steps; i++) {
+            Vec3 point = from.add(delta.scale((double) i / steps));
+            level.sendParticles(particle, point.x, point.y, point.z,
+                    density, 0.025, 0.025, 0.025, 0.015);
         }
     }
 
