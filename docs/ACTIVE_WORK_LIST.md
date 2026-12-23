@@ -94,4 +94,4 @@ Runtime item/material/renderer integration is now committed. The current set is 
 
 ## Owner-confirmed armor order — 2026-12-23
 
-The owner clarified that the other armor sets are acceptable and that these five must be saved until the very end. Complete the current active group first: Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech. Then finish Fearmonger, Distored Envoy, Catastrophe, Cataclysm, and Demonshade in that exact order. Catastrophe, Cataclysm, and Demonshade are the final three. This changes implementation scheduling only; it does not remove or rename any of the ten approved armor sets.
+The owner clarified that the other armor sets are acceptable and that these five must be saved until the very end. Complete the current active group first: Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech. Then finish Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, and Demonshade in that exact order. Catastrophe, Cataclysm, and Demonshade are the final three. This changes implementation scheduling only; it does not remove or rename any of the ten approved armor sets.
