@@ -122,6 +122,11 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             follow(owner);
             // During the unstable cannon's charge, show a small marker on its
             // current lock target. The target is reacquired at fire time as well.
+            // The railgun's compressed spin-swipe is a complete 360-degree sweep.
+            // Emit particles throughout the animation instead of one burst after it ends.
+            if (isRailgun() && entityData.get(ANIMATION) == 3 && animationTicks > 0) {
+                spawnRailgunSpinEffect(level, 43 - animationTicks);
+            }
             if (!isRailgun() && entityData.get(ANIMATION) == 2 && animationTicks % 2 == 0) {
                 var locked = MarsCannonsSessions.selectedTarget(owner);
                 if (locked == null) locked = findLockTarget(owner, level, 28.0);
@@ -139,6 +144,31 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
                 else setAnimationState(1, 0);
             }
         }
+    }
+
+    /** Render a continuous full-circle energy slash synchronized to the spin animation. */
+    private void spawnRailgunSpinEffect(ServerLevel level, int elapsedTicks) {
+        double progress = (double) elapsedTicks / 43.0;
+        double angle = progress * Math.PI * 2.0;
+        Vec3 center = position().add(0.0, 0.65, 0.0);
+        double radius = 2.25;
+        // Draw a short, bright arc around the complete rotation to make the swing readable.
+        for (int i = -3; i <= 3; i++) {
+            double a = angle + i * 0.105;
+            double x = center.x + Math.cos(a) * radius;
+            double z = center.z + Math.sin(a) * radius;
+            double y = center.y + Math.sin(a * 2.0) * 0.28;
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                    x, y, z, 2, 0.035, 0.045, 0.035, 0.01);
+            if (i % 2 == 0) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,
+                        x, y, z, 1, 0.02, 0.02, 0.02, 0.015);
+            }
+        }
+        // A moving inner streak ties the effect to the cannon barrel.
+        Vec3 streak = center.add(Math.cos(angle) * 1.25, 0.12, Math.sin(angle) * 1.25);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                streak.x, streak.y, streak.z, 2, 0.04, 0.04, 0.04, 0.015);
     }
 
     /** Server-authoritative attacks with visible beam, muzzle, and impact particles. */
