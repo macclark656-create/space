@@ -96,5 +96,11 @@
   "item.ashenremnants.the_hive": "The Hive",
   "item.ashenremnants.belladonna_spirit_staff": "Belladonna Spirit Staff",
   "item.ashenremnants.burst_sheath": "Burst Sheath",
-  "item.ashenremnants.endo_hydra_staff": "Endo-Hydra Staff"
+  "item.ashenremnants.endo_hydra_staff": "Endo-Hydra Staff",
+  "key.ashenremnants.auric_dash": "Auric Tesla Dash",
+  "key.ashenremnants.earthen_pulse": "Earthen Paladin Protection",
+  "key.ashenremnants.plague_boost": "Plaguebringer Jet Boost",
+  "effect.ashenremnants.auric_charge": "Auric Charge",
+  "effect.ashenremnants.earthen_protection": "Earthen Protection",
+  "effect.ashenremnants.earthen_ally": "Earthen Protection (Ally)"
 }
