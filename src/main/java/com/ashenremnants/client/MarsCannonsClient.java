@@ -1,5 +1,7 @@
 package com.ashenremnants.client;
 
+import com.ashenremnants.AshenRemnants;
+
 import com.ashenremnants.entity.MarsCannonEntity;
 import com.ashenremnants.registry.ModMarsCannons;
 import net.minecraft.resources.ResourceLocation;
