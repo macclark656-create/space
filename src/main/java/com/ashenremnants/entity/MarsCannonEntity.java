@@ -95,8 +95,13 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         // keeps the cannons from orbiting whenever the player looks around.
         float bodyYaw = owner.yBodyRot;
         double yaw = Math.toRadians(bodyYaw);
-        Vec3 offset = new Vec3(-Math.cos(yaw) * side * 1.5, 1.3,
-                -Math.sin(yaw) * side * 1.5);
+        // Keep the cannons behind the shoulder line and farther out to the sides.
+        // This prevents the large models from crossing the player's camera view
+        // when the player turns or looks sideways in third person.
+        Vec3 right = new Vec3(Math.cos(yaw), 0.0, Math.sin(yaw));
+        Vec3 forward = new Vec3(-Math.sin(yaw), 0.0, Math.cos(yaw));
+        Vec3 offset = right.scale(side * 1.85).subtract(forward.scale(1.15))
+                .add(0.0, 0.85, 0.0);
         Vec3 target = owner.position().add(offset);
 
         // Smoothly catch up instead of snapping to a new offset every tick.
@@ -132,13 +137,30 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             if (isRailgun() && specialSpinAttack && entityData.get(ANIMATION) == 3 && animationTicks > 0) {
                 spawnRailgunSpinEffect(level, 43 - animationTicks);
             }
-            if (!isRailgun() && entityData.get(ANIMATION) == 2 && animationTicks % 2 == 0) {
+            if (!isRailgun() && level.getGameTime() % 3L == 0L) {
+                // Persistent lock indicator: visible immediately after selecting a target,
+                // not just during the cannon's charge animation.
                 var locked = MarsCannonsSessions.selectedTarget(owner);
-                if (locked == null) locked = findLockTarget(owner, level, 28.0);
                 if (locked != null) {
                     Vec3 mark = locked.getBoundingBox().getCenter();
-                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
-                            mark.x, mark.y + 0.35, mark.z, 1, 0.04, 0.04, 0.04, 0.01);
+                    double radius = Math.max(0.45, locked.getBbWidth() * 0.8);
+                    for (int i = 0; i < 8; i++) {
+                        double angle = (Math.PI * 2.0 * i) / 8.0 + level.getGameTime() * 0.08;
+                        level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                                mark.x + Math.cos(angle) * radius, mark.y + 0.25,
+                                mark.z + Math.sin(angle) * radius, 1, 0.01, 0.025, 0.01, 0.0);
+                    }
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                            mark.x, mark.y + locked.getBbHeight() * 0.65, mark.z,
+                            2, 0.08, 0.08, 0.08, 0.01);
+                }
+            }
+            if (!isRailgun() && entityData.get(ANIMATION) == 2 && animationTicks % 2 == 0) {
+                var chargingTarget = MarsCannonsSessions.selectedTarget(owner);
+                if (chargingTarget != null) {
+                    Vec3 mark = chargingTarget.getBoundingBox().getCenter();
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,
+                            mark.x, mark.y, mark.z, 3, 0.12, 0.12, 0.12, 0.02);
                 }
             }
             if (animationTicks > 0 && --animationTicks == 0) {
@@ -209,8 +231,11 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             // then draws a sustained-looking energy beam and damages that locked target.
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLASH,
                     muzzle.x, muzzle.y, muzzle.z, 1, 0, 0, 0, 0);
-            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.END_ROD, 2);
-            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.PORTAL, 3);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.END_ROD, 3);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.PORTAL, 5);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 2);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,
+                    muzzle.x, muzzle.y, muzzle.z, 12, 0.16, 0.16, 0.16, 0.025);
             if (target != null && target.hurt(level.damageSources().playerAttack(owner), 8.0F)) {
                 Vec3 impact = target.getBoundingBox().getCenter();
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,
