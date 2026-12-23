@@ -1,6 +1,5 @@
 package com.ashenremnants.client;
 
-import com.ashenremnants.AshenRemnants;
 import com.ashenremnants.entity.MarsCannonEntity;
 import com.ashenremnants.registry.ModMarsCannons;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +30,7 @@ public final class MarsCannonsClient {
 
     private static final class CannonModel extends GeoModel<MarsCannonEntity> {
         private static ResourceLocation asset(String path) {
-            return ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, path);
+            return ResourceLocation.fromNamespaceAndPath("roacw", path);
         }
 
         private static String name(MarsCannonEntity entity) {
