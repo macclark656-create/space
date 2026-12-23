@@ -14,21 +14,29 @@ The active focus is armor, then safe spell presentation and animation work. Keep
 
 ### 1. Armor — highest priority
 
-- [x] Inspect the current repository armor code, assets, renderers, geometry, textures, and animation resources.
-- [x] Inspect the uploaded `roacw-1.2.4.jar` armor resource inventory and record source names without inventing mappings to Ashen Remnants set names.
-- [ ] Finish and validate Exo-Tech's equipped model, texture, animation, glow, and four-piece presentation. The renderer and authored idle animation are connected, but in-game rendering is not verified.
-- [x] Stage the existing independently authored Auric Tesla Blockbench geometry and 128×128 texture under the runtime resource tree without changing geometry, pivots, or UVs.
-- [x] Adapt Auric Tesla's independent 13-bone geometry to the GeckoLib `biped*` root and `armor*` child convention while preserving all cube geometry and UVs. Added runtime renderer, material, four registered armor items, creative-tab entries, item models, and localization.
-- [ ] Complete Auric Tesla's visual detail pass: current 13-bone/19-cube geometry is a compact draft and its 128×128 texture is a flat swatch/motif atlas, not finished armor texturing. Use an approved reference; confirm caped versus capeless presentation; do not call visuals complete yet.
-- [ ] Add approved survival progression/recipes and a repair ingredient only after confirming project dependencies; source recipes rely on Cataclysm items and a source-specific tag. Original inventory icons, glow treatment, animation, and client rendering remain to be validated; vanilla golden-armor icons are temporary placeholders. The source JAR's empty idle animation must not be presented as visible motion.
-- [ ] Implement Demonshade armor from the owner's supplied reference. Preserve its recognizable flame-like headpiece; avoid generic replacement shapes. Author original geometry, textures, renderer, registrations, and progression.
-- [ ] Implement Catastrophe and Cataclysm after confirming their approved requirements and source mappings.
-- [x] Check Ashen Plate and Voidweave against the uploaded JAR; neither exists in the source archive, so both are removed from the active armor lineup. Do not add them unless the owner separately requests original non-JAR armor concepts.
-- [x] Remove Ashen Plate and Voidweave from active scope: direct JAR inspection found no matching source resources. They can return only with explicit approval as original non-JAR concepts.
-- [ ] Keep detailed Minecraft-style 3D modeling, distinct silhouettes, and the established in-game visual direction.
-- [ ] Validate resource loading, build, client rendering, armor alignment, animation, and emissive/glow appearance separately. Do not claim in-game completion without in-game verification.
+Follow the owner-approved ten-set sequence exactly. The detailed JAR findings, current gaps, and per-set checklists are now in `docs/REFERENCE_JAR_WORK_LIST.md`.
 
-See `docs/ARMOR_COMPLETION_AUDIT.md` for the current repository/source inventory and exact gaps.
+1. Auric Tesla
+2. Earthen Paladin
+3. Plaguebringer
+4. Arsenal T1
+5. Mars / Exo-Tech
+6. Fearmonger
+7. Distorted Envoy
+8. Catastrophe
+9. Cataclysm
+10. Demonshade
+
+Finish sets 1–5 before starting set 6. The final five must be done in the order shown. Catastrophe, Cataclysm, and Demonshade are the final three; do not start them early.
+
+Immediate priorities from the reference audit:
+- Auric Tesla: replace the vanilla Arrow stand-in with an independently authored custom homing dart; correct per-hit healing; finish model/texture/icons and survival progression.
+- Earthen Paladin: verify exact temporary modifiers, nearby-player recipient behavior, cleanup, pulse visuals, and progression.
+- Plaguebringer: replace vanilla Bee stand-ins with an original custom Plague Bee entity; finish directional jet control and booster/canister visuals; validate cleanup and flight state.
+- Arsenal T1: inspect for an exact self-shock source. Do not add broad immunity; if the source remains unidentified, document the protection as blocked.
+- Mars / Exo-Tech: validate 60/60-second flight, cannon 360-degree look tracking, non-obstructive placement, manual lock-on, both cannon behaviors, and lifecycle cleanup.
+
+Reference JAR is All Rights Reserved. Inspect behavior and visual direction, but author original project assets/code. Do not invent abilities for sets without evidence. CI success is not in-game verification.
 
 ### 2. Spell visuals and animations — second priority
 
