@@ -110,6 +110,16 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
                 return;
             }
             follow(owner);
+            // During the unstable cannon's charge, show a small marker on its
+            // current lock target. The target is reacquired at fire time as well.
+            if (!isRailgun() && entityData.get(ANIMATION) == 2 && animationTicks % 2 == 0) {
+                var locked = findLockTarget(owner, level, 28.0);
+                if (locked != null) {
+                    Vec3 mark = locked.getBoundingBox().getCenter();
+                    level.sendParticles(net.minecraft.core.particles.END_ROD,
+                            mark.x, mark.y + 0.35, mark.z, 1, 0.04, 0.04, 0.04, 0.01);
+                }
+            }
             if (animationTicks > 0 && --animationTicks == 0) {
                 if (entityData.get(ANIMATION) == 2) {
                     setAnimationState(3, isRailgun() ? 43 : 20);
