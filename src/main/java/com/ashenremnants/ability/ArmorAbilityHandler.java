@@ -310,11 +310,12 @@ public final class ArmorAbilityHandler {
     }
 
     private static void revokePlagueFlight(ServerPlayer player, CompoundTag data) {
-        if (!data.getBoolean(PLAGUE_GRANTED)) return;
-        player.getAbilities().flying = false;
-        player.getAbilities().mayfly = false;
-        player.onUpdateAbilities();
-        data.putBoolean(PLAGUE_GRANTED, false);
+        if (data.getBoolean(PLAGUE_GRANTED)) {
+            player.getAbilities().flying = false;
+            player.getAbilities().mayfly = false;
+            player.onUpdateAbilities();
+            data.putBoolean(PLAGUE_GRANTED, false);
+        }
         data.putLong(PLAGUE_NEXT_BEE, 0L);
     }
 
