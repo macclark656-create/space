@@ -411,3 +411,10 @@ The source comparison above is a focused armor checkpoint, not a complete compar
 Targeted bytecode inspection now covers the Auric revive/dash packet, Earthen pulse packet, Plaguebringer boost packet and jetpack controller, Mars flight handler, God Killer Dart, Plague Bee, railgun cannon, Arsenal T1 armor item, Fearmonger armor item, Distorted Envoy armor item, and main server events. Confirmed values and class names are recorded in `docs/REFERENCE_JAR_WORK_LIST.md`.
 
 A source/reference discrepancy is now explicitly recorded: the Plaguebringer packet's text string says "30s Flight", but the compiled active-duration constant is 400 ticks (20 seconds). The compiled constant remains the behavior baseline. Targeted bytecode review does not finish Milestone 1; remaining class families still require behavior inspection.
+
+
+### Auric Tesla implementation checkpoint — 2026-12-23
+
+Milestone 5 advanced: the confirmed fixed-healing mismatch in `ArmorAbilityHandler.auricDash` was corrected. Successful hits now award 10 health plus 20% of measured damage removed from target health and absorption; failed hits no longer receive knockback. The existing dash, cooldown, and eight-arrow launch remain unchanged. Code commit: `e8c57b777eb6556c049767b0909cc4115e8b5a0c`.
+
+**Status remains PARTIAL.** Build/CI and runtime validation are pending. The vanilla Arrow approximation remains; next implementation task is the independently authored custom homing dart. This does not complete Milestones 1–3 or Milestone 5.
