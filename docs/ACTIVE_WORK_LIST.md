@@ -103,3 +103,7 @@ Runtime item/material/renderer integration is now committed. The current set is 
 ## Owner-confirmed armor order — 2026-12-23
 
 The owner clarified that the other armor sets are acceptable and that these five must be saved until the very end. Complete the current active group first: Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech. Then finish Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, and Demonshade in that exact order. Catastrophe, Cataclysm, and Demonshade are the final three. This changes implementation scheduling only; it does not remove or rename any of the ten approved armor sets.
+
+## Development milestone roadmap
+
+The working milestone plan is maintained in [`docs/DEVELOPMENT_MILESTONES.md`](DEVELOPMENT_MILESTONES.md). It contains 17 milestones, per-set checklists, acceptance criteria, and explicit verification boundaries. The full class-by-class reference JAR audit remains incomplete until every relevant compiled class and archive entry has been inspected; do not treat the existing resource inventory as proof that the full JAR audit is finished.
