@@ -1,0 +1,76 @@
+package com.ashenremnants.ability;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * Server-thread-only ownership of the two summoned entities. Sessions are transient:
+ * callers must create fresh entities after a restart or a dimension transition.
+ * Entity implementations must also discard themselves when their owner/session is absent.
+ */
+public final class MarsCannonsSessions {
+    private MarsCannonsSessions() {}
+    private static final Map<UUID, Session> ACTIVE = new HashMap<>();
+    private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
+    private record Session(ServerLevel level, Entity railgun, Entity energy) {}
+
+    /** Accept only a complete, distinct pair in the owner's current level. */
+    public static boolean attach(ServerPlayer owner, Entity railgun, Entity energy) {
+        UUID id = owner.getUUID();
+        if (!MarsCannonsArmor.hasFullSet(owner) || ACTIVE.containsKey(id)
+                || owner.serverLevel().getGameTime() < COOLDOWNS.getOrDefault(id, 0L)
+                || railgun == energy || railgun.isRemoved() || energy.isRemoved()
+                || railgun.level() != owner.level() || energy.level() != owner.level()
+                || railgun.getUUID().equals(energy.getUUID())) return false;
+        ACTIVE.put(id, new Session(owner.serverLevel(), railgun, energy));
+        return true;
+    }
+
+    public static boolean owns(ServerPlayer owner, Entity cannon) {
+        Session s = ACTIVE.get(owner.getUUID());
+        return s != null && s.level() == owner.level()
+                && (s.railgun() == cannon || s.energy() == cannon);
+    }
+
+    /** Dismiss only the requesting player's pair. Cooldown is in server ticks. */
+    public static void dismiss(ServerPlayer owner, int cooldownTicks) {
+        Session s = ACTIVE.remove(owner.getUUID());
+        if (s == null) return;
+        s.railgun().discard();
+        s.energy().discard();
+        COOLDOWNS.put(owner.getUUID(), owner.serverLevel().getGameTime() + Math.max(0, cooldownTicks));
+    }
+
+    public static void onServerTick(ServerTickEvent.Post event) {
+        var server = event.getServer();
+        var iterator = ACTIVE.entrySet().iterator();
+        while (iterator.hasNext()) {
+            var entry = iterator.next();
+            var owner = server.getPlayerList().getPlayer(entry.getKey());
+            var s = entry.getValue();
+            if (owner == null || !MarsCannonsArmor.hasFullSet(owner)
+                    || owner.level() != s.level() || s.railgun().isRemoved() || s.energy().isRemoved()) {
+                s.railgun().discard();
+                s.energy().discard();
+                iterator.remove();
+            }
+        }
+        long now = server.overworld().getGameTime();
+        COOLDOWNS.entrySet().removeIf(e -> e.getValue() <= now);
+    }
+
+    /** Clear transient references on server shutdown. */
+    public static void clear() {
+        for (var s : ACTIVE.values()) {
+            s.railgun().discard();
+            s.energy().discard();
+        }
+        ACTIVE.clear();
+        COOLDOWNS.clear();
+    }
+}
