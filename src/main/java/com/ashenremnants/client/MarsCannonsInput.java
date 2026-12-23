@@ -41,7 +41,7 @@ public final class MarsCannonsInput {
         boolean active = mc.player != null && mc.level != null && mc.screen == null;
         consume(SUMMON, MarsCannonsPayload.SUMMON, active);
         consume(DISMISS, MarsCannonsPayload.DISMISS, active);
-        consume(RAIL, MarsCannonsPayload.RAILGUN, active);
+        while (RAIL.consumeClick()) {\n            if (active) {\n                int action = net.minecraft.client.gui.screens.Screen.hasControlDown()\n                        ? MarsCannonsPayload.SPECIAL_RAILGUN : MarsCannonsPayload.RAILGUN;\n                PacketDistributor.sendToServer(new MarsCannonsPayload(action, -1));\n            }\n        }
         consume(ENERGY, MarsCannonsPayload.ENERGY, active);
         while (TARGET.consumeClick()) {
             if (active) {
