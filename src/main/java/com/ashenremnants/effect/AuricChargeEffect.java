@@ -25,10 +25,10 @@ public final class AuricChargeEffect extends MobEffect {
         addAttributeModifier(Attributes.ATTACK_DAMAGE,
                 ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "auric_charge_damage"),
                 5.0, AttributeModifier.Operation.ADD_VALUE);
-        addAttributeModifier(AttributeRegistry.SPELL_RESIST.get(),
+        addAttributeModifier(AttributeRegistry.SPELL_RESIST,
                 ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "auric_charge_spell_resist"),
                 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        addAttributeModifier(AttributeRegistry.SPELL_POWER.get(),
+        addAttributeModifier(AttributeRegistry.SPELL_POWER,
                 ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, "auric_charge_spell_power"),
                 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
