@@ -39,3 +39,17 @@ tasks.withType(ProcessResources).configureEach {
 
 // Generate the original Arsenal T1 palette atlas and emissive mask.
 apply from: 'gradle/arsenal-textures.gradle'
+
+// Package the existing Blockbench visual assets without changing the originals.
+// The source copies live at the repository root, outside the normal resource tree.
+tasks.named('processResources', ProcessResources).configure {
+    from('geo/entity/armorset_summon') {
+        include 'mars_railgun_cannon.geo.json', 'mars_unstable_energy_cannon.geo.json'
+        into 'assets/ashenremnants/geo/entity/armorset_summon'
+    }
+    from('entity/armorset_summon') {
+        include 'mars_railgun_cannon.png', 'mars_railgun_cannon_glowmask.png',
+                'mars_unstable_energy_cannon.png', 'mars_unstable_energy_cannon_glowmask.png'
+        into 'assets/ashenremnants/textures/entity/armorset_summon'
+    }
+}
