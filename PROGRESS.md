@@ -324,3 +324,12 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Plaguebringer still uses vanilla Bee stand-ins; Arsenal T1's precise self-shock effect remains unidentified; Exo-Tech cannon/flight behavior requires in-game verification.
 - Updated `docs/REFERENCE_JAR_WORK_LIST.md`, `docs/DEVELOPMENT_MILESTONES.md`, `docs/ACTIVE_WORK_LIST.md`, `docs/ARMOR_COMPLETION_AUDIT.md`, and `docs/RESUME_WHILE_AWAY.md`.
 - No code behavior was changed and no in-game, dedicated-server, or multiplayer verification is claimed.
+
+
+## Auric Tesla Dash healing correction — 2026-12-23
+
+- Corrected `ArmorAbilityHandler.auricDash`: successful hits now heal 10 health plus 20% of measured damage removed from target health and absorption, replacing the fixed 16-health award.
+- Knockback now applies only after a successful hit. Existing dash speed, damage request, cooldown, eight-dart count, and server-authoritative activation were preserved.
+- Commit: `e8c57b777eb6556c049767b0909cc4115e8b5a0c`.
+- Build/CI and in-game validation have not yet been confirmed. Vanilla Arrow darts remain an approximation; custom homing dart is next.
+- Change note: `docs/change-notes/2026-12-23-auric-dash-healing-fix.md`.
