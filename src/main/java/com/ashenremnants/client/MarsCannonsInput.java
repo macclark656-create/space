@@ -21,6 +21,7 @@ public final class MarsCannonsInput {
     public static final KeyMapping DISMISS = new KeyMapping("key.ashenremnants.mars_dismiss", GLFW.GLFW_KEY_J, CATEGORY);
     public static final KeyMapping RAIL = new KeyMapping("key.ashenremnants.mars_railgun", GLFW.GLFW_KEY_R, CATEGORY);
     public static final KeyMapping ENERGY = new KeyMapping("key.ashenremnants.mars_energy", GLFW.GLFW_KEY_G, CATEGORY);
+    public static final KeyMapping TARGET = new KeyMapping("key.ashenremnants.mars_target", GLFW.GLFW_KEY_T, CATEGORY);
 
     @EventBusSubscriber(modid = AshenRemnants.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Registration {
@@ -30,6 +31,7 @@ public final class MarsCannonsInput {
             event.register(DISMISS);
             event.register(RAIL);
             event.register(ENERGY);
+            event.register(TARGET);
         }
     }
 
@@ -41,11 +43,19 @@ public final class MarsCannonsInput {
         consume(DISMISS, MarsCannonsPayload.DISMISS, active);
         consume(RAIL, MarsCannonsPayload.RAILGUN, active);
         consume(ENERGY, MarsCannonsPayload.ENERGY, active);
+        while (TARGET.consumeClick()) {
+            if (active) {
+                int targetId = mc.player.isCrouching() ? -1
+                        : mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit
+                        ? hit.getEntity().getId() : -1;
+                PacketDistributor.sendToServer(new MarsCannonsPayload(MarsCannonsPayload.SELECT_TARGET, targetId));
+            }
+        }
     }
 
     private static void consume(KeyMapping key, int action, boolean active) {
         while (key.consumeClick()) {
-            if (active) PacketDistributor.sendToServer(new MarsCannonsPayload(action));
+            if (active) PacketDistributor.sendToServer(new MarsCannonsPayload(action, -1));
         }
     }
 }

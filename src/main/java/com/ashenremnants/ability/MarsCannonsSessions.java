@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
@@ -18,6 +19,7 @@ public final class MarsCannonsSessions {
     private MarsCannonsSessions() {}
     private static final Map<UUID, Session> ACTIVE = new HashMap<>();
     private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
+    private static final Map<UUID, UUID> SELECTED_TARGETS = new HashMap<>();
     private record Session(ServerLevel level, Entity railgun, Entity energy) {}
 
     /**
@@ -69,11 +71,33 @@ public final class MarsCannonsSessions {
 
     /** Dismiss only the requesting player's pair. Cooldown is in server ticks. */
     public static void dismiss(ServerPlayer owner, int cooldownTicks) {
+        SELECTED_TARGETS.remove(owner.getUUID());
         Session s = ACTIVE.remove(owner.getUUID());
         if (s == null) return;
         s.railgun().discard();
         s.energy().discard();
         COOLDOWNS.put(owner.getUUID(), owner.serverLevel().getServer().overworld().getGameTime() + Math.max(0, cooldownTicks));
+    }
+
+    /** Set a manually selected target after server-side range and visibility validation. */
+    public static boolean selectTarget(ServerPlayer owner, int entityId) {
+        if (entityId < 0) { SELECTED_TARGETS.remove(owner.getUUID()); return true; }
+        if (!(owner.serverLevel().getEntity(entityId) instanceof LivingEntity target)
+                || target == owner || !target.isAlive() || target.isSpectator()
+                || owner.distanceToSqr(target) > 40.0 * 40.0 || !owner.hasLineOfSight(target)) return false;
+        SELECTED_TARGETS.put(owner.getUUID(), target.getUUID());
+        return true;
+    }
+
+    /** Returns the selected target only while it remains valid and visible. */
+    public static LivingEntity selectedTarget(ServerPlayer owner) {
+        UUID id = SELECTED_TARGETS.get(owner.getUUID());
+        if (id == null) return null;
+        Entity found = owner.serverLevel().getEntity(id);
+        if (found instanceof LivingEntity target && target.isAlive() && !target.isSpectator()
+                && owner.distanceToSqr(target) <= 40.0 * 40.0 && owner.hasLineOfSight(target)) return target;
+        SELECTED_TARGETS.remove(owner.getUUID());
+        return null;
     }
 
     public static void onServerTick(ServerTickEvent.Post event) {
@@ -87,6 +111,7 @@ public final class MarsCannonsSessions {
                     || owner.level() != s.level() || s.railgun().isRemoved() || s.energy().isRemoved()) {
                 s.railgun().discard();
                 s.energy().discard();
+                SELECTED_TARGETS.remove(entry.getKey());
                 iterator.remove();
             }
         }
@@ -110,5 +135,6 @@ public final class MarsCannonsSessions {
         }
         ACTIVE.clear();
         COOLDOWNS.clear();
+        SELECTED_TARGETS.clear();
     }
 }
