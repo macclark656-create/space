@@ -94,6 +94,14 @@ public final class MarsCannonsSessions {
         COOLDOWNS.entrySet().removeIf(e -> e.getValue() <= now);
     }
 
+    /** Return only the requesting player's currently owned pair. */
+    public static Entity cannon(ServerPlayer owner, boolean railgun) {
+        var s = ACTIVE.get(owner.getUUID());
+        if (s == null || s.level() != owner.level() || !MarsCannonsArmor.hasFullSet(owner)) return null;
+        var entity = railgun ? s.railgun() : s.energy();
+        return entity.isRemoved() ? null : entity;
+    }
+
     /** Clear transient references on server shutdown. */
     public static void clear() {
         for (var s : ACTIVE.values()) {
