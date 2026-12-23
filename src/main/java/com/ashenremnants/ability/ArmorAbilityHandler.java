@@ -37,7 +37,7 @@ public final class ArmorAbilityHandler {
     private static final String PLAGUE_UNTIL = "ashenremnants_plague_until";
     private static final String PLAGUE_GRANTED = "ashenremnants_plague_granted";
 
-    private static final long AURIC_REVIVE_COOLDOWN = 20L * 60 * 5;
+    private static final long AURIC_REVIVE_COOLDOWN = 20L * (15 + 60 * 5); // charge duration, then five-minute exhaustion
     private static final long AURIC_DASH_COOLDOWN = 20L * 30; // compiled source: 600 ticks
     private static final long EARTHEN_COOLDOWN = 20L * 60;
     private static final int EARTHEN_DURATION = 20 * 15;
@@ -173,7 +173,7 @@ public final class ArmorAbilityHandler {
 
         AABB area = player.getBoundingBox().inflate(10.0);
         List<Player> allies = player.level().getEntitiesOfClass(Player.class, area,
-                other -> other != player && other.isAlive() && player.isAlliedTo(other));
+                other -> other != player && other.isAlive() && !other.isSpectator());
         for (Player ally : allies) {
             ally.addEffect(new MobEffectInstance(ModEffects.EARTHEN_ALLY, EARTHEN_DURATION, 0, false, true, true));
         }
