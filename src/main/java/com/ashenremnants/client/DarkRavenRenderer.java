@@ -10,6 +10,6 @@ public class DarkRavenRenderer extends MobRenderer<DarkRavenEntity, DarkRavenMod
         super(context, new DarkRavenModel(context.bakeLayer(DarkRavenModel.LAYER)), 0.25f);
     }
     @Override public ResourceLocation getTextureLocation(DarkRavenEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath("minecraft", "textures/entity/bat.png");
+        return ResourceLocation.fromNamespaceAndPath(com.ashenremnants.AshenRemnants.MODID, "textures/entity/dark_raven.png");
     }
 }

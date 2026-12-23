@@ -36,10 +36,14 @@ public class DarkRavenModel extends EntityModel<DarkRavenEntity> {
     }
     @Override public void setupAnim(DarkRavenEntity raven, float limbSwing, float limbAmount,
                                     float age, float yaw, float pitch) {
-        float flap = (float)Math.sin(age * (raven.chargePhase() == 2 ? 1.2 : 0.5)) * 0.65f;
+        int phase = raven.chargePhase();
+        float flap = (float)Math.sin(age * (phase == 1 ? 0.9 : 0.5)) * 0.65f;
+        if (phase == 2) flap = 0.12f; // folded wings during the dive
         left.zRot = flap;
         right.zRot = -flap;
-        body.xRot = raven.chargePhase() == 2 ? 0.35f : 0;
+        left.yRot = phase == 2 ? 0.45f : 0;
+        right.yRot = phase == 2 ? -0.45f : 0;
+        body.xRot = phase == 2 ? 0.55f : phase == 1 ? -0.2f : 0;
     }
     @Override public void renderToBuffer(com.mojang.blaze3d.vertex.PoseStack pose,
             com.mojang.blaze3d.vertex.VertexConsumer vertices, int light, int overlay, int color) {
