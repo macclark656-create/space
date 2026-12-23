@@ -5,6 +5,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.client.model.HumanoidModel;
 import net.neoforged.api.distmarker.Dist;
@@ -19,13 +22,31 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.function.Consumer;
+import java.util.List;
 
 public final class ExoTechArmorItem extends ArmorItem implements GeoItem {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.mars_armor.idle");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private final Type armorType;
 
     public ExoTechArmorItem(net.minecraft.core.Holder<ArmorMaterial> material, Type type, Properties properties) {
         super(material, type, properties);
+        this.armorType = type;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
+                                List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        String key = switch (armorType) {
+            case HELMET -> "tooltip.ashenremnants.exo_visor";
+            case CHESTPLATE -> "tooltip.ashenremnants.exo_cuirass";
+            case LEGGINGS -> "tooltip.ashenremnants.exo_greaves";
+            case BOOTS -> "tooltip.ashenremnants.exo_treads";
+            default -> "tooltip.ashenremnants.exo_piece";
+        };
+        tooltip.add(Component.translatable(key));
+        tooltip.add(Component.translatable("tooltip.ashenremnants.exo_full_set_flight"));
     }
 
     @Override
