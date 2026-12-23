@@ -12,6 +12,7 @@ public class AshenRemnants {
     public static final String MODID = "ashenremnants";
 
     public AshenRemnants(IEventBus modBus) {
+        modBus.addListener(com.ashenremnants.network.MarsCannonsPayload::register);
         ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModItems.TABS.register(modBus);
