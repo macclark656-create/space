@@ -100,17 +100,15 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
     }
 
     private void follow(net.minecraft.world.entity.player.Player owner) {
-        // Anchor the pair to the player's body, not the camera/head yaw. This
-        // keeps the cannons from orbiting whenever the player looks around.
-        float bodyYaw = owner.yBodyRot;
-        double yaw = Math.toRadians(bodyYaw);
-        // Keep the cannons behind the shoulder line and farther out to the sides.
-        // This prevents the large models from crossing the player's camera view
-        // when the player turns or looks sideways in third person.
+        // Follow the player's head yaw so the cannon pair turns as soon as the
+        // player looks left or right, rather than waiting for the body to turn.
+        float headYaw = owner.getYHeadRot();
+        double yaw = Math.toRadians(headYaw);
         Vec3 right = new Vec3(Math.cos(yaw), 0.0, Math.sin(yaw));
         Vec3 forward = new Vec3(-Math.sin(yaw), 0.0, Math.cos(yaw));
-        Vec3 offset = right.scale(side * 1.85).subtract(forward.scale(1.15))
-                .add(0.0, 0.85, 0.0);
+        // Keep full-size cannons outside and slightly behind the shoulders.
+        Vec3 offset = right.scale(side * 2.15).subtract(forward.scale(1.45))
+                .add(0.0, 0.75, 0.0);
         Vec3 target = owner.position().add(offset);
 
         // Smoothly catch up instead of snapping to a new offset every tick.
