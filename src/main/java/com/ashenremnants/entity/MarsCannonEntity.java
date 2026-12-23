@@ -19,7 +19,40 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         return animationCache;
     }
 
-    @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {}
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ANIMATION =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
+    private int animationTicks;
+
+    /** Server-side animation states: 0 spawn, 1 idle, 2 charge, 3 action. */
+    public void setAnimationState(int state, int ticks) {
+        if (level().isClientSide || state < 0 || state > 3) return;
+        entityData.set(ANIMATION, state);
+        animationTicks = Math.max(0, ticks);
+    }
+
+    @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "mars", 0, state -> {
+            int phase = entityData.get(ANIMATION);
+            String animation;
+            if (isRailgun()) {
+                animation = switch (phase) {
+                    case 0 -> "RailgunSpawn";
+                    case 2 -> "RailgunCompressed";
+                    case 3 -> "RailgunCompressedSpinSwipe";
+                    default -> "RailgunUncompressedIdle";
+                };
+            } else {
+                animation = switch (phase) {
+                    case 0 -> "UnstableEnergyCannonSpawn";
+                    case 2 -> "UnstableEnergyCannonChargeup";
+                    case 3 -> "UnstableEnergyCannonShoot";
+                    default -> "UnstableEnergyCannonIdle";
+                };
+            }
+            return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlay(animation));
+        }));
+    }
 
     public boolean isRailgun() { return side == 1; }
     private UUID ownerId;
@@ -34,6 +67,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
 
     public void initialize(ServerPlayer owner) {
         ownerId = owner.getUUID();
+        setAnimationState(0, 40);
         follow(owner);
     }
 
@@ -54,10 +88,13 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
                 return;
             }
             follow(owner);
+            if (animationTicks > 0 && --animationTicks == 0) setAnimationState(1, 0);
         }
     }
 
-    @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {}
+    @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        builder.define(ANIMATION, 0);
+    }
     @Override protected void readAdditionalSaveData(CompoundTag tag) { discard(); }
     @Override protected void addAdditionalSaveData(CompoundTag tag) {}
     @Override public boolean shouldBeSaved() { return false; }
