@@ -116,3 +116,10 @@ The archive has now been directly enumerated: 1,341 entries, including 443 class
 **Most concrete immediate code defect found in the current armor source:** `ArmorAbilityHandler.auricDash` grants a fixed 16 health for each successful hit. The confirmed reference rule is 10 health plus 20% of the actual damage dealt. Fix and test this calculation before starting the custom God Killer Dart implementation. Preserve the eight-dart count and current server-authoritative activation. Do not claim the dart feature complete while it remains a vanilla Arrow approximation.
 
 After that, continue the existing owner-approved order: Earthen Paladin, Plaguebringer, Arsenal T1, Mars / Exo-Tech, then Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, and Demonshade. Catastrophe, Cataclysm, and Demonshade remain the final three. Accessories remain paused.
+
+
+## Bytecode cross-check update — 2026-12-23
+
+Targeted reference bytecode now independently confirms the Auric dash heal formula (10 health + 20% of actual damage), God Killer Dart homing/lifetime constants, Earthen pulse modifiers/timing, and Plaguebringer bee wave constants. It also confirms the source uses custom Plague Bee and a dedicated directional jetpack controller. The reference Plaguebringer packet contains a "30s Flight" text string, but its active duration constant is 400 ticks (20 seconds); use the compiled value and keep the discrepancy documented.
+
+This strengthens the existing next-task priority: correct the current fixed 16-health Auric heal, then replace vanilla Arrow darts with the independently authored custom entity. Do not treat the bytecode review as a complete JAR audit; the remaining class families are still open.
