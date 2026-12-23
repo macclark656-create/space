@@ -144,8 +144,6 @@ public final class ArmorAbilityHandler {
                         player.getBoundingBox().inflate(24.0),
                         mob -> mob.isAlive() && mob.hasLineOfSight(player))
                 .stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
-        if (target == null) return;
-
         for (int i = 0; i < 8; i++) {
             double angle = Math.PI * 2.0 * i / 8.0;
             Vec3 offset = right.scale(Math.cos(angle) * 0.5)
@@ -156,8 +154,8 @@ public final class ArmorAbilityHandler {
             dart.setBaseDamage(8.0);
             dart.setNoGravity(true);
             dart.getPersistentData().putBoolean("ashenremnants_god_killer_dart", true);
-            dart.getPersistentData().putUUID("ashenremnants_dart_target", target.getUUID());
-            Vec3 aim = target.getEyePosition().subtract(dart.position()).normalize();
+            if (target != null) dart.getPersistentData().putUUID("ashenremnants_dart_target", target.getUUID());
+            Vec3 aim = target == null ? look : target.getEyePosition().subtract(dart.position()).normalize();
             dart.shoot(aim.x, aim.y, aim.z, 1.4F, 0.0F);
             level.addFreshEntity(dart);
         }
