@@ -223,6 +223,11 @@ public final class ArmorAbilityHandler {
             data.putLong(PLAGUE_UNTIL, 0L);
             return;
         }
+        // Restore this ability's permission after a reconnect/respawn if it was the source.
+        if (data.getBoolean(PLAGUE_GRANTED) && !player.getAbilities().mayfly) {
+            player.getAbilities().mayfly = true;
+            player.onUpdateAbilities();
+        }
         if (player.tickCount % 20 == 0) {
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     "Plaguebringer Flight: " + Math.max(0, (int) ((until - now + 19) / 20)) + "s"), true);
