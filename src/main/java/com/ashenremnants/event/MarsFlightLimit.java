@@ -54,18 +54,20 @@ public final class MarsFlightLimit {
 
         if (!player.getAbilities().mayfly) {
             player.getAbilities().mayfly = true;
+            data.putBoolean(GRANTED, true);
             player.onUpdateAbilities();
         }
-        data.putBoolean(GRANTED, true);
 
         // The timer measures time spent airborne, not time merely wearing the set.
         if (player.getAbilities().flying) {
             remaining--;
             data.putInt(REMAINING, remaining);
             if (remaining <= 0) {
-                player.getAbilities().flying = false;
-                player.getAbilities().mayfly = false;
-                player.onUpdateAbilities();
+                if (data.getBoolean(GRANTED)) {
+                    player.getAbilities().flying = false;
+                    player.getAbilities().mayfly = false;
+                    player.onUpdateAbilities();
+                }
                 data.putInt(REMAINING, FLIGHT_TICKS);
                 data.putInt(COOLDOWN, COOLDOWN_TICKS);
                 data.putBoolean(GRANTED, false);
