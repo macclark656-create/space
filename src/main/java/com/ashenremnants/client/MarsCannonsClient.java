@@ -1,0 +1,52 @@
+package com.ashenremnants.client;
+
+import com.ashenremnants.AshenRemnants;
+import com.ashenremnants.entity.MarsCannonEntity;
+import com.ashenremnants.registry.ModMarsCannons;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+
+@EventBusSubscriber(modid = AshenRemnants.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class MarsCannonsClient {
+    private MarsCannonsClient() {}
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModMarsCannons.RAILGUN.get(), context -> new CannonRenderer(context));
+        event.registerEntityRenderer(ModMarsCannons.ENERGY.get(), context -> new CannonRenderer(context));
+    }
+
+    private static final class CannonRenderer extends GeoEntityRenderer<MarsCannonEntity> {
+        CannonRenderer(EntityRendererProvider.Context context) {
+            super(context, new CannonModel());
+        }
+    }
+
+    private static final class CannonModel extends GeoModel<MarsCannonEntity> {
+        private static ResourceLocation asset(String path) {
+            return ResourceLocation.fromNamespaceAndPath(AshenRemnants.MODID, path);
+        }
+
+        private static String name(MarsCannonEntity entity) {
+            return entity.isRailgun() ? "mars_railgun_cannon" : "mars_unstable_energy_cannon";
+        }
+
+        @Override public ResourceLocation getModelResource(MarsCannonEntity entity) {
+            return asset("geo/entity/armorset_summon/" + name(entity) + ".geo.json");
+        }
+
+        @Override public ResourceLocation getTextureResource(MarsCannonEntity entity) {
+            return asset("textures/entity/armorset_summon/" + name(entity) + ".png");
+        }
+
+        @Override public ResourceLocation getAnimationResource(MarsCannonEntity entity) {
+            return asset("animations/entity/armorset_summon/" + name(entity) + ".animation.json");
+        }
+    }
+}
