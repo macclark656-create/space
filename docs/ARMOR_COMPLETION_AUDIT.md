@@ -86,3 +86,23 @@ The runtime bone adapter, renderer, material, and four item registrations are no
 ## User screenshot target and required correction — 2026-12-20
 
 The central gold/brass Minecraft-style armor circled in the user's new screenshot is the target reference. It has a tall helmet crest, stepped brow/cheek plates, dark face recess with cyan eyes, layered gold/brass plates, dark joint gaps, and a pale cyan chest focal accent. Confirm exact set identity against the JAR before implementation. The previous generic geometry/texture pass was rejected and is not complete. Follow the detailed JAR rule and comparison workflow in `docs/reference-notes/2026-12-20-jar-rule-and-armor-reference-direction.md`.
+
+
+## Direct source comparison checkpoint — 2026-12-23
+
+This checkpoint supersedes any older table above where it conflicts with the current `main` Java tree.
+
+| Owner order | Current implementation evidence | Status | Remaining work |
+|---:|---|---|---|
+| 1. Auric Tesla | Four registered items/material, `AuricTeslaArmorItem`, `AuricTeslaArmorRenderer`, revive/charge/dash in `ArmorAbilityHandler` | PARTIAL | Correct fixed 16-health dash heal to 10 + 20% of actual damage dealt; replace vanilla Arrow stand-in with an original homing dart entity; finish armor visual detail/icons/progression; verify client/server behavior. |
+| 2. Earthen Paladin | Four registered items/material, `EarthenPaladinArmorItem`, renderer, pulse and effects | PARTIAL | Verify temporary attribute cleanup, 10-block recipient filtering, effect duration/cooldown, pulse visuals, recipes, and multiplayer behavior. |
+| 3. Plaguebringer | Four registered items/material, renderer, 20-second bounded flight and 5-second support wave cadence | APPROXIMATION | Replace vanilla Bee stand-ins with an original custom Plague Bee; finish directional jet control and canister/booster presentation; verify flight permission lifecycle and multiplayer. |
+| 4. Arsenal T1 | Four registered items/material and `ArsenalT1ArmorRenderer` | PARTIAL | Finish intended geometry/texture/icons/progression; inspect Arsenal weapon source for the exact self-shock effect. The current armor item class does not implement a narrow shock handler; do not add broad immunity. |
+| 5. Mars / Exo-Tech | Four registered items/material, item renderer, bounded 60/60 flight, cannon activation/session/entity/client-renderer classes | PARTIAL | Verify cannon yaw/pitch tracking, placement, lock-on, both attack modes, 60/60 timer, permission preservation, respawn/relog/dimension cleanup, equipped appearance and emissive rendering in-game. |
+| 6. Fearmonger | Four item registrations, `FearmongerArmorItem`, renderer and source-mapped resources | NOT STARTED FOR SCHEDULE | Wait until sets 1–5 are complete; then verify passive stats, recipes, visual alignment and source behavior. |
+| 7. Distorted Envoy | Four item registrations, `DistortedEnvoyArmorItem`, renderer and source-mapped resources | NOT STARTED FOR SCHEDULE | Wait until Fearmonger is complete; inspect its source animation and verify passive stats, recipes and equipped appearance. |
+| 8. Catastrophe | No dedicated armor item class/registration found in the current Java tree; no source-JAR armor item class | NOT STARTED | Obtain/confirm approved external design and ability requirements; keep eighth in sequence. |
+| 9. Cataclysm | No dedicated armor item class/registration found in the current Java tree; no source-JAR armor item class | NOT STARTED | Obtain/confirm approved external design and ability requirements; keep ninth in sequence. |
+| 10. Demonshade | No dedicated armor item class/registration found in the current Java tree; no source-JAR armor item class | NOT STARTED | Obtain/confirm approved external design and ability requirements; keep tenth in sequence. |
+
+No in-game, dedicated-server, or multiplayer test is claimed by this source inspection. A registered item, renderer class, or passing CI run is not sufficient evidence of armor completion.
