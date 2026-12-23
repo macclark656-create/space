@@ -45,7 +45,10 @@ public final class MarsCannonsClient {
             float yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
             float pitch = net.minecraft.util.Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
             super.applyRotations(entity, poseStack, ageInTicks, yaw, partialTick);
-            poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
+            // Minecraft entity pitch is positive when looking down, while the Bedrock
+            // cannon geometry faces local -Z. Invert pitch so the muzzle follows
+            // the same vertical direction as the player's camera.
+            poseStack.mulPose(Axis.XP.rotationDegrees(-pitch));
         }
     }
 
