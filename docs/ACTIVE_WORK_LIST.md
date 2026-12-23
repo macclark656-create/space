@@ -79,7 +79,7 @@ See `docs/ARMOR_COMPLETION_AUDIT.md` for the current repository/source inventory
 
 ## Next implementation task
 
-Start with Exo-Tech equipped-rendering and animation validation, then finish Auric Tesla's detailed independent model/texture pass and validate its connected renderer. Keep Demonshade deferred until explicitly resumed; implement Catastrophe and Cataclysm only after confirming their approved references. Keep the work incremental, original, and verifiable.
+Follow the owner's updated 2026-12-23 armor work order: finish Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech first. Then work on the final five sets in this exact order: Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. Catastrophe, Cataclysm, and Demonshade are the final three; do not start them early. Keep the approved ten-set lineup intact. Keep the work incremental, original, and verifiable.
 
 
 ## Auric Tesla preflight result — 2026-12-21
@@ -90,3 +90,8 @@ The existing independent model is not ready for direct renderer hookup. The bone
 ## Auric Tesla runtime integration — 2026-12-21
 
 Runtime item/material/renderer integration is now committed. The current set is registered and equip-capable in code, but survival acquisition, repair, final inventory art, glow/animation, and in-game validation remain incomplete. See `docs/change-notes/2026-12-21-auric-tesla-runtime-integration.md`.
+
+
+## Owner-confirmed armor order — 2026-12-23
+
+The owner clarified that the other armor sets are acceptable and that these five must be saved until the very end. Complete the current active group first: Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech. Then finish Fearmonger, Distored Envoy, Catastrophe, Cataclysm, and Demonshade in that exact order. Catastrophe, Cataclysm, and Demonshade are the final three. This changes implementation scheduling only; it does not remove or rename any of the ten approved armor sets.
