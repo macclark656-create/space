@@ -251,3 +251,16 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 ## Development milestone roadmap — 2026-12-23
 
 The current 17-milestone roadmap is in [`docs/DEVELOPMENT_MILESTONES.md`](DEVELOPMENT_MILESTONES.md). Preserve the approved ten-set order. The roadmap is preliminary against existing recorded JAR findings; a complete class-by-class audit of every relevant compiled class is still an open task and must not be claimed complete until evidence is recorded.
+
+
+## Direct reference JAR audit checkpoint — 2026-12-23
+
+The supplied `roacw-1.2.4.jar` was opened and enumerated directly. Confirmed: 1,341 ZIP entries; 443 compiled classes; 379 JSON resources; 230 PNGs; 40 OGG files; 36 mcmeta files; and 5 other files. All 443 class-file structures parsed successfully, indexing 3,496 methods and 1,902 fields. The archive declares All Rights Reserved and Forge 1.20.1. Ashen Remnants targets NeoForge 1.21.1.
+
+**Coverage boundary:** archive entry enumeration and class-structure indexing are complete. The full method-by-method bytecode/behavior audit and whole-mod feature comparison are not complete. Do not claim otherwise. See `docs/REFERENCE_JAR_WORK_LIST.md` and `docs/DEVELOPMENT_MILESTONES.md`.
+
+**Confirmed immediate Auric Tesla defect in current main:** `ArmorAbilityHandler.auricDash` currently awards a fixed 16 health per successful hit. The source reference rule is 10 health plus 20% of actual damage dealt. Correct this before implementing the custom dart. Current project darts remain vanilla Arrow approximations.
+
+The focused comparison also confirms: Earthen Paladin's pulse is implemented but needs lifecycle/visual/progression verification; Plaguebringer uses vanilla Bee stand-ins rather than a custom Plague Bee; Arsenal T1's exact self-shock source is still unidentified; Mars/Exo-Tech needs in-game cannon orientation, lock-on, flight and lifecycle verification. Fearmonger and Distorted Envoy remain later in the approved schedule. Catastrophe, Cataclysm and Demonshade have no matching source-JAR armor item classes and need approved project-specific references.
+
+Keep the owner-approved armor order unchanged. Accessories remain paused. After armor, continue safe spell visuals/animations. No in-game, dedicated-server, or multiplayer verification is claimed by this audit checkpoint.
