@@ -104,11 +104,16 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         // player looks left or right, rather than waiting for the body to turn.
         float headYaw = owner.getYHeadRot();
         double yaw = Math.toRadians(headYaw);
-        Vec3 right = new Vec3(Math.cos(yaw), 0.0, Math.sin(yaw));
-        Vec3 forward = new Vec3(-Math.sin(yaw), 0.0, Math.cos(yaw));
-        // Keep full-size cannons outside and slightly behind the shoulders.
+        Vec3 right = new Vec3(Math.cos(yaw), 0.0, Math.sin(yaw)).normalize();
+        // Use the full 3D view direction so the cannon mounts travel with both
+        // horizontal head turns and vertical looking. Build a matching up axis
+        // perpendicular to the view and the left/right shoulder axis.
+        Vec3 forward = owner.getLookAngle().normalize();
+        Vec3 up = forward.cross(right).normalize();
+        // Keep both full-size cannons outside and above/behind the shoulders,
+        // with the entire mount offset rotating smoothly with the player's view.
         Vec3 offset = right.scale(side * 2.15).subtract(forward.scale(1.45))
-                .add(0.0, 0.75, 0.0);
+                .add(up.scale(0.75));
         Vec3 target = owner.position().add(offset);
 
         // Smoothly catch up instead of snapping to a new offset every tick.
