@@ -15,7 +15,7 @@ Reference: owner-supplied `roacw-1.2.4.jar` (local inspection only; the JAR decl
 - On Auric Charge removal, the reference adds Auric Exhaustion for 6,000 ticks (5 minutes). Therefore total time from revive until the revive can trigger again is approximately 5 minutes 15 seconds.
 - `net.kamaarion.roacw.effects.AuricChargeEffect` constants: +50% armor, +50% armor toughness, +25% movement speed, +20% spell resistance, +5 attack damage, +10% spell power per amplifier level; heals 2 health every 40 ticks at amplifier 0.
 - `net.kamaarion.roacw.network.armorset_abilities.PacketAuricTeslaDashC2S`: requires all four Auric Tesla pieces; 8 God Killer Darts; 24-block dart target search; God Killer Dart damage 8.0, launch speed 1.4, 14-degree-per-tick homing turn, 6-tick homing delay, and 200-tick lifetime; dash velocity magnitude 4.0; 30 damage in the forward hit area; 1.2 knockback; 20% damage returned plus 10 health per successful hit; compiled cooldown 600 ticks (30 seconds). Tooltip says 1 minute, so compiled code is the selected behavior.
-- Ashen Remnants now launches all eight darts as server-spawned, no-gravity vanilla Arrow stand-ins (8.0 damage, 1.4 launch speed). A server-side homing tick begins after 6 ticks, turns toward the target by up to 14 degrees per tick, reacquires hostile targets every 5 ticks with a 10-block search radius growing by 6 blocks per second to 40, expires after 100 ticks without a target, and has a 200-tick maximum lifetime. The custom God Killer Dart entity/model, its 1.2-block proximity-hit behavior, and God Slayer Inferno effect are still not reproduced. Builds #690 and #691 passed for the homing and no-target-launch changes; gameplay remains untested.
+- Ashen Remnants retains the earlier eight-projectile approximation, but the experimental homing enhancement was reverted and is not part of the current implementation. A custom God Killer Dart entity/model, reference homing behavior, proximity-hit behavior, and God Slayer Inferno effect remain unimplemented. Do not count the reverted experiment as completed.
 
 ### Earthen Paladin
 - `net.kamaarion.roacw.network.armorset_abilities.PacketEarthenPaladinPulseC2S`
@@ -48,7 +48,7 @@ Reference: owner-supplied `roacw-1.2.4.jar` (local inspection only; the JAR decl
 
 ## Current Ashen Remnants implementation status
 
-- Implemented in source: Auric revive and Auric Charge effect; Auric Dash with eight homing arrow approximations; Earthen Protection pulse; Plaguebringer bounded jet flight with timed vanilla-bee support waves; H/B/N keybinds and server payload. CI builds #689, #690, and #691 passed. Build #696 is pending for the bee hit-effect refinement.
+- Implemented in source: Auric revive and Auric Charge effect; the earlier Auric Dash approximation; Earthen Protection pulse; Plaguebringer bounded jet flight with timed vanilla-bee support waves; H/B/N keybinds and server payload. CI build #689 passed for Plaguebringer wave scheduling; build #702 passed for the Plague Bee hit-effect event API correction, and build #703 passed after reverting the experimental Auric homing changes.
 - Mars bounded flight timer/status exists in source; latest CI status must be checked for the exact main commit.
 - Arsenal shock protection remains unimplemented because the reference does not identify a narrowly targetable shock effect.
 - Custom God Killer Dart entity/model/homing is not implemented; current eight projectile approximation uses vanilla arrows.
