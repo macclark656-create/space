@@ -47,7 +47,7 @@ public final class ArmorAbilityHandler {
     private ArmorAbilityHandler() {}
 
     private static long now(ServerPlayer player) {
-        return player.server.overworld().getGameTime();
+        return player.getServer().overworld().getGameTime();
     }
 
     private static boolean fullAuric(ServerPlayer player) {
@@ -84,8 +84,10 @@ public final class ArmorAbilityHandler {
         data.putLong(AURIC_REVIVE_READY, now + AURIC_REVIVE_COOLDOWN);
         player.setHealth(10.0F);
         player.addEffect(new MobEffectInstance(ModEffects.AURIC_CHARGE, 300, 0, false, true, true));
-        player.level().explode(null, player.getX(), player.getY(), player.getZ(), 2.0F,
-                ServerLevel.ExplosionInteraction.NONE);
+        if (player.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0,
+                    player.getZ(), 48, 0.8, 1.0, 0.8, 0.15);
+        }
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                 "Auric Revive! Restored to 5 hearts. Cooldown: 5 minutes."), true);
         event.setCanceled(true);
