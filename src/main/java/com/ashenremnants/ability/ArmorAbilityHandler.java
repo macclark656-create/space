@@ -103,7 +103,7 @@ public final class ArmorAbilityHandler {
                     player.getZ(), 48, 0.8, 1.0, 0.8, 0.15);
         }
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                "Auric Revive! Restored to 5 hearts. Cooldown: 5 minutes."), true);
+                "Auric Revive! Restored to 5 hearts. Ready again in about 5m15s."), true);
         event.setCanceled(true);
     }
 
