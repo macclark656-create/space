@@ -226,7 +226,7 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 
 ## Armor ability follow-up — 2026-12-23
 
-- Auric Tesla God Killer Darts are still vanilla Arrow stand-ins. Server-side homing, delayed steering, retargeting, all-eight launch, damage, and lifetime are implemented and builds #690/#691 passed, but the custom dart entity/model, reference proximity-hit behavior, and God Slayer Inferno effect remain incomplete.
+- Auric Tesla's experimental projectile homing changes were reverted in commit `2ac5307e6607e7d426a6066ba9e7a3d7b4bd4d40` and are not in current `main`. The custom God Killer Dart entity/model and reference homing/proximity/effect behavior remain incomplete; do not count the reverted experiment as complete.
 - Plaguebringer support waves now spawn 1–3 vanilla Bee approximations every 5 seconds during the 20-second boost when hostile targets are within 24 blocks. The reference custom Plague Bee projectile/model/animation and dedicated jet booster visuals are not implemented. Bee damage/effect refinement is in commit `1c7508a1738bc1191c1a075771e51b59fedd95c6`; build #696 is pending.
 - Arsenal T1 shock protection remains blocked on identifying the exact Arsenal weapon shock effect; do not substitute broad immunity.
 - No in-game or multiplayer verification has been performed for these updates. Successful CI runs establish compile/resource packaging only.
