@@ -65,11 +65,15 @@ The JAR is a reference only and declares All Rights Reserved. Do not copy its pr
 
 ## Next implementation order
 
-1. Finish and validate Exo-Tech's equipped model/texture/animation pipeline.
-2. Finish Auric Tesla's independent visual detail pass: expand beyond the current 13-bone/19-cube blockout, author a detailed 128×128+ texture atlas and per-piece inventory icons, then validate its already-connected renderer in a client. Confirm optional Cataclysm compatibility and project progression before authoring recipes.
-3. Implement Demonshade from the owner's reference, especially its flame-like headpiece.
-4. Implement Catastrophe and Cataclysm after confirming their approved requirements and mappings.
-5. Run resource validation, Gradle build, CI, client startup, and in-game armor checks. Record each verification level separately.
+Follow the owner's updated 2026-12-23 work order. The approved ten-set lineup is unchanged; this is scheduling only.
+
+1. Finish Auric Tesla, including proper homing projectile behavior, remaining ability fidelity, independent visual detail, survival progression, and client validation.
+2. Finish Earthen Paladin's ability/visual validation and progression gaps.
+3. Finish Plaguebringer's bee waves, jet visuals, and validation. The first bee-wave implementation currently uses vanilla Bee entities as a documented approximation of the reference custom projectile.
+4. Finish Arsenal T1's narrowly scoped shock protection only if a concrete weapon/effect mapping is found; do not add broad immunity.
+5. Finish Mars / Exo-Tech's cannon orientation, flight behavior, equipped model, texture, animation, and progression validation.
+6. Only after all other armor work, complete the final five in this exact order: Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. Catastrophe, Cataclysm, and Demonshade must be the final three sets worked on.
+7. Run resource validation, Gradle build, CI, client startup, and in-game armor checks. Record each verification level separately.
 
 Do not call the armor program finished until all remaining approved sets have their intended four-piece content, original custom visuals, required safe abilities/progression, and appropriate verification. Ashen Plate and Voidweave are not part of the current lineup.
 
