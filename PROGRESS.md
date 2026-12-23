@@ -1,3 +1,11 @@
+# Armor ability continuation — 2026-12-23
+
+- Followed the owner-confirmed armor schedule: complete Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech first; then save the final five in this exact order: Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. Catastrophe, Cataclysm, and Demonshade are the final three. The approved ten-set lineup is unchanged. Issue #3, `docs/ACTIVE_WORK_LIST.md`, `docs/ARMOR_COMPLETION_AUDIT.md`, and `docs/RESUME_WHILE_AWAY.md` record this order.
+- Plaguebringer: added 5-second bee-wave scheduling during the 20-second boost, spawning 1–3 hostile-targeting vanilla Bee approximations when enemies are within 24 blocks. Set bee attack damage to 3 and apply the existing Plague effect for 200 ticks on bee hits. Dedicated custom Plague Bee projectile/model/animation and jet booster visuals remain outstanding. Commit `37388b0adb7696908513acedb149371f3fdc51fb`; build #689 passed. Bee hit-effect refinement commit `1c7508a1738bc1191c1a075771e51b59fedd95c6`; build #696 pending.
+- Auric Tesla: upgraded the eight God Killer Dart arrow stand-ins with no-gravity flight, 14-degree-per-tick homing after a 6-tick delay, target reacquisition every 5 ticks, 10-to-40-block growing search range, 100-tick no-target expiry, and 200-tick lifetime. All eight darts now launch even if no target is initially present. Commits `c4dc515e6d0e40c754589125b0381d5471c51c7a` and `b6b0c1d7cd0caf625b588714566f7f83ebd219eb`; builds #690 and #691 passed. Custom dart entity/model, proximity-hit radius, and God Slayer Inferno remain incomplete.
+- Plague flight cleanup now clears the next-bee timer even when the armor ability did not grant flight permission. Commit `b6d300437eaec4c5cd14897609056bee216f097f`; build #695 passed.
+- No in-game or multiplayer verification has been performed. CI confirms compilation/resource packaging only. See `docs/armor-abilities-reference-audit.md` for the detailed source mapping and limitations.
+
 
 
 ## Armor lineup and ability implementation — 2026-12-23
