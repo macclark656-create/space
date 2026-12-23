@@ -39,6 +39,7 @@ public final class MarsFlightLimit {
         if (cooldown > 0) {
             data.putInt(COOLDOWN, cooldown - 1);
             revoke(player, data);
+            showStatus(player, Math.max(0, data.getInt(REMAINING)), cooldown - 1);
             return;
         }
 
@@ -57,6 +58,8 @@ public final class MarsFlightLimit {
             data.putBoolean(GRANTED, true);
             player.onUpdateAbilities();
         }
+
+        showStatus(player, remaining, 0);
 
         // The timer measures time spent airborne, not time merely wearing the set.
         if (player.getAbilities().flying) {
@@ -77,6 +80,16 @@ public final class MarsFlightLimit {
         } else {
             data.putInt(REMAINING, remaining);
         }
+    }
+
+    private static void showStatus(Player player, int flightTicks, int cooldownTicks) {
+        if (player.tickCount % 20 != 0) return;
+        int flightSeconds = Math.max(0, (flightTicks + 19) / 20);
+        int rechargeSeconds = Math.max(0, (cooldownTicks + 19) / 20);
+        String message = rechargeSeconds > 0
+                ? "Mars Flight: recharging " + rechargeSeconds + "s"
+                : "Mars Flight: " + flightSeconds + "s remaining";
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(message), true);
     }
 
     private static void revoke(Player player, CompoundTag data) {
