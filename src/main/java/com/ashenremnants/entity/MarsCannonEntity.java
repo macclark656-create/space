@@ -116,7 +116,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
                 var locked = findLockTarget(owner, level, 28.0);
                 if (locked != null) {
                     Vec3 mark = locked.getBoundingBox().getCenter();
-                    level.sendParticles(net.minecraft.core.particles.END_ROD,
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
                             mark.x, mark.y + 0.35, mark.z, 1, 0.04, 0.04, 0.04, 0.01);
                 }
             }
@@ -155,15 +155,15 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
         } else {
             // Unstable cannon acquires the closest visible target near the owner's aim,
             // then draws a sustained-looking energy beam and damages that locked target.
-            level.sendParticles(net.minecraft.core.particles.FLASH,
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLASH,
                     muzzle.x, muzzle.y, muzzle.z, 1, 0, 0, 0, 0);
-            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.END_ROD, 2);
-            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.PORTAL, 3);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.END_ROD, 2);
+            sendBeam(level, muzzle, aimPoint, net.minecraft.core.particles.ParticleTypes.PORTAL, 3);
             if (target != null && target.hurt(level.damageSources().playerAttack(owner), 8.0F)) {
                 Vec3 impact = target.getBoundingBox().getCenter();
-                level.sendParticles(net.minecraft.core.particles.POOF,
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,
                         impact.x, impact.y, impact.z, 10, 0.3, 0.3, 0.3, 0.06);
-                level.sendParticles(net.minecraft.core.particles.END_ROD,
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
                         impact.x, impact.y, impact.z, 16, 0.25, 0.25, 0.25, 0.08);
             }
         }
