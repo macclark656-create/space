@@ -313,3 +313,14 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 
 - Registered four Arsenal T1 armor pieces with source-confirmed defense values, durability multiplier, enchantment override, and non-damageable behavior. Added item models and localization; current visuals are temporary vanilla iron placeholders.
 - Original 3D geometry, texture/glow art, icons, source passive attributes, recipes/progression, and in-game validation remain outstanding. See `docs/change-notes/2026-12-21-arsenal-t1-registration.md`.
+
+
+## Direct JAR audit checkpoint — 2026-12-23
+
+- Directly enumerated the supplied RoACW 1.2.4 JAR: 1,341 entries, 443 class files, 379 JSON, 230 PNG, 40 OGG, 36 mcmeta, and 5 other files.
+- Parsed all 443 class-file structures successfully; indexed 3,496 methods and 1,902 fields. Archive inventory/class structure indexing is complete; method-by-method behavioral decompilation and whole-mod comparison remain in progress.
+- Confirmed JAR metadata: Forge 1.20.1 and All Rights Reserved; Ashen Remnants target remains NeoForge 1.21.1.
+- Current source comparison found Auric dash healing still grants fixed 16 health per successful hit instead of reference 10 health + 20% actual damage. Vanilla Arrow darts remain an approximation.
+- Plaguebringer still uses vanilla Bee stand-ins; Arsenal T1's precise self-shock effect remains unidentified; Exo-Tech cannon/flight behavior requires in-game verification.
+- Updated `docs/REFERENCE_JAR_WORK_LIST.md`, `docs/DEVELOPMENT_MILESTONES.md`, `docs/ACTIVE_WORK_LIST.md`, `docs/ARMOR_COMPLETION_AUDIT.md`, and `docs/RESUME_WHILE_AWAY.md`.
+- No code behavior was changed and no in-game, dedicated-server, or multiplayer verification is claimed.
