@@ -12,6 +12,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 
 @EventBusSubscriber(modid = AshenRemnants.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class MarsCannonsClient {
@@ -32,6 +34,18 @@ public final class MarsCannonsClient {
             this.scaleHeight = 1.0F;
             this.shadowRadius = 0.25F;
             addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
+        }
+
+        // GeckoLib's non-living entity path supplies a zero body yaw to its default
+        // rotation hook. Read the cannon entity's interpolated rotations directly so
+        // the full model follows the owner's look direction on both axes.
+        @Override
+        protected void applyRotations(MarsCannonEntity entity, PoseStack poseStack,
+                                      float ageInTicks, float rotationYaw, float partialTick) {
+            float yaw = net.minecraft.util.Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
+            float pitch = net.minecraft.util.Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
+            super.applyRotations(entity, poseStack, ageInTicks, yaw, partialTick);
+            poseStack.mulPose(Axis.ZP.rotationDegrees(pitch));
         }
     }
 
