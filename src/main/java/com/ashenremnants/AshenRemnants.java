@@ -13,6 +13,7 @@ public class AshenRemnants {
 
     public AshenRemnants(IEventBus modBus) {
         modBus.addListener(com.ashenremnants.network.MarsCannonsPayload::register);
+        modBus.addListener(com.ashenremnants.network.ArmorAbilityPayload::register);
         ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModItems.TABS.register(modBus);
