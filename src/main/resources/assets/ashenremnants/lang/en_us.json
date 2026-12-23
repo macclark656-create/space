@@ -110,5 +110,6 @@
   "tooltip.ashenremnants.exo_greaves": "Greaves: Jump Boost while equipped.",
   "tooltip.ashenremnants.exo_treads": "Treads: Slow Falling while equipped.",
   "tooltip.ashenremnants.exo_piece": "Exo-Tech passive subsystem.",
-  "tooltip.ashenremnants.exo_full_set_flight": "Full set: Mars Flight grants up to 60 seconds of flight, followed by a 60-second recharge."
+  "tooltip.ashenremnants.exo_full_set_flight": "Full set: Mars Flight grants up to 60 seconds of flight, followed by a 60-second recharge.",
+  "tooltip.ashenremnants.auric_revive": "Chestplate: Prevents one lethal hit, restores 5 hearts, and grants Auric Charge for 15 seconds. Ready again in about 5m15s."
 }
