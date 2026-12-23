@@ -247,3 +247,7 @@ The supplied `roacw-1.2.4.jar` metadata identifies a Forge 1.20.1 build, while t
 - Plague flight cleanup now clears its bee-wave timer without revoking flight it did not grant. Build #695 passed.
 - Current active code commits include `37388b0`, `b6d3004`, `aaffcab`, `2ac5307`, and the armor tooltip commits. The project now includes Earthen Paladin, Plaguebringer flight, and Exo-Tech passive ability tooltips. Progress, source audit, known issues, and Issue #3 record the current state and owner work order.
 - No in-game or multiplayer testing has been performed. CI compilation and packaging must not be reported as gameplay verification.
+
+## Development milestone roadmap — 2026-12-23
+
+The current 17-milestone roadmap is in [`docs/DEVELOPMENT_MILESTONES.md`](DEVELOPMENT_MILESTONES.md). Preserve the approved ten-set order. The roadmap is preliminary against existing recorded JAR findings; a complete class-by-class audit of every relevant compiled class is still an open task and must not be claimed complete until evidence is recorded.
