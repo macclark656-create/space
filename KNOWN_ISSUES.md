@@ -242,3 +242,9 @@ The 20 item icons shown in the user's supplied contact sheet have now been added
 - **Arsenal T1 self-shock protection:** exact source shock effect/handler remains unidentified. Do not add broad immunity.
 - **Mars / Exo-Tech:** bounded flight and cannon code exist, but look tracking, placement, lock-on, lifecycle behavior, and equipped visual quality need in-game validation.
 - No in-game or multiplayer test is claimed by the archive/source audit.
+
+
+## Auric Tesla healing update — 2026-12-23
+
+- The previously documented fixed-16-health Auric Dash defect is corrected in commit `e8c57b777eb6556c049767b0909cc4115e8b5a0c`. The handler measures health plus absorption removed and grants 10 + 20% of that amount on successful hits. This is source-level implementation only; build and in-game behavior remain unverified.
+- Vanilla Arrow darts remain an approximation. Custom homing, retargeting, proximity-hit behavior, lifetime, and dedicated visuals remain outstanding.
