@@ -14,7 +14,7 @@ The supplied reference JAR, screenshots, and videos are behavior/design referenc
 - Detailed Minecraft-style 3D models, recognizable silhouettes, distinct attacks/effects, and 2–4 player multiplayer support.
 - Create automation and Exo Mechs progression gating for Exo-Tech; retain specified Iron's Spells integration.
 
-See [Issue #3](https://github.com/macclark656-create/space/issues/3) and `PROJECT_REQUIREMENTS.md` for authoritative acceptance criteria.
+See [Issue #3](https://github.com/macclark656-create/space/issues/3), `PROJECT_REQUIREMENTS.md`, and [the armor ability reference audit](docs/armor-abilities-reference-audit.md) for authoritative scope and source findings.
 
 ## Current foundation
 
