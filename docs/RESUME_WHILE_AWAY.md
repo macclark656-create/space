@@ -264,3 +264,12 @@ The supplied `roacw-1.2.4.jar` was opened and enumerated directly. Confirmed: 1,
 The focused comparison also confirms: Earthen Paladin's pulse is implemented but needs lifecycle/visual/progression verification; Plaguebringer uses vanilla Bee stand-ins rather than a custom Plague Bee; Arsenal T1's exact self-shock source is still unidentified; Mars/Exo-Tech needs in-game cannon orientation, lock-on, flight and lifecycle verification. Fearmonger and Distorted Envoy remain later in the approved schedule. Catastrophe, Cataclysm and Demonshade have no matching source-JAR armor item classes and need approved project-specific references.
 
 Keep the owner-approved armor order unchanged. Accessories remain paused. After armor, continue safe spell visuals/animations. No in-game, dedicated-server, or multiplayer verification is claimed by this audit checkpoint.
+
+
+## Latest implementation checkpoint — 2026-12-23
+
+The Auric Dash healing mismatch has been corrected in `ArmorAbilityHandler.auricDash` (commit `e8c57b777eb6556c049767b0909cc4115e8b5a0c`). Each successful hit now grants 10 health plus 20% of measured damage removed from the target's health and absorption; knockback only occurs on successful hits. Existing 30-damage hit request, dash, eight-arrow count, and cooldown were preserved.
+
+**Next task:** independently implement the custom Auric homing dart. The current project still uses vanilla Arrow stand-ins. Build/CI and in-game validation for the healing correction are not yet confirmed. Continue with Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech after Auric is complete; do not start Fearmonger early. Accessories remain paused.
+
+Data analysis is temporarily unavailable in this session, so no fresh local JAR inspection was performed. Existing recorded bytecode findings were used for this narrowly scoped fix; the full JAR behavior audit remains incomplete.
