@@ -4,6 +4,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.network.chat.Component;
+import java.util.List;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.client.model.HumanoidModel;
 import net.neoforged.api.distmarker.Dist;
@@ -19,6 +23,11 @@ public final class PlaguebringerArmorItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public PlaguebringerArmorItem(net.minecraft.core.Holder<ArmorMaterial> material, Type type, Properties properties) {
         super(material, type, properties);
+    }
+    @Override public void appendHoverText(ItemStack stack, Item.TooltipContext context,
+                                          List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable("tooltip.ashenremnants.plaguebringer_ability"));
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {}
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
