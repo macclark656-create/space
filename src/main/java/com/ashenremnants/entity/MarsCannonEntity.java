@@ -22,6 +22,9 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ANIMATION =
             net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
                     net.minecraft.network.syncher.EntityDataSerializers.INT);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> OWNER_ENTITY_ID =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
     private int animationTicks;
     private long nextAttackTick;
 
@@ -77,11 +80,12 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
 
     public void initialize(ServerPlayer owner) {
         ownerId = owner.getUUID();
+        entityData.set(OWNER_ENTITY_ID, owner.getId());
         setAnimationState(0, 40);
         follow(owner);
     }
 
-    private void follow(ServerPlayer owner) {
+    private void follow(net.minecraft.world.entity.player.Player owner) {
         double yaw = Math.toRadians(owner.getYRot());
         Vec3 offset = new Vec3(-Math.cos(yaw) * side * 1.5, 1.3,
                 -Math.sin(yaw) * side * 1.5);
@@ -91,6 +95,14 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
 
     @Override public void tick() {
         super.tick();
+        // Follow the owner's view locally as well as on the server. Otherwise the
+        // rendered follower can lag behind camera turns between tracking updates.
+        if (level().isClientSide) {
+            var owner = level().getEntity(entityData.get(OWNER_ENTITY_ID));
+            if (owner instanceof net.minecraft.world.entity.player.Player player) {
+                follow(player);
+            }
+        }
         if (level() instanceof ServerLevel level) {
             if (ownerId == null || !(level.getPlayerByUUID(ownerId) instanceof ServerPlayer owner)
                     || !MarsCannonsSessions.owns(owner, this)) {
@@ -137,6 +149,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
 
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
         builder.define(ANIMATION, 0);
+        builder.define(OWNER_ENTITY_ID, -1);
     }
     @Override protected void readAdditionalSaveData(CompoundTag tag) { discard(); }
     @Override protected void addAdditionalSaveData(CompoundTag tag) {}
