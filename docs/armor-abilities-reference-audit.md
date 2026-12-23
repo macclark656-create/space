@@ -29,7 +29,7 @@ Reference: owner-supplied `roacw-1.2.4.jar` (local inspection only; the JAR decl
 - `net.kamaarion.roacw.network.armorset_abilities.PacketPlaguebringerJetBoostC2S`
 - Full four-piece check.
 - Compiled values: 400 ticks (20 seconds) active; 1,800 ticks (90 seconds) cooldown.
-- The reference implementation spawns Plague Bee waves every 100 ticks (5 seconds), 1–3 bees per wave, selecting hostile targets within 24 blocks. Ashen Remnants now spawns 1–3 vanilla Bee entities on that cadence when a hostile target is nearby. The approximation sets bee attack damage to 3 and applies the existing Plague effect for 200 ticks on a bee hit. This is not the reference custom homing projectile, and dedicated Plague Bee model/animation and jet booster visuals remain outstanding. Wave-spawn code passed build #689; bee hit-effect integration is pending build #696.
+- The reference implementation spawns Plague Bee waves every 100 ticks (5 seconds), 1–3 bees per wave, selecting hostile targets within 24 blocks. Ashen Remnants now spawns 1–3 vanilla Bee entities on that cadence when a hostile target is nearby. The approximation sets bee attack damage to 3 and applies the existing Plague effect for 200 ticks on a bee hit. This is not the reference custom homing projectile, and dedicated Plague Bee model/animation and jet booster visuals remain outstanding. Wave-spawn code passed build #689; Plague Bee hit-effect event integration passed build #702.
 - Tooltip says 5 minutes; compiled 90 seconds is selected.
 
 ### Arsenal T1
@@ -51,11 +51,11 @@ Reference: owner-supplied `roacw-1.2.4.jar` (local inspection only; the JAR decl
 - Implemented in source: Auric revive and Auric Charge effect; the earlier Auric Dash approximation; Earthen Protection pulse; Plaguebringer bounded jet flight with timed vanilla-bee support waves; H/B/N keybinds and server payload. CI build #689 passed for Plaguebringer wave scheduling; build #702 passed for the Plague Bee hit-effect event API correction, and build #703 passed after reverting the experimental Auric homing changes.
 - Mars bounded flight timer/status exists in source; latest CI status must be checked for the exact main commit.
 - Arsenal shock protection remains unimplemented because the reference does not identify a narrowly targetable shock effect.
-- Custom God Killer Dart entity/model/homing is not implemented; current eight projectile approximation uses vanilla arrows.
-- Plague Bee waves and dedicated booster visuals are not implemented.
+- Custom God Killer Dart entity/model/homing is not implemented; current eight-projectile approximation uses vanilla arrows. The current dash healing is also a fixed approximation and should be corrected to 10 health plus 20% of actual damage dealt per successful hit.
+- Plague support waves currently use vanilla Bee stand-ins rather than the reference custom PlagueBeeEntity. The custom entity/model/renderer and dedicated booster/canister visuals remain outstanding.
 - Fearmonger and Distorted Envoy have no verified active ability to port.
 - Catastrophe, Cataclysm, and Demonshade still need separate approved source references and item implementation.
 - No in-game or multiplayer verification is recorded. CI compilation is not gameplay verification.
 
-## Source integrity
+## Follow-up JAR audit — 2026-12-23\n\nThe reference work list is consolidated in `docs/REFERENCE_JAR_WORK_LIST.md`. Additional direct archive inspection confirmed the Plaguebringer custom bee-wave constants (1–3 bees, 100-tick interval, 2-block spawn radius, 24-block target search), the client jetpack controller, and dedicated canister/flight visual-effects class. It also confirmed the God Killer Dart's 1.2-block proximity-hit radius, 100-tick no-target lifetime, 10-to-40-block retarget search growth, 5-tick reacquisition interval, and 100-tick God Slayer Inferno duration.\n\nThe exact owner work order is: Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, Mars / Exo-Tech, Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. Catastrophe, Cataclysm, and Demonshade are the final three.\n\n## Source integrity
 No reference JAR source code or proprietary assets were copied into Ashen Remnants. This audit records behavior/constants only.
