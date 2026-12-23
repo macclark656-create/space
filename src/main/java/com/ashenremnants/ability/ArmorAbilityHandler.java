@@ -154,6 +154,7 @@ public final class ArmorAbilityHandler {
                         player.getBoundingBox().inflate(24.0),
                         mob -> mob.isAlive() && mob.hasLineOfSight(player))
                 .stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
+        if (target == null) return;
         for (int i = 0; i < 8; i++) {
             double angle = Math.PI * 2.0 * i / 8.0;
             Vec3 offset = right.scale(Math.cos(angle) * 0.5)
@@ -162,48 +163,12 @@ public final class ArmorAbilityHandler {
             dart.setOwner(player);
             dart.setPos(center.add(offset));
             dart.setBaseDamage(8.0);
-            dart.setNoGravity(true);
-            dart.getPersistentData().putBoolean("ashenremnants_god_killer_dart", true);
-            if (target != null) dart.getPersistentData().putUUID("ashenremnants_dart_target", target.getUUID());
-            Vec3 aim = target == null ? look : target.getEyePosition().subtract(dart.position()).normalize();
+            Vec3 aim = target.getEyePosition().subtract(dart.position()).normalize();
             dart.shoot(aim.x, aim.y, aim.z, 1.4F, 0.0F);
             level.addFreshEntity(dart);
         }
     }
 
-    private static void tickGodKillerDarts(ServerPlayer player, ServerLevel level) {
-        List<Arrow> darts = level.getEntitiesOfClass(Arrow.class, player.getBoundingBox().inflate(320.0),
-                arrow -> arrow.getOwner() == player
-                        && arrow.getPersistentData().getBoolean("ashenremnants_god_killer_dart"));
-        for (Arrow dart : darts) {
-            if (dart.tickCount >= 200) { dart.discard(); continue; }
-            CompoundTag dartData = dart.getPersistentData();
-            LivingEntity target = null;
-            if (dartData.hasUUID("ashenremnants_dart_target")
-                    && level.getEntity(dartData.getUUID("ashenremnants_dart_target")) instanceof LivingEntity found
-                    && found.isAlive()) target = found;
-            if (target == null && dart.tickCount % 5 == 0) {
-                double radius = Math.min(40.0, 10.0 + 6.0 * (dart.tickCount / 20.0));
-                target = level.getEntitiesOfClass(LivingEntity.class, dart.getBoundingBox().inflate(radius),
-                                candidate -> candidate.isAlive() && candidate instanceof Enemy
-                                        && candidate != player && !player.isAlliedTo(candidate))
-                        .stream().min(Comparator.comparingDouble(dart::distanceToSqr)).orElse(null);
-                if (target != null) dartData.putUUID("ashenremnants_dart_target", target.getUUID());
-            }
-            if (target == null) { if (dart.tickCount > 100) dart.discard(); continue; }
-            if (dart.tickCount <= 6) continue;
-            Vec3 velocity = dart.getDeltaMovement();
-            double speed = velocity.length();
-            if (speed < 1.0E-5) speed = 1.4;
-            Vec3 currentDirection = velocity.normalize();
-            Vec3 desiredDirection = target.getBoundingBox().getCenter().subtract(dart.position()).normalize();
-            double angle = Math.acos(Math.max(-1.0, Math.min(1.0, currentDirection.dot(desiredDirection))));
-            double maxTurn = Math.toRadians(14.0);
-            Vec3 turned = angle <= maxTurn ? desiredDirection
-                    : currentDirection.lerp(desiredDirection, maxTurn / angle).normalize();
-            dart.setDeltaMovement(turned.scale(speed));
-        }
-    }
     public static void earthenPulse(ServerPlayer player) {
         if (!fullEarthen(player)) {
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
@@ -264,7 +229,6 @@ public final class ArmorAbilityHandler {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide()) return;
         CompoundTag data = player.getPersistentData();
         long now = now(player);
-        if (player.level() instanceof ServerLevel level) tickGodKillerDarts(player, level);
         long until = data.getLong(PLAGUE_UNTIL);
         if (until <= 0L) return;
 
