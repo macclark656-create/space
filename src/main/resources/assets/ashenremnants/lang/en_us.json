@@ -102,5 +102,13 @@
   "key.ashenremnants.plague_boost": "Plaguebringer Jet Boost",
   "effect.ashenremnants.auric_charge": "Auric Charge",
   "effect.ashenremnants.earthen_protection": "Earthen Protection",
-  "effect.ashenremnants.earthen_ally": "Earthen Protection (Ally)"
+  "effect.ashenremnants.earthen_ally": "Earthen Protection (Ally)",
+  "tooltip.ashenremnants.earthen_paladin_ability": "Full set: Press B to activate Earthen Protection. You gain 50% more armor and toughness but move 30% slower for 15 seconds. Nearby players gain 25% more armor and toughness. Cooldown: 60 seconds.",
+  "tooltip.ashenremnants.plaguebringer_ability": "Full set: Press N to activate jet flight for 20 seconds. Cooldown: 90 seconds.",
+  "tooltip.ashenremnants.exo_visor": "Visor: Night Vision while equipped.",
+  "tooltip.ashenremnants.exo_cuirass": "Cuirass: Resistance while equipped.",
+  "tooltip.ashenremnants.exo_greaves": "Greaves: Jump Boost while equipped.",
+  "tooltip.ashenremnants.exo_treads": "Treads: Slow Falling while equipped.",
+  "tooltip.ashenremnants.exo_piece": "Exo-Tech passive subsystem.",
+  "tooltip.ashenremnants.exo_full_set_flight": "Full set: Mars Flight grants up to 60 seconds of flight, followed by a 60-second recharge."
 }
