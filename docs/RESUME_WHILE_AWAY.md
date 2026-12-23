@@ -41,10 +41,11 @@ Active focus is armor first, then safe spell visuals and animations. Ashen Plate
 
 ## Active work order
 
-1. **Armor:** continue Exo-Tech validation, then Auric Tesla and Demonshade, then Catastrophe and Cataclysm after confirming requirements and mappings. Existing independently authored Auric Tesla Blockbench geometry and texture have been staged in runtime resource paths; renderer and item registration remain. Demonshade is deferred and untouched. The active lineup contains five sets; Ashen Plate and Voidweave are excluded unless explicitly approved as original non-JAR concepts. Preserve the user's recognizable flame-like Demonshade headpiece direction. Ashen Plate and Voidweave are not in the JAR and are removed from the active lineup. Author original project assets.
-2. **Spell presentation and animations:** audit existing resources, then improve safe non-weapon visual presentation and animation. Do not expand damaging combat behavior.
-3. **General validation:** validate resources, build, check CI, and separately test client/server startup and in-game rendering where possible.
-4. **Accessories:** paused. No accessory implementation work until the user requests it. Do not delete existing accessory work.
+1. **Current armor group:** finish Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, and Mars / Exo-Tech. Preserve working abilities and complete the remaining reference-backed behavior, visuals, and validation.
+2. **Final five — do not start early:** after all other armor is complete, work on Fearmonger, then Distorted Envoy, then Catastrophe, then Cataclysm, then Demonshade. Catastrophe, Cataclysm, and Demonshade must be the final three sets worked on. Keep all ten approved armor sets in the lineup; this is only a scheduling order.
+3. **Spell presentation and animations:** after the armor priorities, audit safe spell visuals and animation resources, author original assets, and validate resource paths and rendering.
+4. **General validation:** validate resources, build, check CI, and separately test client/server startup and in-game rendering where possible.
+5. **Accessories:** paused. No accessory implementation work until the user requests it. Do not delete existing accessory work.
 
 The detailed checklist is in `docs/ACTIVE_WORK_LIST.md`; the source and implementation audit is in `docs/ARMOR_COMPLETION_AUDIT.md`.
 
