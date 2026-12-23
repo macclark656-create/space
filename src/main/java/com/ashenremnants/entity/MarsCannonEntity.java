@@ -26,10 +26,10 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             net.minecraft.network.syncher.SynchedEntityData.defineId(MarsCannonEntity.class,
                     net.minecraft.network.syncher.EntityDataSerializers.INT);
     private int animationTicks;
-    private long nextAttackTick;
+    private long nextAttackTick;\n    private boolean specialSpinAttack;
 
     /** Start the existing charge/action animation sequence on the server. */
-    public boolean requestAttack() {
+    public boolean requestAttack() { return requestAttack(false); }\n\n    /** Start a railgun attack, optionally enabling the dedicated 360-degree special. */\n    public boolean requestAttack(boolean specialSpin) {
         if (!(level() instanceof ServerLevel server) || entityData.get(ANIMATION) != 1
                 || server.getGameTime() < nextAttackTick) return false;
         nextAttackTick = server.getGameTime() + 80;
@@ -124,7 +124,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
             // current lock target. The target is reacquired at fire time as well.
             // The railgun's compressed spin-swipe is a complete 360-degree sweep.
             // Emit particles throughout the animation instead of one burst after it ends.
-            if (isRailgun() && entityData.get(ANIMATION) == 3 && animationTicks > 0) {
+            if (isRailgun() && specialSpinAttack && entityData.get(ANIMATION) == 3 && animationTicks > 0) {
                 spawnRailgunSpinEffect(level, 43 - animationTicks);
             }
             if (!isRailgun() && entityData.get(ANIMATION) == 2 && animationTicks % 2 == 0) {
@@ -141,7 +141,7 @@ public abstract class MarsCannonEntity extends Entity implements software.bernie
                     setAnimationState(3, isRailgun() ? 43 : 20);
                     performGameAttack(owner, level);
                 }
-                else setAnimationState(1, 0);
+                else {\n                    setAnimationState(1, 0);\n                    specialSpinAttack = false;\n                }
             }
         }
     }
