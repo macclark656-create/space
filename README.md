@@ -48,6 +48,6 @@ GitHub Actions performs dependency setup and builds the JAR.
 
 ## Verification status
 
-- CI compilation is not gameplay verification. Check the latest GitHub Actions run for the exact commit before claiming build success.
+- **CI build:** GitHub Actions build #684 succeeded on commit `1ba7f7bba8f293a5aaab790e4a681b42564d46ff` ([run #684](https://github.com/macclark656-create/space/actions/runs/51389292951)); JAR packaging and artifact upload passed. This confirms compilation only, not gameplay.
 - In-game and multiplayer verification of armor abilities is not yet recorded.
 - See `PROGRESS.md`, `KNOWN_ISSUES.md`, and `DEVELOPMENT_ROADMAP.md` for current status.
