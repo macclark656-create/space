@@ -26,6 +26,12 @@ public final class MarsCannonsClient {
     private static final class CannonRenderer extends GeoEntityRenderer<MarsCannonEntity> {
         CannonRenderer(EntityRendererProvider.Context context) {
             super(context, new CannonModel());
+            // The source RoACW cannon geometry spans several blocks at native
+            // GeckoLib scale. Shrink the rendered follower so it stays beside
+            // the player instead of filling the first-person/third-person view.
+            this.scaleWidth = 0.42F;
+            this.scaleHeight = 0.42F;
+            this.shadowRadius = 0.25F;
             addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
         }
     }
