@@ -25,6 +25,7 @@ public final class MarsCannonsClient {
     private static final class CannonRenderer extends GeoEntityRenderer<MarsCannonEntity> {
         CannonRenderer(EntityRendererProvider.Context context) {
             super(context, new CannonModel());
+            addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
         }
     }
 
