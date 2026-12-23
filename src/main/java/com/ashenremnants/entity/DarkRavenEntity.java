@@ -31,6 +31,7 @@ public class DarkRavenEntity extends PathfinderMob {
     private int windup, dash, cooldown, lostSight, unreachableTicks;
     private UUID unreachableId;
     private double chargeCeilingY;
+    private boolean rolledTeleportThisWindow;
     private Vec3 destination;
     private Vec3 chargeDirection = Vec3.ZERO;
     private final Set<UUID> victims = new HashSet<>();
@@ -81,7 +82,7 @@ public class DarkRavenEntity extends PathfinderMob {
             if (!valid(target, owner)) target = null;
             setTarget(target);
             windup = dash = 0;
-            victims.clear(); lostSight = 0;
+            victims.clear(); lostSight = 0; rolledTeleportThisWindow = false;
         }
         if (target == null) {
             phase(0);
@@ -137,7 +138,9 @@ public class DarkRavenEntity extends PathfinderMob {
         } else if (cooldown == 0) {
             phase(0);
             double distance = distanceTo(target);
-            if (distance > 0 && distance < 24 && random.nextFloat() < 0.2f) {
+            if (!rolledTeleportThisWindow) {
+                rolledTeleportThisWindow = true;
+                if (random.nextFloat() < 0.2f) {
                 for (int attempt = 0; attempt < 8; attempt++) {
                     double angle = random.nextDouble() * Math.PI * 2;
                     double radius = 3 + random.nextDouble() * 3;
@@ -148,6 +151,7 @@ public class DarkRavenEntity extends PathfinderMob {
                         break;
                     }
                 }
+            }
             }
             if (distance <= 10) { windup = 8; phase(1); }
             else getMoveControl().setWantedPosition(target.getX(), target.getY() + 1.75, target.getZ(), 0.35);
@@ -170,6 +174,7 @@ public class DarkRavenEntity extends PathfinderMob {
         dash = windup = 0;
         phase(0);
         cooldown = 15 + random.nextInt(21);
+        rolledTeleportThisWindow = false;
         victims.clear();
         setDeltaMovement(Vec3.ZERO);
         if (blocked && getTarget() != null) {
