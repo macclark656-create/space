@@ -1,3 +1,17 @@
+
+
+## Armor lineup and ability implementation — 2026-12-23
+
+- Owner-approved armor lineup expanded to ten sets in Issue #3, `PROJECT_REQUIREMENTS.md`, and `README.md`: Catastrophe, Cataclysm, Auric Tesla, Demonshade, Exo-Tech/Mars, Earthen Paladin, Plaguebringer, Arsenal T1, Fearmonger, and Distorted Envoy.
+- Source audit is documented in `docs/armor-abilities-reference-audit.md`. The supplied JAR contains armor class groups for Auric Tesla, Mars, Earthen Paladin, Plaguebringer, Arsenal T1, Fearmonger, and Distorted Envoy. Catastrophe, Cataclysm, and Demonshade remain owner-approved project sets but were not found in the JAR armor package.
+- Implemented in source: Auric Tesla chestplate revive (10 health/5 hearts, 15-second Auric Charge, exhaustion-based revive lockout), Auric Charge attribute bonuses/healing, full-set Auric Dash with eight projectile approximations and forward damage/healing, full-set Earthen pulse and ally buffs, and full-set Plaguebringer 20-second flight activation with 90-second cooldown.
+- Added controls: H = Auric Dash, B = Earthen Protection, N = Plaguebringer Jet Boost. Requests are sent to the server; armor and cooldown checks are server-side.
+- Compiled reference values used where tooltips conflict: Auric dash 600 ticks (30 seconds) vs 1-minute tooltip; Earthen 300 ticks active / 1,200 ticks cooldown (15 seconds / 60 seconds) vs 5-minute tooltip; Plaguebringer 400 ticks active / 1,800 ticks cooldown (20 seconds / 90 seconds) vs 5-minute tooltip.
+- Mars limited flight remains 60 seconds airborne / 60 seconds recharge with status display in source.
+- Not implemented yet: Arsenal's narrowly scoped shock protection (no dedicated shock effect/handler found in the inspected JAR), custom God Killer Dart entity/homing/model (current eight arrows are a gameplay approximation), Plague Bee waves/booster visuals, and missing Catastrophe/Cataclysm/Demonshade armor item/ability references. Fearmonger and Distorted Envoy have no confirmed special armor ability in the inspected classes.
+- The first effect-registration build failed because the ally effect source file had not yet been created at that commit; subsequent commits add the missing class. Build #671 succeeded for the ability-handler commit, while builds for the final follow-up commits are still being checked.
+- No in-game or multiplayer verification has been performed. A successful CI build will confirm compilation/package only.
+
 # Ashen Remnants — implementation status
 
 ## Arsenal T1 build checkpoint — 2026-12-21
