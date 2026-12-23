@@ -131,10 +131,16 @@ public final class ArmorAbilityHandler {
                 target -> target != player && target.isAlive() && !player.isAlliedTo(target));
         float healing = 0.0F;
         for (LivingEntity target : targets) {
+            float healthBefore = target.getHealth();
+            float absorptionBefore = target.getAbsorptionAmount();
             if (target.hurt(player.damageSources().playerAttack(player), 30.0F)) {
-                healing += 16.0F; // compiled source: 30 damage, then 10 + 20% damage returned as healing
+                // Base heal plus 20% of damage actually removed from health/absorption.
+                float damageDealt = Math.max(0.0F,
+                        healthBefore + absorptionBefore
+                                - target.getHealth() - target.getAbsorptionAmount());
+                healing += 10.0F + damageDealt * 0.20F;
+                target.knockback(1.2, -dash.x, -dash.z);
             }
-            target.knockback(1.2, -dash.x, -dash.z);
         }
         if (healing > 0.0F) player.heal(healing);
 
