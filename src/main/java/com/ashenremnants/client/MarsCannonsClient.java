@@ -46,7 +46,7 @@ public final class MarsCannonsClient {
         }
 
         @Override public ResourceLocation getAnimationResource(MarsCannonEntity entity) {
-            return asset("animations/entity/armorset_summon/" + name(entity) + ".animation.json");
+            return asset("animations/entity/armorset_summon/mars_cannons.animation.json");
         }
     }
 }
