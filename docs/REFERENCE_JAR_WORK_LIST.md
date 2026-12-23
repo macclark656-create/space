@@ -233,3 +233,79 @@ Accessories remain paused. Do not expand accessory work.
 - Arsenal T1: tooltip describes self-shock protection, but the inspected JAR does not expose a clearly identifiable shock handler.
 - Fearmonger and Distorted Envoy: armor models/items are present, but no confirmed special armor ability was identified.
 - Catastrophe, Cataclysm, Demonshade: no matching armor implementation was found in this reference JAR; separate owner-approved references are required.
+
+
+## Direct archive inventory checkpoint — 2026-12-23
+
+This checkpoint was produced by directly opening the supplied `/mnt/data/roacw-1.2.4.jar`, enumerating every ZIP entry, and parsing the class-file structure of every compiled class. It is an archive inventory and class-signature index, **not** a claim that every method's bytecode behavior has been decompiled and understood.
+
+### Archive-wide counts
+
+| Entry type | Count |
+|---|---:|
+| Total ZIP entries, including directories | 1,341 |
+| Compiled `.class` files | 443 |
+| JSON resources | 379 |
+| PNG textures/sprites | 230 |
+| OGG audio files | 40 |
+| `.mcmeta` files | 36 |
+| Other files (manifest, config, shaders, metadata) | 5 |
+
+The class-file structure pass parsed all 443 classes without a class-file parsing error. It indexed **3,496 methods** and **1,902 fields**, including nested/inner classes. The classes are in the `net.kamaarion.roacw` namespace. This establishes complete class-file inventory coverage, not complete behavioral inspection.
+
+### Resource groups confirmed in the archive
+
+| Resource group | Count |
+|---|---:|
+| `assets/roacw/textures` | 264 |
+| `assets/roacw/models` | 143 |
+| `assets/roacw/geo` | 59 |
+| `assets/roacw/animations` | 22 |
+| `assets/roacw/attack_animations` | 7 |
+| `assets/roacw/particles` | 6 |
+| `assets/roacw/shaders` | 3 |
+| `data/roacw/recipes` | 56 |
+| `data/roacw/loot_modifiers` | 17 |
+| `data/roacw/tags` | 13 |
+| `data/roacw/loot_tables` | 8 |
+| `data/roacw/worldgen` | 4 |
+| `data/roacw/forge` | 4 |
+| `data/roacw/curios` | 3 |
+| `data/roacw/irons_spellbooks` | 2 |
+| `data/roacw/spawn_gates` | 2 |
+
+Additional data namespaces include Curios, Forge, Minecraft, and Cataclysm. The archive also contains blockstates, sounds metadata, model files, shader programs, language data, tags, recipes, loot, and world-generation definitions.
+
+### Compiled system families found
+
+The 443-class index includes, among other groups:
+
+- Main mod/configuration and client setup.
+- Client input/key mappings, custom fire rendering/synchronization, rarity tooltips, affinity-ring rendering, scroll models, shaders, and glow layers.
+- Armor items/models/renderers/layers for Auric Tesla, Arsenal T1, Earthen Paladin, Fearmonger, Distorted Envoy, Mars, and Plaguebringer.
+- Armor ability packets for Auric Tesla, Earthen Paladin, Plaguebringer, and Mars cannons.
+- Mars railgun and unstable-energy cannon entities, models, renderers, glow and outline layers.
+- God Killer Dart and Plague Bee entities, models, and renderers.
+- Earthen Paladin mob, Plague Charger, summons, projectiles, and spell entities.
+- Effects including Auric Charge/Exhaustion/Rebuke, Plague, Dread, Horrified, Dragonfire, Shadowflame, Voidfrost, and others.
+- Spell classes for Exo, fire, geo, holy, ice, lightning, and nature schools.
+- Item/weapon classes, Curios, registry classes, recipes, progression gates, loot injection, particles, sounds, and world generation.
+
+### Metadata and compatibility
+
+The archive's `META-INF/mods.toml` declares mod ID `roacw`, version `1.2.4`, license `All Rights Reserved`, Forge loader version `[47,)`, and dependencies including Iron's Spells & Spellbooks 1.20.1-era APIs. The manifest identifies the build as `roacw-1.20.1`. Ashen Remnants targets NeoForge 1.21.1, so direct API/resource compatibility must not be assumed.
+
+### Behavioral inspection coverage and remaining audit work
+
+- [x] Enumerated all 1,341 ZIP entries.
+- [x] Counted and classified all file extensions and major resource groups.
+- [x] Parsed all 443 class-file structures; indexed all fields and methods.
+- [x] Confirmed the armor, cannon, God Killer Dart, Plague Bee, effect, spell, and network class families exist.
+- [x] Rechecked current Ashen Remnants armor ability source and registration files for the first five scheduled sets.
+- [ ] Complete method-by-method bytecode inspection for all relevant non-armor systems.
+- [ ] Complete cross-reference tracing from every registry entry through packet/event/entity/effect/render/resource.
+- [ ] Complete per-resource semantic inspection of every model, texture, sound, recipe, tag, loot, and worldgen definition.
+- [ ] Complete current-project feature comparison outside the armor/spell areas, including all weapons, bosses, progression, and world generation.
+- [ ] Record any class or resource that remains uninspected, ambiguous, or unmapped.
+
+**Audit status: archive inventory COMPLETE; full behavioral/decompilation audit IN PROGRESS.** Do not mark Milestone 1 complete until the remaining unchecked behavioral tasks are evidenced.
