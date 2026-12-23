@@ -3,6 +3,7 @@ package com.ashenremnants.ability;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -19,11 +20,40 @@ public final class MarsCannonsSessions {
     private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
     private record Session(ServerLevel level, Entity railgun, Entity energy) {}
 
+    /**
+     * Spawn a fresh visual pair on the server thread. Factories must create new,
+     * unspawned entities in the owner's level. No factory is called while a
+     * session or cooldown prevents activation. A partial spawn is rolled back.
+     */
+    public static boolean summon(ServerPlayer owner, Supplier<? extends Entity> railFactory,
+                                 Supplier<? extends Entity> energyFactory) {
+        UUID id = owner.getUUID();
+        ServerLevel level = owner.serverLevel();
+        if (!MarsCannonsArmor.hasFullSet(owner) || ACTIVE.containsKey(id)
+                || level.getServer().overworld().getGameTime() < COOLDOWNS.getOrDefault(id, 0L)) return false;
+        Entity rail = railFactory.get();
+        Entity energy = energyFactory.get();
+        if (rail == null || energy == null || rail == energy
+                || rail.level() != level || energy.level() != level
+                || rail.isRemoved() || energy.isRemoved()) return false;
+        boolean attached = false;
+        try {
+            if (!level.addFreshEntity(rail) || !level.addFreshEntity(energy)) return false;
+            attached = attach(owner, rail, energy);
+            return attached;
+        } finally {
+            if (!attached) {
+                rail.discard();
+                energy.discard();
+            }
+        }
+    }
+
     /** Accept only a complete, distinct pair in the owner's current level. */
     public static boolean attach(ServerPlayer owner, Entity railgun, Entity energy) {
         UUID id = owner.getUUID();
         if (!MarsCannonsArmor.hasFullSet(owner) || ACTIVE.containsKey(id)
-                || owner.serverLevel().getGameTime() < COOLDOWNS.getOrDefault(id, 0L)
+                || owner.serverLevel().getServer().overworld().getGameTime() < COOLDOWNS.getOrDefault(id, 0L)
                 || railgun == energy || railgun.isRemoved() || energy.isRemoved()
                 || railgun.level() != owner.level() || energy.level() != owner.level()
                 || railgun.getUUID().equals(energy.getUUID())) return false;
@@ -43,7 +73,7 @@ public final class MarsCannonsSessions {
         if (s == null) return;
         s.railgun().discard();
         s.energy().discard();
-        COOLDOWNS.put(owner.getUUID(), owner.serverLevel().getGameTime() + Math.max(0, cooldownTicks));
+        COOLDOWNS.put(owner.getUUID(), owner.serverLevel().getServer().overworld().getGameTime() + Math.max(0, cooldownTicks));
     }
 
     public static void onServerTick(ServerTickEvent.Post event) {
