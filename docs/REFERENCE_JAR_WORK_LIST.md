@@ -309,3 +309,34 @@ The archive's `META-INF/mods.toml` declares mod ID `roacw`, version `1.2.4`, lic
 - [ ] Record any class or resource that remains uninspected, ambiguous, or unmapped.
 
 **Audit status: archive inventory COMPLETE; full behavioral/decompilation audit IN PROGRESS.** Do not mark Milestone 1 complete until the remaining unchecked behavioral tasks are evidenced.
+
+
+## Targeted bytecode verification — 2026-12-23
+
+In addition to the archive-wide class-structure pass, targeted `javap -p -c -constants` inspection was performed for the following reference classes:
+
+- `events.ServerEvents`
+- `network.armorset_abilities.PacketAuricTeslaDashC2S`
+- `network.armorset_abilities.PacketEarthenPaladinPulseC2S`
+- `network.armorset_abilities.PacketPlaguebringerJetBoostC2S`
+- `items.armor.marsarmorset.MarsArmorFlightHandler`
+- `items.armor.plaguebringerarmorset.PlaguebringerJetpackController`
+- `entity.projectile.plague_bee.PlagueBeeEntity`
+- `entity.projectile.god_killer_dart.GodKillerDartEntity`
+- `entity.armorset_summon.railgun_cannon.RailgunCannonEntity`
+- `items.armor.arsenalt1armorset.ArsenalT1ArmorItem`
+- `items.armor.fearmongerarmorset.FearmongerArmorItem`
+- `items.armor.distortedenvoyarmorset.DistortedEnvoyArmorItem`
+
+### Additional confirmed bytecode details
+
+- Auric revive is chestplate-only, excludes damage tagged as bypassing invulnerability, restores 10 health, and applies Auric Charge for 300 ticks. The source handler also checks the Auric Exhaustion effect before allowing another revive.
+- Auric Dash bytecode confirms eight registered God Killer Dart entities, initial target search of 24 blocks, dart launch speed 1.4, 600-tick cooldown, dash velocity magnitude 4.0, forward hit damage 30, knockback 1.2, and successful-hit healing formula of 10 health plus 20% of damage dealt.
+- God Killer Dart class constants confirm 200-tick maximum life, 8 damage, 6-tick homing delay, 1.2-block hit radius, 100-tick no-target maximum, retarget search beginning at 10 blocks and growing by 6 blocks per second to 40 blocks, 5-tick retarget interval, and 100-tick God Slayer Inferno duration.
+- Earthen pulse constants confirm 1,200-tick cooldown, 300-tick duration, 10-block radius, wearer +50% armor/toughness and -30% speed, and nearby player +25% armor/toughness.
+- Plaguebringer packet constants confirm 1,800-tick cooldown, 400-tick active duration, 100-tick bee interval, 1–3 bees per wave, 2-block spawn radius, and 24-block target search. The packet's compiled debug/status string says "30s Flight" while the actual duration constant is 400 ticks (20 seconds); the constant is the behavioral baseline and the text is a discrepancy to record.
+- The source uses a dedicated `PlagueBeeEntity`, not vanilla Bee, and a client-side `PlaguebringerJetpackController` for directional movement. The entity class has a 3.0 base damage constant and 200-tick plague duration.
+- Arsenal T1 class inspection confirms an armor item implementation, but no exact self-shock effect mapping was established by this targeted pass.
+- Fearmonger and Distorted Envoy armor item classes are present. This targeted inspection did not establish a dedicated special ability for either.
+
+These targeted classes add useful behavior evidence but do not complete the audit of all 443 class implementations. Continue inspecting the remaining event, registry, entity, effect, spell, weapon, Curios, progression, client-rendering, and world-generation bytecode families.
