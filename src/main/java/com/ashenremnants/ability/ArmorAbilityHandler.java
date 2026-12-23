@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.AABB;
@@ -21,6 +22,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.Comparator;
@@ -73,6 +75,14 @@ public final class ArmorAbilityHandler {
                 && player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLAGUEBRINGER_CHESTPLATE.get())
                 && player.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.PLAGUEBRINGER_LEGGINGS.get())
                 && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.PLAGUEBRINGER_BOOTS.get());
+    }
+
+    @SubscribeEvent
+    public static void onPlagueBeeHit(LivingHurtEvent event) {
+        if (event.getSource().getEntity() instanceof Bee bee
+                && bee.getPersistentData().hasUUID("ashenremnants_plague_owner")) {
+            event.getEntity().addEffect(new MobEffectInstance(ModEffects.PLAGUE, 200, 0));
+        }
     }
 
     @SubscribeEvent
@@ -303,6 +313,8 @@ public final class ArmorAbilityHandler {
             Bee bee = new Bee(net.minecraft.world.entity.EntityType.BEE, level);
             bee.setPos(x, y, z);
             bee.setTarget(target);
+            bee.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(3.0);
+            bee.getPersistentData().putUUID("ashenremnants_plague_owner", player.getUUID());
             Vec3 initial = target.getEyePosition().subtract(bee.position()).normalize().scale(0.8);
             bee.setDeltaMovement(initial);
             level.addFreshEntity(bee);
