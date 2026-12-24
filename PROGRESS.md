@@ -343,3 +343,15 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - **Reference audit — PARTIAL:** the archive inventory and class-structure parse are recorded, but this session did not perform a new method-by-method JAR audit. Existing source findings remain evidence from earlier inspection, not a newly completed audit.
 - **Current CI evidence:** workflow run [51458243656](https://github.com/macclark656-create/space/actions/runs/51458243656) completed successfully for source commit `148b873d3007c289fc8d80d37a1999f2d1e3c26e`. Java 21 setup, dependency fetch, resource generation, resource validation, Gradle build, JAR packaging, reference extraction, and JAR audit steps passed. This does not establish in-game, dedicated-server, or multiplayer correctness.
 - **Work performed in this checkpoint:** refreshed the README's stale CI reference. No gameplay source code was changed in this checkpoint.
+
+
+## Auric God Killer Dart development — 2026-12-24
+
+- **Reference status:** existing notes support eight darts, 24-block initial target search, 8 damage, 1.4 launch speed, 6-tick homing delay, 200-tick maximum lifetime, and 600-tick dash cooldown. The 14-degree turn cap is carried forward from the supplied task notes and was not independently re-extracted in this session. God Slayer Inferno and proximity-hit behavior remain UNVERIFIED.
+- **Code changes:** added `GodKillerDartEntity`, `ModGodKillerDarts`, and client renderer registration. Registered the entity in the main mod constructor. Replaced the eight vanilla Arrow spawns in `ArmorAbilityHandler` with eight custom darts, including the no-target case.
+- **Safety/correctness behavior:** server performs steering and hit damage; stale, dead, non-monster, or unavailable target references are cleared; owner/allied targets are rejected; darts expire after 200 ticks. Vanilla entity tracking synchronizes movement.
+- **Visual status:** APPROXIMATION. The renderer still uses the vanilla arrow model; original dart geometry/texture remains unfinished.
+- **Effect status:** God Slayer Inferno and proximity-hit behavior are UNVERIFIED and were not invented.
+- **Preserved:** Auric dash speed, 600-tick cooldown, forward hit area, 30-damage dash hit, knockback, and corrected 10 + 20% measured-damage healing.
+- **Validation:** no local Gradle build or in-game test was possible in this environment. GitHub Actions must validate the pushed source. Dedicated-server and multiplayer runtime behavior remain UNVERIFIED.
+- **Reference audit:** remains PARTIAL; no claim of a complete method-by-method JAR audit.
