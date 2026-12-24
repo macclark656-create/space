@@ -371,7 +371,7 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Added a new independently authored 32×16 gold/brass/cyan texture under src/main/resources/assets/ashenremnants/textures/entity/projectile/god_killer_dart.png. Did not reuse the root-level reference-shaped dart assets.
 - CI run #754 passed on 867f36cc74a336dfa7a12b77d152db6207ac6e93 (resource validation, Java compilation, JAR packaging, asset inventory and JAR audit all passed). This run predates the original model and texture.
 - CI runs #755, #756 and #757 were started for the model, renderer and texture commits respectively; their final results are pending. No local Gradle or in-game test was performed.
-- Auric armor source review: four separate inventory item models/textures exist; GeoArmorRenderer binds runtime geometry, armor texture and an auto-glow layer. The full-set Dash checks all four armor slots. Revive currently checks chestplate only, restores 10 health, grants 300 ticks of Auric Charge, and sets a 6,150-tick (5m 15s) revive lockout. These source facts are not runtime verified.
+- Auric armor source review: four separate inventory item models/textures exist; GeoArmorRenderer binds runtime geometry, armor texture and an auto-glow layer. The full-set Dash checks all four armor slots. Revive currently checks chestplate only, restores 10 health, grants 300 ticks of Auric Charge, and sets a 6,300-tick (5m 15s) revive lockout. These source facts are not runtime verified.
 - Remaining Auric work: verify revive/cooldown against the reference, test actual armor fit/glow and all four inventory icons in-game, verify recipes/progression, and finish the dart effect/proximity/retarget evidence audit. Full JAR method audit remains PARTIAL.
 
 
@@ -386,3 +386,10 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 
 - CI #761 confirmed the model class signature fix but found the renderer call still used the old eight-argument renderToBuffer overload. Corrected it to the Minecraft 1.21.1 five-argument form and passed packed white color 0xFFFFFFFF. Commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa.
 - CI #765 is queued for the corrected renderer. Build status remains UNVERIFIED until it passes.
+
+
+## Auric Tesla craftability audit — 2026-12-24
+
+- Confirmed four Auric Tesla armor items are registered and each has a separate inventory model and texture. The armor item class uses the Auric Tesla material and durability multiplier 45; the renderer binds the runtime geometry, armor texture, idle animation, and automatic glow layer.
+- Repository resource-tree check found only auric_codex.json under the Auric recipe name search. Dedicated Auric Tesla armor crafting recipes were not found in src/main/resources/data/ashenremnants/recipe; mark armor recipes MISSING pending source recipe evidence and progression mapping. Do not invent recipe ingredients.
+- Corrected the revive lockout arithmetic in this log: 20 × (15 + 60 × 5) = 6,300 ticks = 315 seconds = 5 minutes 15 seconds.
