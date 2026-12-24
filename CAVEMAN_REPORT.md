@@ -70,3 +70,15 @@
 - A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
 - A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
 - No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
+
+
+## Follow-up source check — 2026-12-24
+
+- Darts look for Monsters, but their close-hit check can hit other living things too. The code also blocks the owner and allies. We do not know if the reference does the same, so this stays **UNVERIFIED**.
+- The dart uses normal Minecraft projectile tracking. Its renderer is marked client-only. This is code inspection, not proof that a dedicated server or multiplayer game works.
+- God Slayer Inferno: still only known to last 100 ticks. What starts it and what it does are **UNKNOWN**.
+- Auric Exhaustion: no active effect is registered. The loose icon does not prove the effect or permission to use that image. Nothing was added.
+- The capeless model is not a required option in Issue #3. The cape model remains active.
+- The four Auric armor recipes and repair material are still missing. No ingredients were guessed.
+- No automated test folder exists. Armor fit, glow, animation, cape, server startup, and multiplayer still need real game tests.
+- No gameplay code changed during this source-check checkpoint.
