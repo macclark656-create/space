@@ -408,3 +408,16 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 
 - CI #772 failed compileJava because the target predicate compared Monster directly with GodKillerDartEntity, which Java correctly rejects as incomparable types.
 - Removed that impossible comparison while retaining owner exclusion, liveness, removed-state, same-level, and alliance checks. Fix commit f0b92cd812026696ac29f441c56eabd46a746632. Follow-up CI is pending.
+
+
+## Auric Tesla continuation — 2026-12-24
+
+- Rechecked live main, Issue #3, the current entity/ability/effect/item/renderer/registration sources, armor geometry, texture/model resource tree, recipe tree, and latest CI.
+- CI #783 passed on 841ef70e970e04950cac9a35095580af18b835cf: compileJava, jar, build, and workflow resource validation succeeded. test reported NO-SOURCE. This is build/package verification only.
+- Refined God Killer Dart targeting: initial 24-block acquisition and reacquisition now apply squared-distance filters, so the declared radii are not merely AABB extents.
+- Added original server-sent electric/End Rod impact particles for successful entity hits and block impacts; existing electric-spark trail remains.
+- The two latest code commits are cb6c04f902e06fe93f5c817da266b3f4ac90a960 (reacquisition radius and impact visuals) and 9b7fc5e2086abb40a962027432e457d061a21678 (true 24-block initial acquisition distance). A further proximity-distance refinement is 91c8c5d1f55c0d8de53c6b1baae0e39ebdcde6ac. These commits require their own CI verification.
+- Existing reference audit records God Slayer Inferno duration as 100 ticks, but not its trigger/effect/stacking/visual mechanics. It remains UNVERIFIED and is not guessed.
+- Auric runtime armor geometry is 41 bones / 74 cubes at 256×256; the older Blockbench draft is 13 bones / 19 cubes at 128×128. Four separate item models/textures, runtime texture, glow mask, renderer, and idle animation resource exist. In-game fit, emissive output, and animation playback remain UNVERIFIED.
+- Armor material currently uses reference stats (13/18/16/13 protection, enchantability 18, durability multiplier 45, toughness 10, zero knockback resistance) and Ingredient.EMPTY for repair. No dedicated Auric armor recipes exist in the current recipe tree; do not invent recipe ingredients/progression.
+- Revive and Dash source values remain documented in docs/REFERENCE_ARMOR_AUDIT.md. No in-game, dedicated-server, or multiplayer test has been run.
