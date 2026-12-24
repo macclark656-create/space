@@ -94,8 +94,11 @@ public final class ArmorAbilityHandler {
         if (!player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.AURIC_TESLA_CHESTPLATE.get())) return;
 
         CompoundTag data = player.getPersistentData();
+        startAuricExhaustionIfChargeEnded(player, data);
         long now = now(player);
-        if (data.getLong(AURIC_REVIVE_READY) > now) return;
+        if (player.hasEffect(ModEffects.AURIC_CHARGE)
+                || player.hasEffect(ModEffects.AURIC_EXHAUSTION)
+                || data.getLong(AURIC_REVIVE_READY) > now) return;
 
         data.putLong(AURIC_REVIVE_READY, now + AURIC_REVIVE_COOLDOWN);
         data.putBoolean(AURIC_CHARGE_TRACKED, true);
@@ -243,13 +246,7 @@ public final class ArmorAbilityHandler {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide()) return;
         CompoundTag data = player.getPersistentData();
 
-        // The reference applies Auric Exhaustion when the 15-second Charge ends.
-        // Keep the persistent revive deadline as a second guard against early effect removal.
-        if (data.getBoolean(AURIC_CHARGE_TRACKED) && !player.hasEffect(ModEffects.AURIC_CHARGE)) {
-            data.putBoolean(AURIC_CHARGE_TRACKED, false);
-            player.addEffect(new MobEffectInstance(ModEffects.AURIC_EXHAUSTION,
-                    20 * 60 * 5, 0, false, true, true));
-        }
+        startAuricExhaustionIfChargeEnded(player, data);
 
         long now = now(player);
         long until = data.getLong(PLAGUE_UNTIL);
@@ -305,6 +302,17 @@ public final class ArmorAbilityHandler {
             Vec3 initial = target.getEyePosition().subtract(bee.position()).normalize().scale(0.8);
             bee.setDeltaMovement(initial);
             level.addFreshEntity(bee);
+        }
+    }
+
+    private static void startAuricExhaustionIfChargeEnded(ServerPlayer player, CompoundTag data) {
+        // The reference starts a five-minute exhaustion effect when the 15-second Charge ends.
+        // The persistent deadline remains as a secondary guard; the effect also preserves the
+        // lockout across logout because active potion effects pause while the player is offline.
+        if (data.getBoolean(AURIC_CHARGE_TRACKED) && !player.hasEffect(ModEffects.AURIC_CHARGE)) {
+            data.putBoolean(AURIC_CHARGE_TRACKED, false);
+            player.addEffect(new MobEffectInstance(ModEffects.AURIC_EXHAUSTION,
+                    20 * 60 * 5, 0, false, true, true));
         }
     }
 
