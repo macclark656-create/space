@@ -250,6 +250,44 @@ for path in animation_files:
         if not isinstance(bones, dict):
             errors.append(f"{path.relative_to(ROOT)}: animation {name!r} has no bones object")
 
+
+# The renderer selects this runtime geometry and this idle animation. Validate
+# their bone-channel contract together: valid JSON alone does not catch a
+# typo or stale animation target that GeckoLib cannot resolve on the model.
+auric_animation = ASSETS / "ashenremnants" / "animations" / "auric_tesla_armor.animation.json"
+if not auric_animation.is_file():
+    errors.append(f"required Auric Tesla animation is missing: {auric_animation.relative_to(ROOT)}")
+else:
+    animation_data = read_json(auric_animation)
+    runtime_data = read_json(auric_geo) if auric_geo.is_file() else None
+    runtime_bones = set()
+    if isinstance(runtime_data, dict):
+        for geometry in runtime_data.get("minecraft:geometry", []):
+            if isinstance(geometry, dict):
+                for bone in geometry.get("bones", []):
+                    if isinstance(bone, dict) and isinstance(bone.get("name"), str):
+                        runtime_bones.add(bone["name"])
+    if isinstance(animation_data, dict):
+        animation_map = animation_data.get("animations")
+        if not isinstance(animation_map, dict) or not animation_map:
+            errors.append(f"{auric_animation.relative_to(ROOT)}: missing non-empty animations object")
+        else:
+            for animation_name, animation in animation_map.items():
+                channels = animation.get("bones") if isinstance(animation, dict) else None
+                if not isinstance(channels, dict) or not channels:
+                    errors.append(
+                        f"{auric_animation.relative_to(ROOT)}: animation {animation_name!r} "
+                        "must target at least one named bone"
+                    )
+                    continue
+                for bone_name in channels:
+                    if bone_name not in runtime_bones:
+                        errors.append(
+                            f"{auric_animation.relative_to(ROOT)}: animation {animation_name!r} "
+                            f"targets missing runtime geometry bone {bone_name!r}"
+                        )
+
+
 if errors:
     print("Resource validation failed:")
     for error in errors:
