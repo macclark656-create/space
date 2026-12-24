@@ -131,3 +131,11 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 - A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
 - A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
 - No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
+
+
+## Auric Tesla follow-up verification — 2026-12-24
+
+- Rechecked `main` at `e9d5253a0f8e53c9568daa9580aa4c80fe635f6d`. The active `AuricTeslaArmorRenderer` selects `geo/armor/auric_tesla_armor_runtime.geo.json`, the Auric base texture, and the Auric animation, and adds `AutoGlowingGeoLayer`. This verifies source wiring only; helmet/body, shoulder/arm, leg/boot alignment, front/side/back appearance, glow output, idle playback, and cape behavior remain **UNVERIFIED** in-game.
+- `ModItems` registers four Auric Tesla armor items. The root-level capeless geometry is not selected by the renderer or active runtime resource path. Master Issue #3 does not require a capeless option; do not add a switch without a separate owner requirement.
+- No Auric armor-piece recipes or repair ingredient were verified in this pass. Do not invent recipe inputs, repair materials, or progression gates.
+- No gameplay source changes were made during this checkpoint.
