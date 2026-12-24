@@ -48,9 +48,7 @@ public final class GodKillerDartModel extends EntityModel<GodKillerDartEntity> {
     @Override
     public void renderToBuffer(com.mojang.blaze3d.vertex.PoseStack poseStack,
                                com.mojang.blaze3d.vertex.VertexConsumer buffer,
-                               int packedLight, int packedOverlay,
-                               int red, int green, int blue, int alpha) {
-        root.render(poseStack, buffer, packedLight, packedOverlay,
-                red / 255.0F, green / 255.0F, blue / 255.0F, alpha / 255.0F);
+                               int packedLight, int packedOverlay, int packedColor) {
+        root.render(poseStack, buffer, packedLight, packedOverlay, packedColor);
     }
 }
