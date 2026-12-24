@@ -23,6 +23,9 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, com.ashenremnants.effect.AuricChargeEffect> AURIC_CHARGE =
             EFFECTS.register("auric_charge", com.ashenremnants.effect.AuricChargeEffect::new);
 
+    public static final DeferredHolder<MobEffect, com.ashenremnants.effect.AuricExhaustionEffect> AURIC_EXHAUSTION =
+            EFFECTS.register("auric_exhaustion", com.ashenremnants.effect.AuricExhaustionEffect::new);
+
     public static final DeferredHolder<MobEffect, com.ashenremnants.effect.EarthenProtectionEffect> EARTHEN_PROTECTION =
             EFFECTS.register("earthen_protection", com.ashenremnants.effect.EarthenProtectionEffect::new);
 
