@@ -43,3 +43,12 @@
 - A small idle animation moves mask and shoulder details.
 - The current model includes a cape. A capeless switch is not connected.
 - The game still needs to be opened to check how all this looks.
+
+
+**Revive cooldown fix**
+- The 5 minute 15 second cooldown now counts while the player is in the game.
+- Logging out does not burn the cooldown away.
+- Cooldown data is copied when the player respawns.
+- The 15-second Charge still works.
+- The separate Exhaustion icon/effect is not copied yet because its exact behavior and a proper original icon are not confirmed.
+- CI #812 passed for the timer change. CI #813 checks the respawn fix.
