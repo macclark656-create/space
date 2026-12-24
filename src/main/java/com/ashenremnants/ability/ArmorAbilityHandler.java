@@ -159,7 +159,9 @@ public final class ArmorAbilityHandler {
 
         Monster target = level.getEntitiesOfClass(Monster.class,
                         player.getBoundingBox().inflate(24.0),
-                        mob -> mob.isAlive() && mob.hasLineOfSight(player) && !player.isAlliedTo(mob))
+                        mob -> mob.isAlive() && mob.hasLineOfSight(player)
+                                && player.distanceToSqr(mob) <= 24.0 * 24.0
+                                && !player.isAlliedTo(mob))
                 .stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
         // Always create the complete eight-dart volley. If no valid target is
         // available, the darts launch along the player's look direction and
