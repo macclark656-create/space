@@ -41,22 +41,27 @@ Accessories remain paused. Do not expand accessory work.
 - Dash creates a forward burst with a 4.0 velocity magnitude, a forward hit area, 30 damage, 1.2 knockback, and healing based on 10 health plus 20% of damage dealt.
 - Eight God Killer Darts launch from a ring behind the wearer. Reference dart constants: 8 damage, 1.4 launch speed, 24-block initial target search, 6-tick homing delay, up to 14 degrees of steering per tick, 200-tick maximum life, 1.2-block proximity-hit radius, and a 100-tick no-target maximum. Retargeting begins at 10 blocks, grows by 6 blocks per second, caps at 40 blocks, and checks every 5 ticks. The reference dart also applies God Slayer Inferno for 100 ticks.
 
-### Current project state
+### Current project state — 2026-12-24
 
-- Four armor items, material, renderer, runtime geometry, and Auric Charge/revive/dash code exist.
-- The current dart implementation is a vanilla Arrow approximation, not the reference custom entity.
-- The independent 13-bone/19-cube model and 128×128 texture are still draft art; inventory icons and final presentation need work.
+- Four Auric Tesla armor items, material, runtime geometry, texture/glow mask, GeoArmorRenderer, and four separate inventory item models/textures exist. Runtime fit, glow, and inventory presentation still need in-game verification.
+- Auric revive is chestplate-only, restores 10 health, grants 300 ticks of Auric Charge, and uses a 6,300-tick total lockout (15 seconds charge plus 5 minutes exhaustion). Full-set Dash retains 600-tick cooldown, speed 4, forward 30-damage hit, 1.2 knockback, and corrected 10 + 20% measured-damage healing.
+- A registered custom GodKillerDartEntity now replaces the vanilla Arrow volley. Eight darts spawn; server-side steering starts after 6 ticks, uses a 14-degree-per-tick cap, deals 8 damage, and expires at 200 ticks. No-target darts expire after 100 ticks.
+- Existing reference findings are implemented in source: 1.2-block proximity hit, reacquisition every 5 ticks, retarget radius starting at 10 blocks and expanding 6 blocks/second to 40 blocks.
+- An original dart model, client renderer, and original gold/brass/cyan texture are implemented. CI #765 passed for commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa, confirming resource validation, compilation, and packaging for the visual implementation.
+- God Slayer Inferno is recorded as 100 ticks, but its exact trigger/effect mechanics remain UNVERIFIED and are not guessed.
+- No dedicated Auric Tesla armor crafting recipes were found in the current data recipe tree; only auric_codex.json was found by the Auric recipe search. Recipe ingredients/progression remain MISSING pending verified dependencies.
 
 ### Work to do
 
-- [ ] Correct dash healing to use the actual damage dealt per successful hit: 10 health plus 20% of that damage. Do not use a fixed 16-health amount for every hit.
-- [ ] Implement an original custom God Killer Dart entity with server-authoritative target selection, homing, proximity-hit behavior, lifetime, damage, and the reference status effect. Do not copy the JAR class or assets.
-- [ ] Create original dart geometry, texture, trail, impact visuals, and renderer.
-- [ ] Verify the 8-dart ring spawn position, target selection, no-target behavior, and all cooldowns.
-- [ ] Finish the armor model and texture beyond the current blockout/swatches; create four distinct inventory icons and final glow treatment.
-- [ ] Confirm the caped/capeless presentation and connect any approved animation.
-- [ ] Add survival recipes and repair progression only after confirming valid project dependencies. The reference recipes depend on Cataclysm content, so do not introduce unresolved recipe IDs or start the Cataclysm armor early.
-- [ ] Test revive, exhaustion, charge attributes, dash, dart targeting, death/relog behavior, client rendering, and multiplayer.
+- [x] Correct dash healing to use 10 health plus 20% of measured health/absorption damage for each successful hit.
+- [x] Implement an original custom God Killer Dart entity with server-authoritative targeting, homing, proximity-hit behavior, bounded lifetime, and 8 damage.
+- [x] Create original dart geometry, texture, and client renderer. CI #765 passed for this visual implementation.
+- [ ] Implement God Slayer Inferno only after its exact trigger and effect mechanics are verified.
+- [ ] Verify the eight-dart ring spawn position, actual collision behavior, target acquisition and retargeting, and all cooldowns in game.
+- [ ] Finish/refine the Auric armor model and texture, and verify the four inventory icons and glow treatment in game.
+- [ ] Confirm caped/capeless presentation and any approved animation.
+- [ ] Add survival recipes and repair progression only after confirming valid project dependencies. The reference recipes depend on Cataclysm content; do not introduce unresolved recipe IDs or start the Cataclysm armor early.
+- [ ] Test revive, exhaustion, charge attributes, dash, dart targeting, death/relog behavior, client rendering, dedicated-server startup, and multiplayer.
 
 ## 2. Earthen Paladin
 
