@@ -57,3 +57,8 @@ The JAR was not re-audited during this checkpoint. Do not upgrade the full refer
 - **UNVERIFIED:** build and resource validation for the new model/texture are pending CI runs #755–#757. In-game orientation, lighting, and multiplayer rendering are not tested.
 - The earlier build #754 passed for commit 867f36cc74a336dfa7a12b77d152db6207ac6e93, before the original model and texture were added.
 - The custom dart implementation remains **PARTIAL** overall: Inferno, proximity-hit, and retarget-after-target-loss behavior remain UNVERIFIED/MISSING pending evidence.
+
+
+### Model API correction
+
+- CI run #755 exposed an MC 1.21.1 Model API mismatch: Model.renderToBuffer expects the five-argument signature ending in packedColor. Updated GodKillerDartModel to that signature and ModelPart's packed-color render call. The correction is committed as 952baea9da45018b54fc136db7764006f15aa22c; follow-up run #761 is pending.
