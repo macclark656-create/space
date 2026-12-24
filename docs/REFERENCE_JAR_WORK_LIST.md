@@ -353,3 +353,18 @@ These targeted classes add useful behavior evidence but do not complete the audi
 - PlayerEvent.Clone copies revive/Dash/Earthen/Plague cooldown keys across player replacement; temporary Plague flight is not copied.
 - The source reference records Auric Exhaustion for 6,000 ticks after Auric Charge ends, but exact effect mechanics and icon are not yet established. The cooldown timing is implemented without guessing a status effect.
 - CI #812 passed for the cooldown-counter changes. CI #813 passed for respawn clone handling on 7f2a22d700ea420cb4b68eb4eaea96774fa5769c; resource validation, compileJava, and JAR packaging succeeded.
+
+
+## Auric Tesla checkpoint — 2026-12-24
+
+- Main checkpoint: `54977757a04872f020a1c59458d1e9a9838882d4`. CI #826 / run ID `51626899925` completed successfully (resource validation and Gradle JAR build passed).
+- God Killer Dart source review is current: custom registered entity, eight-per-Dash spawn, original client model/texture, server-side steering and damage, UUID target resolution, retargeting, proximity collision, and vanilla tracked movement. Dedicated-server and in-game collision/visual behavior remain UNVERIFIED.
+- God Slayer Inferno remains UNVERIFIED. Only the 100-tick duration is supported by the present audit record. Do not implement until trigger, hit coverage, payload, stacking/refresh, and client visuals are supported by authorized reference evidence.
+- Revive: chestplate-only, 10 health, 300-tick Auric Charge, and persistent 6,300-player-tick lockout with Clone copying. The distinct five-minute Exhaustion effect is not implemented; timer duration is not proof of the missing effect's mechanics or icon.
+- Armor presentation: runtime model and assets are present, but fit, emissive output, animation, and cape presentation need in-game verification. Issue #3 does not explicitly require a capeless mode; do not add one without approval.
+- Recipes/repair: four armor recipes are MISSING; repair ingredient is empty. Cataclysm dependencies remain unresolved and must not be guessed.
+- No code behavior was changed in this checkpoint. Continue with authorized evidence gathering and in-game verification before declaring Auric Tesla COMPLETE.
+
+## Armor lineup order conflict to preserve explicitly
+
+Issue #3 currently lists the ten approved sets in this order: Catastrophe, Cataclysm, Auric Tesla, Demonshade, Exo-Tech / Mars, Earthen Paladin, Plaguebringer, Arsenal T1, Fearmonger, Distorted Envoy. The current session instruction also says Catastrophe, Cataclysm, and Demonshade must remain the final three. These statements conflict. Do not reorder or reprioritize armor implementation based on an inferred resolution; preserve existing project content and request owner clarification before changing the approved order.
