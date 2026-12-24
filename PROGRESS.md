@@ -423,3 +423,10 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Revive and Dash source values remain documented in docs/REFERENCE_ARMOR_AUDIT.md. No in-game, dedicated-server, or multiplayer test has been run.
 
 - Additional visual audit: runtime Auric geo contains 41 bones and 74 cubes at 256×256; the older Blockbench draft is 13 bones / 19 cubes at 128×128. Four separate pixel-art inventory icons are present. The 256×256 armor texture and cyan glow mask are present; renderer adds AutoGlowingGeoLayer. The looping idle animation contains small mask and pauldron detail rotations. The current runtime geo includes a cape bone and no capeless selection is wired. In-game appearance remains UNVERIFIED.
+
+
+## Auric revive cooldown hardening — 2026-12-24
+- Replaced reliance on only an absolute world-time deadline with a persistent 6,300-player-tick remaining counter. It decrements while the player is ticking, so offline time does not consume the cooldown. Kept the old deadline as a compatibility fallback.
+- Added PlayerEvent.Clone copying for Auric revive, Auric Dash, Earthen, and Plaguebringer cooldown data; active Plague flight is not copied to the replacement player.
+- A temporary no-icon Auric Exhaustion effect stub was removed rather than shipping a speculative status effect. Existing reference notes confirm the 6,000-tick duration after 300 ticks of Auric Charge, but not enough mechanics/icon details to implement it faithfully. The cooldown timing is represented by the persistent counter.
+- CI #812 passed for the counter implementation and effect-stub removal. CI #813 is pending for PlayerEvent.Clone compilation.
