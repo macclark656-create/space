@@ -380,3 +380,9 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - CI #755 and #757 failed at compileJava because GodKillerDartModel implemented the older eight-argument renderToBuffer signature. The exact error was Model.renderToBuffer(PoseStack, VertexConsumer, int, int, int).
 - Corrected the model override and ModelPart render call to the Minecraft 1.21.1 packed-color signature. Commit: 952baea9da45018b54fc136db7764006f15aa22c.
 - Follow-up CI #761 was queued at the time of this record. Do not mark the original renderer build-verified until it passes.
+
+
+## God Killer Dart renderer invocation correction — 2026-12-24
+
+- CI #761 confirmed the model class signature fix but found the renderer call still used the old eight-argument renderToBuffer overload. Corrected it to the Minecraft 1.21.1 five-argument form and passed packed white color 0xFFFFFFFF. Commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa.
+- CI #765 is queued for the corrected renderer. Build status remains UNVERIFIED until it passes.
