@@ -135,3 +135,13 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - The workflow exported reference item/spell data artifacts, but no authorized method-level recipe inspection was established in this pass. Exact RoACW armor recipe ingredients and repair item remain UNVERIFIED/BLOCKED. No recipes or repair ingredient were invented.
 - God Slayer Inferno remains known only to last 100 ticks; trigger, hit path, mechanics, stacking, and visuals are UNVERIFIED. Dart acquisition/proximity target-class mismatch remains UNVERIFIED. Auric Exhaustion remains unregistered with unknown mechanics and unverified icon authorization.
 - Active 41-bone/74-cube runtime model and renderer wiring remain as documented; all actual fit and visual behavior requires client testing.
+
+
+
+## Auric Tesla evidence checkpoint — 2026-12-24 (CI #844)
+
+- CI #844 / run ID `51628051069` completed **success** for commit `d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74`. Resource validation and Gradle JAR build passed. No failed job steps were reported; this does not verify gameplay.
+- God Slayer Inferno: still only the 100-tick duration is supported by the current evidence. Trigger, direct-hit versus proximity-hit application, effect payload, damage/attribute changes, stacking/refresh, visuals, and icon remain UNVERIFIED. No implementation change.
+- Dart targeting: acquisition remains Monster-only while proximity/collision accepts LivingEntity. Owner/alliance checks, server-side target logic, and client renderer separation remain source-inspected; reference parity and dedicated-server/multiplayer runtime behavior remain UNVERIFIED. No predicate change without reference evidence.
+- Revive remains chestplate-only, restores 10 health, grants 300 ticks of Auric Charge, and uses a persistent 6,300-player-tick lockout copied by PlayerEvent.Clone. The separate Auric Exhaustion effect is not registered; root-level icon presence does not authorize its use or establish mechanics.
+- No suitable existing automated test framework/source directory was found; Gradle test has previously reported NO-SOURCE. No disruptive test framework was introduced.
