@@ -368,3 +368,10 @@ These targeted classes add useful behavior evidence but do not complete the audi
 ## Armor lineup order conflict to preserve explicitly
 
 Issue #3 currently lists the ten approved sets in this order: Catastrophe, Cataclysm, Auric Tesla, Demonshade, Exo-Tech / Mars, Earthen Paladin, Plaguebringer, Arsenal T1, Fearmonger, Distorted Envoy. The current session instruction also says Catastrophe, Cataclysm, and Demonshade must remain the final three. These statements conflict. Do not reorder or reprioritize armor implementation based on an inferred resolution; preserve existing project content and request owner clarification before changing the approved order.
+
+
+## Asset-path clarification — 2026-12-24
+
+- A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
+- A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
+- No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
