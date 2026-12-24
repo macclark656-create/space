@@ -112,4 +112,4 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 - Existing absolute game-time cooldown data is retained as a compatibility fallback.
 - PlayerEvent.Clone now carries Auric revive, Dash, Earthen, and Plaguebringer cooldown keys into the replacement player entity. Active Plague flight state is deliberately not copied.
 - The source notes identify a 6,000-tick Auric Exhaustion status after the 300-tick Auric Charge. The exact effect payload and presentation remain unverified, so no no-icon or speculative status effect was registered. The full 6,300-tick lockout timing is implemented through persistent player-tick data.
-- CI #812 passed after the cooldown-counter implementation. CI #813 is checking the respawn-clone persistence change. Death/respawn and relog behavior remain in-game UNVERIFIED.
+- CI #812 passed after the cooldown-counter implementation. CI #813 passed for the respawn-clone persistence change on 7f2a22d700ea420cb4b68eb4eaea96774fa5769c, including resource validation, compileJava, and JAR packaging. Death/respawn and relog behavior remain in-game UNVERIFIED.
