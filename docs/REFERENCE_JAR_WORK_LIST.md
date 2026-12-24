@@ -398,3 +398,15 @@ No gameplay source was changed in this checkpoint. CI must be allowed to run on 
 5. Reference dependency proof — BLOCKED/UNVERIFIED: CI artifacts include exported source item/spell reference files, but no authorized inspection of the supplied reference JAR's recipe definitions was established in this pass. Do not fill recipe gaps speculatively.
 6. Presentation — UNVERIFIED in-game: source selects the active cape model (41 bones / 74 cubes), armor texture, idle animation, and automatic glow layer. Alignment, angles, glow, animation playback, and cape appearance need Minecraft client testing.
 7. Ability uncertainties remain: God Slayer Inferno duration 100 ticks only; dart target parity unresolved; Auric Exhaustion mechanics/icon authorization unresolved. No unsupported behavior was added.
+
+
+
+## Auric Tesla continuation results — 2026-12-24 (after CI #844)
+
+1. **Build checkpoint:** GitHub Actions #844 (run ID `51628051069`) completed success on `d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74`. Resource validation and JAR packaging passed; no failed steps were reported.
+2. **Armor recipes/repair:** Four Auric armor items are registered, but the Auric recipe tree contains only `auric_codex.json`. No Auric ingot/raw material registration or loot-table drop was found in the inspected source/resource tree. The codex recipe's echo shard/book/Exo Mechs Core ingredients cannot be generalized to armor. Repair remains `Ingredient.EMPTY`. Blocked until exact reference recipes and approved project materials/progression IDs are established.
+3. **Presentation:** Active runtime geo parses as 41 bones / 74 cubes with a 256×256 atlas and cape bone. Renderer references that geo, the active texture, idle animation, and automatic glow layer. Visual fit, glow, animation, and cape behavior still require a Minecraft client test.
+4. **Ability evidence:** God Slayer Inferno remains UNVERIFIED beyond 100 ticks. Dart acquisition/collision entity-class parity remains UNVERIFIED. Auric Exhaustion remains unsupported by verified mechanics and an authorized active asset. Do not guess or wire any of these.
+5. **Testing:** No existing focused test source/framework was found; prior Gradle test task reports NO-SOURCE. CI build success is not runtime verification.
+
+**Next work:** obtain authorized exact reference recipe evidence and owner-approved Auric material/progression mapping; then implement only verified recipes/repair. In parallel, obtain actual client screenshots/video and dedicated-server/multiplayer logs for armor and dart verification.
