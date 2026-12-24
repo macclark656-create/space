@@ -62,3 +62,6 @@ The JAR was not re-audited during this checkpoint. Do not upgrade the full refer
 ### Model API correction
 
 - CI run #755 exposed an MC 1.21.1 Model API mismatch: Model.renderToBuffer expects the five-argument signature ending in packedColor. Updated GodKillerDartModel to that signature and ModelPart's packed-color render call. The correction is committed as 952baea9da45018b54fc136db7764006f15aa22c; follow-up run #761 is pending.
+
+
+- A second 1.21.1 compile diagnostic showed the renderer was still calling Model.renderToBuffer with the old eight-argument form. Updated the call to pass packedColor (0xFFFFFFFF), matching the new five-argument Model API. Fix commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa; CI #765 is queued.
