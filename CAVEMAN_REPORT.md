@@ -82,3 +82,15 @@
 - The four Auric armor recipes and repair material are still missing. No ingredients were guessed.
 - No automated test folder exists. Armor fit, glow, animation, cape, server startup, and multiplayer still need real game tests.
 - No gameplay code changed during this source-check checkpoint.
+
+
+## Auric Tesla update — build #844 — 2026-12-24
+
+- Build #844 finished and passed. Resource checks and JAR build passed. All workflow steps passed too.
+- The game was not launched. Passing the build does not prove the armor works in-game.
+- The mod has four Auric armor pieces and an Auric Codex. It does not currently register an Auric ingot, ore, raw Auric item, or Auric boss-drop item.
+- Only the Codex recipe exists. The four armor recipes are still missing.
+- The armor repair ingredient is empty. We did not pick a random material.
+- We could not verify the reference armor recipe ingredients through an authorized inspection method, so we did not make up recipes.
+- The active cape model, texture, glow layer, and idle animation are wired in code. Whether they line up and look right needs a real Minecraft client test.
+- God Slayer Inferno, dart target parity, and Auric Exhaustion still have unknown reference details. No guesses were added.
