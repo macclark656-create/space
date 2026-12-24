@@ -52,3 +52,14 @@
 - The 15-second Charge still works.
 - The separate Exhaustion icon/effect is not copied yet because its exact behavior and a proper original icon are not confirmed.
 - CI #812 passed for the timer change. CI #813 passed for the respawn fix. Resource checks, Java compile, and JAR build passed.
+
+
+## New check — 2026-12-24
+
+- CI #826 finished **PASS** on main commit `54977757a04872f020a1c59458d1e9a9838882d4`. The mod JAR built and resource checks passed.
+- I checked the five dart/ability/renderer/registration source files. Eight custom darts launch. They seek Monsters, steer on the server, can reacquire targets, check close hits, and deal 8 damage. Their own model and texture are registered on the client side. The game still needs to be run to prove the full behavior.
+- God Slayer Inferno is still **UNKNOWN**. We only know it lasts 100 ticks. We do not know what triggers it or what it does, so no fake effect was added.
+- Revive uses the chestplate, restores 10 health, and gives 15 seconds of Auric Charge. The 5 minute 15 second lockout is saved as a player-tick counter and copied on respawn. The separate five-minute Exhaustion effect/icon is still missing.
+- Armor pictures/model/glow/animation files exist, but we have not checked their fit or look inside Minecraft. The cape is still part of the active model. Issue #3 does not say a capeless option is required.
+- Four armor crafting recipes are still missing. Repair material is not set. We did not guess ingredients.
+- No game test, multiplayer test, or dedicated-server test was done.
