@@ -157,6 +157,7 @@ public class GodKillerDartEntity extends Arrow {
         AABB search = getBoundingBox().inflate(PROXIMITY_HIT_RADIUS);
         LivingEntity target = level().getEntitiesOfClass(LivingEntity.class, search,
                         candidate -> candidate.isAlive() && candidate != getOwner()
+                                && distanceToSqr(candidate) <= PROXIMITY_HIT_RADIUS * PROXIMITY_HIT_RADIUS
                                 && (!(getOwner() instanceof LivingEntity owner) || !owner.isAlliedTo(candidate)))
                 .stream().min((a, b) -> Double.compare(distanceToSqr(a), distanceToSqr(b)))
                 .orElse(null);
