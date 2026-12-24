@@ -52,7 +52,7 @@ public final class GodKillerDartClient {
             poseStack.mulPose(Axis.XP.rotationDegrees(-entity.getXRot()));
             model.setupAnim(entity, 0.0F, 0.0F, entity.tickCount + partialTick, 0.0F, 0.0F);
             model.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),
-                    packedLight, OverlayTexture.NO_OVERLAY, 255, 255, 255, 255);
+                    packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
             poseStack.popPose();
             super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
         }
