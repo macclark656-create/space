@@ -70,3 +70,11 @@ The earlier implementation-status bullets above are historical and superseded by
 - **IMPLEMENTED IN SOURCE, CI PENDING:** 1.2-block proximity hit, 100-tick timeout when no target is acquired, reacquisition every 5 ticks, and retarget radius growth from 10 to 40 blocks at 6 blocks/second. These use the additional direct-archive findings already recorded above. Latest code commit at this checkpoint: a894edaac2c64d5b229597f1fa220fba6cedaf21; CI #772 is in progress.
 - **UNVERIFIED / NOT IMPLEMENTED:** God Slayer Inferno is documented as a 100-tick effect, but this audit does not currently establish its exact trigger, damage/attribute behavior, stacking, or visual rules. Do not create a guessed effect implementation.
 - **UNVERIFIED:** client in-game appearance, actual projectile collision feel, dedicated-server startup, multiplayer sync, and runtime retargeting.
+
+
+### God Killer Dart source implementation checkpoint — 2026-12-24
+
+- The custom dart entity, original model/renderer/texture, 1.2-block proximity hit, 100-tick no-target timeout, and 5-tick reacquisition with 10-to-40-block radius growth are now implemented in source. The latest retarget predicate correction is commit f0b92cd812026696ac29f441c56eabd46a746632; its CI run #778 is pending.
+- CI #765 passed for the custom model/renderer/texture before the retarget/proximity additions. It does not verify the latest entity behavior.
+- God Slayer Inferno's 100-tick duration is in the archive notes. Exact trigger and effect mechanics remain unverified in the currently available audit, so the effect is not yet implemented.
+- In-game, multiplayer, and dedicated-server verification remain outstanding.
