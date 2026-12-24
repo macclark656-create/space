@@ -473,3 +473,13 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Why no recipe was added: exact reference recipe dependencies were not verified through an authorized inspection method. Exo materials/core were not repurposed as guesses.
 - Visuals: active renderer wiring is confirmed in source, but fit, glow, animation, and cape behavior remain UNVERIFIED in a running client.
 - Next blocker: obtain authorized, inspectable reference recipe evidence or explicit owner-approved Auric material/progression definitions before implementing recipes/repair. Auric remains unfinished; do not begin Earthen Paladin.
+
+
+
+## Auric Tesla checkpoint — 2026-12-24 (CI #844)
+
+- CI #844 (Actions run ID `51628051069`) completed **success** on commit `d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74`; resource validation and JAR build passed, with no failed job steps reported.
+- Auric crafting remains blocked: four armor-piece recipes are absent; only the Auric Codex recipe exists. No Auric ingot/raw-material registration or loot-table drop was found in the inspected tree. Repair material remains `Ingredient.EMPTY`. No ingredients were guessed.
+- Active runtime model remains 41 bones / 74 cubes with cape bone. Renderer source connects active texture, idle animation, and auto-glow layer. In-game fit/glow/animation/cape behavior remain UNVERIFIED.
+- God Slayer Inferno (beyond 100-tick duration), dart target predicate parity, and separate Auric Exhaustion remain UNVERIFIED. No unsupported behavior was added.
+- No gameplay source changed and no runtime test was performed in this checkpoint. Accessories remain paused; Earthen Paladin work remains paused until Auric Tesla is complete.
