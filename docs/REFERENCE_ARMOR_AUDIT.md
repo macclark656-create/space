@@ -94,8 +94,9 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 
 ### Armor and progression
 - The runtime Auric armor geometry is 41 bones / 74 cubes at 256×256, with biped slot roots and armor detail bones. The older Blockbench draft remains 13 bones / 19 cubes at 128×128; it is not the runtime geometry.
-- Four separate inventory item model JSON files and four separate item textures are present. Their visual quality and in-game display remain unverified.
-- AuricTeslaArmorRenderer loads the runtime Geo model and armor texture and adds AutoGlowingGeoLayer. The glow-mask file is present. Actual emissive output remains in-game UNVERIFIED.
+- Four separate inventory item model JSON files and four separate original item textures are present. The armor base texture is 256×256; the four item sprites are separate compact pixel-art icons. Their in-game display remains unverified.
+- AuricTeslaArmorRenderer loads the runtime Geo model and armor texture and adds AutoGlowingGeoLayer. The glow-mask file is present and contains cyan emissive regions. Actual emissive output remains in-game UNVERIFIED.
+- The runtime geometry contains an articulated cape bone and 41 total bones / 74 cubes. Only the runtime caped geometry is selected by the current renderer; a capeless runtime switch is not implemented. AuricTeslaArmorItem loops the project's idle animation, which contains small decorative rotation channels for mask and pauldron details. Playback remains in-game UNVERIFIED.
 - Material source values: protection helmet 13, chestplate 18, leggings 16, boots 13; enchantability 18; durability multiplier 45; toughness 10; knockback resistance 0. Repair ingredient is Ingredient.EMPTY.
 - MISSING: no dedicated helmet/chestplate/leggings/boots survival recipe JSON was found; the only Auric-named recipe in the current recipe tree is auric_codex.json. No ingredients or progression gates are invented.
 - Caped/capeless runtime selection is not established; the active renderer currently binds auric_tesla_armor_runtime.geo.json.
