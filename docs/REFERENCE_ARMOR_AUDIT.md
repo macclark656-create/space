@@ -48,3 +48,12 @@ The following values are documented from earlier reference inspection and projec
 - Existing Auric dash movement speed, 30-second cooldown, forward hit area, successful-hit knockback, and corrected healing calculation were left unchanged.
 
 The JAR was not re-audited during this checkpoint. Do not upgrade the full reference audit status based on this implementation.
+
+
+## Auric dart visual implementation update — 2026-12-24
+
+- **IMPLEMENTED IN SOURCE:** replaced the temporary vanilla Arrow renderer with an original EntityModel/EntityRenderer implementation. The model has a central shaft, pointed tip, and crossed fins; its client layer is registered through the NeoForge client event.
+- **IMPLEMENTED IN SOURCE:** added a newly authored 32×16 gold/brass and cyan pixel texture at src/main/resources/assets/ashenremnants/textures/entity/projectile/god_killer_dart.png. No reference-JAR geometry or texture was used for this asset.
+- **UNVERIFIED:** build and resource validation for the new model/texture are pending CI runs #755–#757. In-game orientation, lighting, and multiplayer rendering are not tested.
+- The earlier build #754 passed for commit 867f36cc74a336dfa7a12b77d152db6207ac6e93, before the original model and texture were added.
+- The custom dart implementation remains **PARTIAL** overall: Inferno, proximity-hit, and retarget-after-target-loss behavior remain UNVERIFIED/MISSING pending evidence.
