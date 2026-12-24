@@ -139,3 +139,12 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 - `ModItems` registers four Auric Tesla armor items. The root-level capeless geometry is not selected by the renderer or active runtime resource path. Master Issue #3 does not require a capeless option; do not add a switch without a separate owner requirement.
 - No Auric armor-piece recipes or repair ingredient were verified in this pass. Do not invent recipe inputs, repair materials, or progression gates.
 - No gameplay source changes were made during this checkpoint.
+
+
+## Auric Tesla investigation update — 2026-12-24 (build #844)
+
+- GitHub Actions run #844 (51628051069) for commit d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74 completed with conclusion SUCCESS. JSON/model-texture resource validation and the Gradle JAR build succeeded; all remaining workflow steps, including source-reference exports and JAR-content audit, also completed successfully. No failure logs were produced because the run succeeded. This validates the workflow build, not in-game behavior.
+- Re-inspected ModItems.java: four Auric Tesla armor pieces and Auric Codex are registered. No Auric ingot, Auric ore, raw Auric material, or Auric boss-drop item registration appears in this item registry. The only Auric recipe under data/ashenremnants/recipe is auric_codex.json; no four armor-piece recipes exist.
+- ModArmorMaterials.AURIC_TESLA currently uses Ingredient.EMPTY as its repair ingredient. No verified Auric repair material or progression dependency was found in active registered items/recipes. Do not substitute Exo Alloy or Exo Mechs Core without an explicit source-backed requirement.
+- Source export artifacts from run #844 were created, but this review did not establish an authorized way to inspect the reference JAR's armor recipe definitions. Reference recipe dependencies remain UNVERIFIED/BLOCKED, not guessed.
+- Runtime geometry/texture/glow-mask/animation/renderer remain source-wired as documented above. Alignment, front/side/back appearance, glow output, idle playback, and cape behavior remain UNVERIFIED until tested in a Minecraft client.
