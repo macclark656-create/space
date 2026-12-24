@@ -12,5 +12,5 @@
 ## Verification
 
 - CI #812 passed after the cooldown-counter implementation and removal of the speculative effect stub.
-- CI #813 is checking the PlayerEvent.Clone persistence change.
+- CI #813 passed for the PlayerEvent.Clone persistence change on commit 7f2a22d700ea420cb4b68eb4eaea96774fa5769c. Resource validation checked 396 JSON resources and 23 Bedrock geometry files; compileJava and JAR packaging passed. Gradle test is NO-SOURCE.
 - No in-game relog, death/respawn, or multiplayer test has been performed.
