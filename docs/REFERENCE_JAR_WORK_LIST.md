@@ -375,3 +375,15 @@ Issue #3 currently lists the ten approved sets in this order: Catastrophe, Catac
 - A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
 - A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
 - No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
+
+
+## Auric Tesla follow-up checkpoint — 2026-12-24
+
+1. **God Slayer Inferno — UNVERIFIED:** only duration 100 ticks is supported. Reopen only through an authorized reference-inspection path; do not infer trigger, mechanics, damage, stacking, or visuals.
+2. **Dart target parity — UNVERIFIED:** acquisition is `Monster`; proximity and collision hits accept eligible `LivingEntity`. Owner/alliance exclusions are present. No target-class change without reference evidence.
+3. **Revive exhaustion — BLOCKED/UNVERIFIED:** no active Auric Exhaustion registration/class. Root icon is outside active Ashen Remnants resources; mechanics and authorization are unknown.
+4. **Armor presentation — UNVERIFIED:** renderer points to the 41-bone/74-cube cape model and has an auto-glow layer plus idle animation. Issue #3 does not require a capeless option. In-game fit, angles, glow, animation, and cape need client testing.
+5. **Recipes/repair — MISSING:** four armor-piece recipes and repair material remain unresolved; add only with verified registered inputs and progression dependencies.
+6. **Automated tests — NOT APPLICABLE/BLOCKED:** no `src/test` tree or established focused test framework was found. Avoid introducing a test stack solely for this checkpoint.
+
+No gameplay source was changed in this checkpoint. CI must be allowed to run on the documentation commits; its result is pending until a run is observed.
