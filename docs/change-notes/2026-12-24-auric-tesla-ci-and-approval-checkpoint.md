@@ -1,0 +1,65 @@
+# Auric Tesla CI and approval checkpoint — 2026-12-24
+
+## Repository checkpoint
+
+- Branch: `main`.
+- Starting HEAD before this documentation pass: `5c211e2d92c3237053841a6df2e710040021bf28`.
+- Target: Minecraft 1.21.1, NeoForge 21.1.266, Java 21.
+- No gameplay, combat, or projectile behavior changed in this checkpoint.
+
+## CI runs #877–#888
+
+All twelve runs completed successfully. Each had one `build` job. Java 21 setup, Gradle 8.10.2 setup, dependency fetch, resource/model validation, Gradle JAR build, JAR upload, source/content audit, and audit upload steps succeeded. Failure-only diagnostic upload was skipped because no build failure occurred. There are no failure logs for these runs.
+
+| Run | Run ID | Commit SHA | Result |
+|---:|---:|---|---|
+| 877 | 51630001137 | `15d82cabf27036cf11d7c37f9abb6ee73cc88b1f` | SUCCESS |
+| 878 | 51630012248 | `9911deecbe3f96af2739b990ed1cc7865e7b72bb` | SUCCESS |
+| 879 | 51630020934 | `306fd637dfcc22f4ed9a56d6dc0aa8343c05b131` | SUCCESS |
+| 880 | 51630031797 | `58e298362a1d30881d1b8fab3980f52ed05cdd48` | SUCCESS |
+| 881 | 51630039527 | `044e695ea5c306f35f8f83aeceebcba586d32cf5` | SUCCESS |
+| 882 | 51630050562 | `2b04cb6a5a804039924d78fc76432b14a3cae429` | SUCCESS |
+| 883 | 51630184512 | `10a09cb0d17aa17340b0c623105955976e0c9290` | SUCCESS |
+| 884 | 51630192623 | `b8e643ca11afbc2afb60045c6aca364956d51eb1` | SUCCESS |
+| 885 | 51630202191 | `5b96330ca33b203d4ec6375aa14fc3eff2d0b339` | SUCCESS |
+| 886 | 51630211681 | `acc57e8d613263b7a9bada41c9cc3366f22dad18` | SUCCESS |
+| 887 | 51630219143 | `a486a6f94c73820879e164ba54526d1795fb929a` | SUCCESS |
+| 888 | 51630227399 | `5c211e2d92c3237053841a6df2e710040021bf28` | SUCCESS |
+
+CI proves compilation, resource validation, packaging, and workflow steps only. It does not prove in-game or dedicated-server behavior.
+
+## Dependency approval and recipe blockers
+
+- Master Issue #3 does not approve Cataclysm or TravelOptics as project dependencies. The current `deps.tsv`, `build.gradle`, and `neoforge.mods.toml` do not declare either dependency.
+- No target-version artifact/version for either dependency is pinned by the project. Compatibility with Minecraft 1.21.1 / NeoForge 21.1.266 is **UNVERIFIED**.
+- Reference IDs confirmed in the existing recipe audit include `cataclysm:witherite_ingot`, repair item `cataclysm:ignitium_ingot`, TravelOptics mechanized exoskeleton helmet/chestplate/leggings/boots, `traveloptics:withered_excrucis`, and the matching `roacw:craftable_with_tech_*` tags. Do not guess Cataclysm armor slot IDs; re-extract the exact registry names from the reference recipe JSON before wiring them.
+- The project has no owner-approved decision to add Auric Ore, Deepslate Auric Ore, Raw Auric Chunk, Auric Ingot, Charged Auric Ingot, Ascendant Spirit Essence, or Auric storage blocks.
+- Four armor recipes and repair remain **BLOCKED**. Do not substitute materials or add dependencies before explicit approval.
+
+Approval required:
+1. Approve or reject Cataclysm and TravelOptics as optional/required dependencies for the exact target stack.
+2. Approve or reject the complete Auric ore/raw/ingot/charged-ingot/essence/storage-block progression chain.
+3. If approved, verify target-version mod artifacts and extract every exact matching armor item ID before implementing recipes or repair.
+
+## Auric Exhaustion and revive
+
+Current source files were re-opened at this checkpoint:
+
+- `src/main/java/com/ashenremnants/effect/AuricExhaustionEffect.java` — blob SHA `aef696b92ab43a38e06950aa290e6e96a0b718c9`. It clears the cure set with NeoForge 1.21.1 `fillEffectCures`; no curative items are offered.
+- `src/main/java/com/ashenremnants/ability/AuricChargeLifecycle.java` — blob SHA `2c027d33b26c22da11797adf0d17ee1bb49fad5a`. It applies 6,000 ticks on server-side Auric Charge expiry/removal.
+- `src/main/java/com/ashenremnants/registry/ModEffects.java` — blob SHA `984525396c22c848d3ffd5e738e5d5b89fc953c9`. Registers `ashenremnants:auric_exhaustion`.
+- `src/main/java/com/ashenremnants/AshenRemnants.java` — blob SHA `4125a51be4decd5d252d3edaf30b6a78bca088fd`. Registers both lifecycle listeners on the NeoForge event bus.
+- Existing chestplate-only revive, 300-tick Auric Charge, persistent 6,300-player-tick cooldown, and clone persistence were not changed in this checkpoint.
+- The staged root-level effect icon is not wired into active resources. Provenance/authorization remains **UNVERIFIED**.
+
+## Presentation and runtime verification
+
+- Active Auric geometry remains 41 bones / 74 cubes / 256×256 with cape bones.
+- Existing renderer, texture, idle-animation, and glow-layer wiring is source-verified; animation targets exist.
+- No Minecraft client test was performed. Helmet/body/shoulder/arm/leg/boot fit, front/side/back appearance, glow output, idle playback, and cape behavior remain **UNVERIFIED**.
+- No dedicated-server startup or multiplayer test was performed. Source-level client separation is not runtime proof.
+- No capeless switch was added.
+
+## Scope
+
+Preserve all eight approved encounters and all ten approved armor sets. Accessories remain paused. Do not start Earthen Paladin until Auric Tesla is actually complete. No combat/projectile changes were made.
