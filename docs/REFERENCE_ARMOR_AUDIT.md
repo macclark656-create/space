@@ -79,3 +79,28 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 
 
 - CI #772 found a Java type-check error in the new target predicate: Monster and GodKillerDartEntity are unrelated types, so comparing them directly is invalid. Removed the impossible self-comparison; target identity is still checked against the projectile owner, and entity liveness/dimension/alliance checks remain. Fix commit f0b92cd812026696ac29f441c56eabd46a746632; follow-up CI is pending.
+
+
+## Current Auric Tesla implementation checkpoint — 2026-12-24 (supersedes earlier dart status above)
+
+### God Killer Dart
+- IMPLEMENTED IN SOURCE: a registered custom entity, original 41-bone/74-cube model, dedicated renderer, and original gold/brass/cyan texture are present. The client renderer aligns the model's local -Z axis using projectile yaw and pitch. The model and renderer are client-only event registrations.
+- IMPLEMENTED IN SOURCE: eight darts spawn from the full-set Dash. Initial hostile target search is limited to a true 24-block distance and line of sight. Server-side homing begins after 6 ticks, caps steering at 14 degrees per tick, preserves velocity magnitude, and uses 8 damage.
+- IMPLEMENTED IN SOURCE: no-target darts expire at 100 ticks; all darts have a 200-tick maximum. Reacquisition is checked every 5 ticks, starting at 10 blocks and growing 0.3 blocks/tick to 40 blocks. Both initial and reacquisition searches now enforce spherical distance limits rather than only AABB bounds.
+- IMPLEMENTED IN SOURCE: 1.2-block proximity check, server-authored electric-spark trail, and original electric/End Rod impact bursts on successful entity hits and block impacts.
+- CI VERIFIED: run #783 passed on commit 841ef70e970e04950cac9a35095580af18b835cf, including Java compilation and JAR packaging for the custom model/entity/renderer already present at that commit. The distance-bound and impact-particle refinements are newer commits and need their own CI result.
+- UNVERIFIED / NOT IMPLEMENTED: God Slayer Inferno's trigger and effect mechanics. Existing archive notes establish a 100-tick duration only; no reliable details currently establish application trigger, effect payload, stacking, refresh, or visuals. No speculative effect was added.
+- UNVERIFIED: in-game collision, visual appearance, dedicated-server startup, and multiplayer behavior.
+
+### Armor and progression
+- The runtime Auric armor geometry is 41 bones / 74 cubes at 256×256, with biped slot roots and armor detail bones. The older Blockbench draft remains 13 bones / 19 cubes at 128×128; it is not the runtime geometry.
+- Four separate inventory item model JSON files and four separate item textures are present. Their visual quality and in-game display remain unverified.
+- AuricTeslaArmorRenderer loads the runtime Geo model and armor texture and adds AutoGlowingGeoLayer. The glow-mask file is present. Actual emissive output remains in-game UNVERIFIED.
+- Material source values: protection helmet 13, chestplate 18, leggings 16, boots 13; enchantability 18; durability multiplier 45; toughness 10; knockback resistance 0. Repair ingredient is Ingredient.EMPTY.
+- MISSING: no dedicated helmet/chestplate/leggings/boots survival recipe JSON was found; the only Auric-named recipe in the current recipe tree is auric_codex.json. No ingredients or progression gates are invented.
+- Caped/capeless runtime selection is not established; the active renderer currently binds auric_tesla_armor_runtime.geo.json.
+
+### Abilities
+- Revive checks the chestplate alone, excludes bypass-invulnerability damage, restores 10 health, and applies 300 ticks of Auric Charge. Current implementation stores a 6,300-tick cooldown from revive time, equivalent to the 300-tick charge followed by 6,000 ticks of exhaustion when the charge completes normally.
+- Auric Charge source currently applies +50% armor, +50% toughness, +25% movement speed, +5 attack damage, +20% spell resistance, +10% spell power, and heals 2 health every 40 ticks at amplifier 0.
+- Full-set Dash remains 600 ticks cooldown, speed magnitude 4, forward hit area, 30 damage, 1.2 knockback, and 10 health plus 20% of measured health/absorption damage per successful hit.
