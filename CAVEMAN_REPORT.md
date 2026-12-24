@@ -107,3 +107,15 @@
 - **Looks in game: NOT CHECKED.** We still need to open Minecraft and check fit, glow, animation, and cape.
 - **Mystery effects: UNKNOWN.** God Slayer Inferno only has a known 100-tick duration. Dart target rules and Auric Exhaustion are not fully known. No guesses were added.
 - **Game/server tests: NOT DONE.** A successful build does not prove the mod works in a real game or on a dedicated server.
+
+
+
+## Simple follow-up — 2026-12-24 (Build #856)
+
+- **Build 856: PASS.** GitHub finished the build successfully. No failed steps reported.
+- **Auric armor recipes: STILL MISSING.** The game registers four armor pieces, but no Auric ingot/raw material item or Auric boss drop is registered.
+- **Pictures are not items.** Auric ingot and ore PNG files exist in the project root, but that does not make those materials usable in Minecraft.
+- **Repair: STILL EMPTY.** No approved repair item found.
+- **Model files: CHECKED.** 41 bones, 74 cubes, cape bone, texture, idle animation, and glow layer are wired in source. We did not open Minecraft to check how they look.
+- **Mystery powers: STILL UNKNOWN.** Inferno, dart target difference, and Auric Exhaustion need proof. No guessing.
+- **Dedicated server/game test: NOT DONE.** Build passing does not prove the game works.
