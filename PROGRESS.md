@@ -483,3 +483,14 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Active runtime model remains 41 bones / 74 cubes with cape bone. Renderer source connects active texture, idle animation, and auto-glow layer. In-game fit/glow/animation/cape behavior remain UNVERIFIED.
 - God Slayer Inferno (beyond 100-tick duration), dart target predicate parity, and separate Auric Exhaustion remain UNVERIFIED. No unsupported behavior was added.
 - No gameplay source changed and no runtime test was performed in this checkpoint. Accessories remain paused; Earthen Paladin work remains paused until Auric Tesla is complete.
+
+
+
+## Auric Tesla follow-up — 2026-12-24 (CI #856)
+
+- CI #856 (run ID `51628496196`) completed **success** on `030e6bd842c96289c07a1bd1116d969bf0a831d8`; build job passed and no failed steps were reported.
+- Full registry recheck: four Auric armor pieces and Auric Codex are registered. Root-level Auric material/ore PNGs are staging assets, not registered items or blocks. No Auric boss drop/loot table found. Auric Codex recipe is not armor recipe evidence.
+- Four armor recipes remain BLOCKED. Repair ingredient remains empty. Exact dependencies and approved project material IDs are missing.
+- Active armor geometry remains 41 bones / 74 cubes, 256×256, cape bone present. Renderer points to geometry, texture, idle animation, and glow layer; animation bone references are valid. In-game appearance remains UNVERIFIED.
+- Inferno details, dart entity-class parity, and Auric Exhaustion remain UNVERIFIED. No speculative gameplay changes.
+- No gameplay source changed and no runtime tests were run. Accessories and Earthen Paladin remain paused.
