@@ -352,4 +352,4 @@ These targeted classes add useful behavior evidence but do not complete the audi
 - Current source uses a 6,300-player-tick persistent cooldown counter; offline time does not decrement it. The previous absolute game-time timestamp is retained only as a migration fallback.
 - PlayerEvent.Clone copies revive/Dash/Earthen/Plague cooldown keys across player replacement; temporary Plague flight is not copied.
 - The source reference records Auric Exhaustion for 6,000 ticks after Auric Charge ends, but exact effect mechanics and icon are not yet established. The cooldown timing is implemented without guessing a status effect.
-- CI #812 passed for the cooldown-counter changes. CI #813 is pending for respawn clone handling.
+- CI #812 passed for the cooldown-counter changes. CI #813 passed for respawn clone handling on 7f2a22d700ea420cb4b68eb4eaea96774fa5769c; resource validation, compileJava, and JAR packaging succeeded.
