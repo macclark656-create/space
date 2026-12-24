@@ -423,3 +423,29 @@ No gameplay source was changed in this checkpoint. CI must be allowed to run on 
 - **Runtime:** no client, dedicated-server, or multiplayer test performed. Build success must not be treated as runtime proof.
 
 **Next:** obtain authorized exact reference crafting/repair evidence and owner-approved project item/progression mapping; then implement only supported recipes and repair. Separately run a Minecraft client and dedicated-server smoke test for renderer classloading, armor appearance, glow, animation, cape, and darts.
+
+
+## Auric Tesla follow-up — 2026-12-24
+
+### Recipes and repair: exact source data found; project integration blocked
+
+- Four reference shaped recipes are confirmed. Each combines charged Auric Ingots, the matching Cataclysm Ignitium armor piece, matching Cataclysm Cursium armor piece, Cataclysm Witherite Ingot, and the corresponding TravelOptics mechanized exoskeleton armor tag.
+- The four tags each contain the matching TravelOptics mechanized exoskeleton piece.
+- Charged Auric Ingot recipe: four Auric Ingots + TravelOptics Withered Excrucis + Iron's Spells Lightning Bottle + RoACW Ascendant Spirit Essence -> four Charged Auric Ingots.
+- Ascendant Spirit Essence recipe: RoACW Abyssal Energy + Bitterfrost Soul + Ignited Fragment.
+- Auric Ingot processing recipes use Auric Ore, Deepslate Auric Ore, and Raw Auric Chunk; reference block conversion recipes are also present.
+- Compiled armor-material code confirms Cataclysm Ignitium Ingot as the repair ingredient.
+- Ashen Remnants does not yet register the Auric material chain or declare Cataclysm/TravelOptics dependencies. No owner-approved replacement mapping exists. Therefore all four armor recipes and repair remain BLOCKED; no speculative recipe or dependency was added. `Ingredient.EMPTY` is retained.
+
+### Auric Exhaustion
+
+- Reference lifecycle applies 6,000 ticks of Auric Exhaustion on Auric Charge expiry/removal; the effect has no curative items and no separate periodic damage.
+- Ashen Remnants now registers the effect and applies it from NeoForge effect lifecycle events. The 6,300-player-tick persistent revive cooldown remains unchanged.
+- NeoForge 1.21.1 requires `fillEffectCures`, not the older `getCurativeItems` override. The incompatible override caused CI failures #864–#870 and was replaced in commit `6942720eab5fea6b6abe93d5f6ccdda732368a23`.
+
+### Presentation
+
+- Runtime geo: 41 bones, 74 cubes, 256×256; cape bone retained.
+- Renderer wiring: runtime geo, armor texture, idle animation, automatic glow layer.
+- Animation targets exist in geometry.
+- All visible fit/glow/animation/cape claims remain UNVERIFIED until an actual Minecraft client test.
