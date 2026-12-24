@@ -144,7 +144,7 @@ public class GodKillerDartEntity extends Arrow {
     }
 
     private boolean isValidTarget(Monster target) {
-        return target != this && target.isAlive() && !target.isRemoved()
+        return target.isAlive() && !target.isRemoved()
                 && target.level() == level() && target != getOwner()
                 && (!(getOwner() instanceof LivingEntity owner) || !owner.isAlliedTo(target));
     }
