@@ -145,3 +145,13 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - Dart targeting: acquisition remains Monster-only while proximity/collision accepts LivingEntity. Owner/alliance checks, server-side target logic, and client renderer separation remain source-inspected; reference parity and dedicated-server/multiplayer runtime behavior remain UNVERIFIED. No predicate change without reference evidence.
 - Revive remains chestplate-only, restores 10 health, grants 300 ticks of Auric Charge, and uses a persistent 6,300-player-tick lockout copied by PlayerEvent.Clone. The separate Auric Exhaustion effect is not registered; root-level icon presence does not authorize its use or establish mechanics.
 - No suitable existing automated test framework/source directory was found; Gradle test has previously reported NO-SOURCE. No disruptive test framework was introduced.
+
+
+
+## Follow-up verification — 2026-12-24 (CI #856)
+
+- CI #856 / run ID `51628496196` completed **success** for commit `030e6bd842c96289c07a1bd1116d969bf0a831d8`. Build job passed; no failed steps reported. No in-game or dedicated-server test was performed.
+- God Slayer Inferno remains UNVERIFIED beyond its 100-tick duration. No new authorized method-level reference evidence was available; trigger, hit path, payload, damage/attributes, stacking/refresh, visuals, and icon remain unknown.
+- God Killer Dart remains unchanged. Acquisition uses Monster while proximity/collision accepts LivingEntity; no exact reference evidence resolves that difference. Server-authoritative target/damage logic and client renderer separation are source-inspected, but dedicated-server and multiplayer behavior remain UNVERIFIED.
+- Revive remains chestplate-only, 10 health restored, 300-tick Auric Charge, persistent 6,300-player-tick lockout copied through PlayerEvent.Clone. No separate Auric Exhaustion effect is registered. Root-level icon assets do not establish asset authorization or mechanics.
+- No test framework was introduced; repository has no test source tree and prior Gradle test output reported NO-SOURCE.
