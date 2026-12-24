@@ -109,3 +109,10 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - Revive review: chestplate-only, 10 health, 300-tick Auric Charge, 6,300-player-tick total lockout. The counter decrements in PlayerTickEvent.Post and is copied in PlayerEvent.Clone. Offline time does not decrement the counter. The separate five-minute Exhaustion effect is not implemented; exact mechanics/icon remain unknown. Automated test sources are absent (the preceding CI test task reported NO-SOURCE), so persistence behavior is source-reviewed and build-checked, not unit-tested.
 - Visual/crafting status: armor fit/glow/animation/cape presentation remain in-game UNVERIFIED; no capeless option is explicitly required by Issue #3. Four Auric armor recipes remain MISSING, and repair ingredient remains empty pending verified progression dependencies.
 - CI #826 / 51626899925 passed on this checkpoint; no in-game or dedicated-server test is claimed.
+
+
+## Asset-path clarification — 2026-12-24
+
+- A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
+- A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
+- No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
