@@ -505,3 +505,15 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - CI #864–#870 failed because the old `getCurativeItems()` override does not exist in NeoForge 1.21.1. Replaced with `fillEffectCures` in commit `6942720eab5fea6b6abe93d5f6ccdda732368a23`. Runs #871–#876 were still in progress at the last check.
 - Active model source remains 41 bones / 74 cubes / 256×256 with cape; animation target references and renderer wiring are structurally present. In-game fit, glow, animation, and cape remain UNVERIFIED.
 - No combat-related changes from this checkpoint remain. No client/server runtime tests were performed.
+
+
+## CI closeout — 2026-12-24
+
+- Runs #864–#870 failed on the obsolete NeoForge effect-cure override. The compiler reported that the method did not override a method from its supertype.
+- Commit `6942720eab5fea6b6abe93d5f6ccdda732368a23` replaced it with the NeoForge 1.21.1 `fillEffectCures` extension.
+- Run #871 (ID `51629726573`): **success**.
+- Run #872 (ID `51629849107`): **failure** during the intermediate sequential revert state.
+- Runs #873 (ID `51629856020`), #874 (ID `51629863229`), #875 (ID `51629868664`), and #876 (ID `51629874651`): **success**.
+- Run #876 built commit `379c50730c8c0bf6b892db4409fba3aeeebf95e0`. Java 21 setup, dependency fetch, resource/model validation, Gradle JAR build, JAR upload, and audit/upload steps all passed.
+- Runs #877–#882 are documentation-commit workflows and were still in progress at this closeout. The latest known run is #882 (ID `51630050562`) for commit `2b04cb6a5a804039924d78fc76432b14a3cae429`.
+- No Minecraft client, dedicated-server, or multiplayer runtime test was performed. The successful CI build is not runtime verification.
