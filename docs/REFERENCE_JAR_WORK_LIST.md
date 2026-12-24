@@ -48,7 +48,7 @@ Accessories remain paused. Do not expand accessory work.
 - A registered custom GodKillerDartEntity replaces the vanilla Arrow volley. Eight darts spawn; server-side steering starts after 6 ticks, uses a 14-degree-per-tick cap, deals 8 damage, and expires at 200 ticks. No-target darts expire after 100 ticks.
 - Proximity checks use a 1.2-block distance; reacquisition checks every 5 ticks, starts at 10 blocks, and expands by 6 blocks/second to 40 blocks. Initial acquisition now enforces a true 24-block distance; both search paths filter by squared distance rather than only AABB bounds.
 - Original dart model, client renderer, and gold/brass/cyan texture are present. The renderer aligns the dart with projectile yaw/pitch. Server-sent electric sparks provide a trail; original electric/End Rod bursts appear on entity/block impact.
-- CI #783 passed on 841ef70e970e04950cac9a35095580af18b835cf for the previous checkpoint, including compileJava, JAR packaging, and build. The distance and impact refinements are newer and need their own CI run.
+- CI #784, #785, and #786 passed on the distance/impact refinement commits. #786 on 91c8c5d1f55c0d8de53c6b1baae0e39ebdcde6ac validated 396 JSON resources and 23 Bedrock geometry files, then passed compileJava, JAR packaging, and build. Gradle test is NO-SOURCE.
 - God Slayer Inferno is recorded as 100 ticks, but its exact trigger/effect/stacking/visual mechanics remain UNVERIFIED and are not guessed.
 - No dedicated Auric Tesla armor crafting recipes were found in the current data recipe tree; only auric_codex.json was found by the Auric recipe search. Repair ingredient is Ingredient.EMPTY. Recipe ingredients/progression remain MISSING pending verified dependencies.
 
