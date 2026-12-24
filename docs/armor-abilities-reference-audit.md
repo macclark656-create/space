@@ -78,3 +78,17 @@ The earlier implementation-status bullets above are historical and superseded by
 - CI #765 passed for the custom model/renderer/texture before the retarget/proximity additions. It does not verify the latest entity behavior.
 - God Slayer Inferno's 100-tick duration is in the archive notes. Exact trigger and effect mechanics remain unverified in the currently available audit, so the effect is not yet implemented.
 - In-game, multiplayer, and dedicated-server verification remain outstanding.
+
+
+## Current Ashen Remnants Auric Tesla status — 2026-12-24 (supersedes earlier status paragraphs)
+
+The earlier paragraphs above describing vanilla Arrow stand-ins and a missing custom dart are historical and no longer describe main.
+
+- God Killer Dart IMPLEMENTED IN SOURCE: custom registered entity, original model/renderer/texture, eight-dart volley, 8 damage, 1.4 launch speed, 6-tick homing delay, 14-degree steering cap, 200-tick max lifetime, 100-tick no-target timeout, 1.2-block proximity check, five-tick reacquisition, 10-to-40-block retarget growth at 6 blocks/second, server-authoritative steering and collision damage.
+- Target search correction: current source enforces true distance bounds for both initial 24-block acquisition and 10-to-40-block reacquisition. The previous implementation used AABB bounds alone; the newer code adds squared-distance filters.
+- Visual polish: server sends electric sparks during flight and electric/End Rod impact particles on successful entity hits and block impacts. These are original Ashen Remnants presentation choices, not claims about the reference effect visuals.
+- CI: #783 passed on 841ef70e970e04950cac9a35095580af18b835cf, including compileJava, JAR packaging, and Gradle build. The newest distance/impact refinements were committed after that checkpoint and remain pending their own CI run.
+- God Slayer Inferno: reference notes record 100 ticks only. Trigger, effect behavior, stacking/refresh, and visuals remain UNVERIFIED; no effect was fabricated.
+- Auric armor: four items, individual inventory models/textures, 41-bone/74-cube runtime geometry, armor texture, glow mask, renderer, and idle animation resource are present. In-game fit, item icon appearance, animation, and emissive output remain UNVERIFIED.
+- Crafting/progression: no Auric armor piece recipes were found; auric_codex.json is the only Auric-named recipe in the current recipe tree. Repair ingredient is empty. Materials and progression remain MISSING/UNVERIFIED until approved dependencies are established.
+- Runtime testing: no in-game, dedicated-server, or multiplayer verification has been performed.
