@@ -2,10 +2,10 @@ package com.ashenremnants.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.neoforged.neoforge.common.EffectCure;
 
-import java.util.Collections;
-import java.util.List;
-import net.minecraft.world.item.ItemStack;
+import java.util.Set;
 
 /** Five-minute post-Charge lockout; the reference effect has no curative items. */
 public final class AuricExhaustionEffect extends MobEffect {
@@ -14,7 +14,7 @@ public final class AuricExhaustionEffect extends MobEffect {
     }
 
     @Override
-    public List<ItemStack> getCurativeItems() {
-        return Collections.emptyList();
+    public void fillEffectCures(Set<EffectCure> cures, MobEffectInstance effectInstance) {
+        cures.clear();
     }
 }
