@@ -119,3 +119,16 @@
 - **Model files: CHECKED.** 41 bones, 74 cubes, cape bone, texture, idle animation, and glow layer are wired in source. We did not open Minecraft to check how they look.
 - **Mystery powers: STILL UNKNOWN.** Inferno, dart target difference, and Auric Exhaustion need proof. No guessing.
 - **Dedicated server/game test: NOT DONE.** Build passing does not prove the game works.
+
+
+## Simple Auric Tesla update — 2026-12-24
+
+- Found the exact four reference armor recipes.
+- Found the exact repair item: Cataclysm Ignitium Ingot.
+- Still cannot turn recipes on: the needed Cataclysm, TravelOptics, and Auric materials are not set up in this project.
+- Did not guess ingredients or add dependencies.
+- Auric Exhaustion is now registered: 6,000 ticks after Auric Charge ends.
+- Revive cooldown stays persistent.
+- Model files still show 41 bones and 74 cubes. Minecraft visuals were NOT tested.
+- CI had a NeoForge API error; fixed the wrong method. New build runs #871–#876 were still running at last check.
+- No game client or dedicated server was tested.
