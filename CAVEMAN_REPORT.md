@@ -54,3 +54,9 @@
 - CI found the new dart model was using an older Minecraft render method.
 - The method was changed to the Minecraft 1.21.1 version.
 - New CI run #761 is checking the fix. It has not passed yet.
+
+
+**Second build fix**
+- The model method was fixed, but the renderer was still calling the old method shape.
+- The renderer now passes one packed color value in the Minecraft 1.21.1 format.
+- CI run #765 is checking this latest fix.
