@@ -442,3 +442,10 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Armor presentation source/assets exist: 41-bone/74-cube runtime geometry, 256x256 armor texture, four inventory icons, glow mask, renderer, idle animation. Fit, glow output, animation playback, and cape presentation remain in-game UNVERIFIED. No explicit capeless requirement was found in Issue #3.
 - Four Auric armor piece recipes remain MISSING; only `auric_codex.json` is found by the Auric recipe audit. Repair ingredient remains `Ingredient.EMPTY`. No unverified ingredients or progression IDs were added.
 - No gameplay source code changed in this checkpoint. Automated test source is absent / prior Gradle test task reported NO-SOURCE.
+
+
+## Asset-path clarification — 2026-12-24
+
+- A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
+- A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
+- No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
