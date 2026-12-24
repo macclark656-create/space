@@ -1,5 +1,6 @@
 package com.ashenremnants;
 
+import com.ashenremnants.ability.AuricChargeLifecycle;
 import com.ashenremnants.registry.ModArmorMaterials;
 import com.ashenremnants.registry.ModItems;
 import com.ashenremnants.registry.ModEffects;
@@ -23,6 +24,8 @@ public class AshenRemnants {
         com.ashenremnants.registry.ModMarsCannons.ENTITIES.register(modBus);
         com.ashenremnants.registry.ModGodKillerDarts.ENTITIES.register(modBus);
         modBus.addListener(com.ashenremnants.registry.ModRavens::attributes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AuricChargeLifecycle::onEffectExpired);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AuricChargeLifecycle::onEffectRemoved);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.ability.MarsCannonsSessions::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent event) -> com.ashenremnants.ability.MarsCannonsSessions.clear());
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.spell.PestilenceCloud::onServerTick);
