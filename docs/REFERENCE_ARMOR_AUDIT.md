@@ -76,3 +76,6 @@ The JAR was not re-audited during this checkpoint. Do not upgrade the full refer
 ## God Killer Dart reference behavior implementation update — 2026-12-24
 
 Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify: 1.2-block proximity-hit radius; 100-tick lifetime when no target is acquired; reacquisition every 5 ticks; retarget radius grows from 10 to 40 blocks at 6 blocks/second; and God Slayer Inferno lasts 100 ticks. The current source now implements the 1.2-block proximity collision, no-target 100-tick timeout, and bounded retarget search cadence/radius growth. CI run #765 passed for the original custom model/renderer/texture on commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa. Retarget/proximity additions are newer and await CI #772. God Slayer Inferno's exact application and effect mechanics are not yet implemented because the existing audit records its duration but not enough effect behavior to reproduce safely.
+
+
+- CI #772 found a Java type-check error in the new target predicate: Monster and GodKillerDartEntity are unrelated types, so comparing them directly is invalid. Removed the impossible self-comparison; target identity is still checked against the projectile owner, and entity liveness/dimension/alliance checks remain. Fix commit f0b92cd812026696ac29f441c56eabd46a746632; follow-up CI is pending.
