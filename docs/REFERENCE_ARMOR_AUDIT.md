@@ -65,3 +65,9 @@ The JAR was not re-audited during this checkpoint. Do not upgrade the full refer
 
 
 - A second 1.21.1 compile diagnostic showed the renderer was still calling Model.renderToBuffer with the old eight-argument form. Updated the call to pass packedColor (0xFFFFFFFF), matching the new five-argument Model API. Fix commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa; CI #765 is queued.
+
+
+### Auric armor crafting/progression gap
+
+- **MISSING:** no dedicated Auric Tesla helmet, chestplate, leggings, or boots recipe JSON was found in the current src/main/resources/data/ashenremnants/recipe tree; the only Auric-named recipe found was auric_codex.json. Recipe ingredients and progression unlock conditions remain UNVERIFIED and must not be guessed.
+- **SOURCE PRESENT:** all four armor item registrations, four generated item-model JSON files, four individual item textures, runtime armor geometry, base armor texture, glow mask, and client armor renderer exist. In-game fit and glow appearance remain UNVERIFIED.
