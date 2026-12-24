@@ -125,3 +125,13 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - `ModEffects` registers Auric Charge but no Auric Exhaustion. The five-minute Exhaustion mechanics and the root-level icon's authorization/ownership are not established. No effect or asset was added.
 - The reference JAR's only supported God Slayer Inferno detail remains a 100-tick duration. Trigger, direct/proximity application, mechanics, damage/attributes, stacking/refresh, icon, and client visuals remain **UNVERIFIED**.
 - Revive behavior remains chestplate-only, 10 health restored, 300-tick Auric Charge, and a 6,300-player-tick persistent lockout copied on `PlayerEvent.Clone`. No focused automated test framework exists in the current repository tree; no tests were added.
+
+
+## Auric recipe and CI follow-up — 2026-12-24
+
+- Build #844 (Actions run ID 51628051069, commit d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74) completed successfully. Resource validation and Gradle JAR packaging passed; the full workflow completed without failed steps. This is not runtime verification.
+- Active ModItems registers Auric Tesla helmet, chestplate, leggings, boots, and Auric Codex. It does not register an Auric ingot/ore/raw material or an Auric boss-drop item. Existing Exo progression items are not evidence of Auric recipe dependencies.
+- Only auric_codex.json exists among Auric-named recipes. The four armor-piece recipes remain MISSING. ModArmorMaterials.AURIC_TESLA explicitly uses Ingredient.EMPTY; repair remains MISSING.
+- The workflow exported reference item/spell data artifacts, but no authorized method-level recipe inspection was established in this pass. Exact RoACW armor recipe ingredients and repair item remain UNVERIFIED/BLOCKED. No recipes or repair ingredient were invented.
+- God Slayer Inferno remains known only to last 100 ticks; trigger, hit path, mechanics, stacking, and visuals are UNVERIFIED. Dart acquisition/proximity target-class mismatch remains UNVERIFIED. Auric Exhaustion remains unregistered with unknown mechanics and unverified icon authorization.
+- Active 41-bone/74-cube runtime model and renderer wiring remain as documented; all actual fit and visual behavior requires client testing.
