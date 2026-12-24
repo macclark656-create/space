@@ -105,3 +105,11 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 - Revive checks the chestplate alone, excludes bypass-invulnerability damage, restores 10 health, and applies 300 ticks of Auric Charge. Current implementation stores a 6,300-tick cooldown from revive time, equivalent to the 300-tick charge followed by 6,000 ticks of exhaustion when the charge completes normally.
 - Auric Charge source currently applies +50% armor, +50% toughness, +25% movement speed, +5 attack damage, +20% spell resistance, +10% spell power, and heals 2 health every 40 ticks at amplifier 0.
 - Full-set Dash remains 600 ticks cooldown, speed magnitude 4, forward hit area, 30 damage, 1.2 knockback, and 10 health plus 20% of measured health/absorption damage per successful hit.
+
+
+### Auric revive cooldown persistence correction — 2026-12-24
+- The cooldown is now a persistent remaining-tick counter (6,300 player ticks), decremented during PlayerTickEvent.Post. This prevents offline time from consuming the cooldown and matches the pause behavior of potion-effect durations.
+- Existing absolute game-time cooldown data is retained as a compatibility fallback.
+- PlayerEvent.Clone now carries Auric revive, Dash, Earthen, and Plaguebringer cooldown keys into the replacement player entity. Active Plague flight state is deliberately not copied.
+- The source notes identify a 6,000-tick Auric Exhaustion status after the 300-tick Auric Charge. The exact effect payload and presentation remain unverified, so no no-icon or speculative status effect was registered. The full 6,300-tick lockout timing is implemented through persistent player-tick data.
+- CI #812 passed after the cooldown-counter implementation. CI #813 is checking the respawn-clone persistence change. Death/respawn and relog behavior remain in-game UNVERIFIED.
