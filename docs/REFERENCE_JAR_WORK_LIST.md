@@ -410,3 +410,16 @@ No gameplay source was changed in this checkpoint. CI must be allowed to run on 
 5. **Testing:** No existing focused test source/framework was found; prior Gradle test task reports NO-SOURCE. CI build success is not runtime verification.
 
 **Next work:** obtain authorized exact reference recipe evidence and owner-approved Auric material/progression mapping; then implement only verified recipes/repair. In parallel, obtain actual client screenshots/video and dedicated-server/multiplayer logs for armor and dart verification.
+
+
+
+## Follow-up results — 2026-12-24 (CI #856)
+
+- **CI:** Run #856 (ID `51628496196`) completed success on `030e6bd842c96289c07a1bd1116d969bf0a831d8`; build job passed with no failed steps reported.
+- **Registry audit:** only four Auric armor pieces and Auric Codex are registered in `ModItems`. Root-level Auric ingot/raw chunk/charged ingot/ore images are staging art only; they are not active registered items/blocks. No Auric loot table or drop source was found. Boss defeat handler only records progression and broadcasts.
+- **Recipes/repair:** only `auric_codex.json` exists. Its ingredients cannot be repurposed as armor ingredients. Auric repair remains `Ingredient.EMPTY`. Four armor recipes and repair item remain BLOCKED pending exact reference mapping and owner-approved project materials.
+- **Presentation:** runtime geometry 41 bones / 74 cubes / 256×256 with cape bone. Renderer selects geometry, texture, idle animation, and glow layer. Idle animation target bones all exist in geometry. All appearance/output claims require client testing.
+- **Remaining abilities:** Inferno details beyond 100 ticks, dart target-class parity, and Auric Exhaustion mechanics/asset authorization remain UNVERIFIED. No changes made.
+- **Runtime:** no client, dedicated-server, or multiplayer test performed. Build success must not be treated as runtime proof.
+
+**Next:** obtain authorized exact reference crafting/repair evidence and owner-approved project item/progression mapping; then implement only supported recipes and repair. Separately run a Minecraft client and dedicated-server smoke test for renderer classloading, armor appearance, glow, animation, cape, and darts.
