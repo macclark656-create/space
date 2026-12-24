@@ -346,3 +346,10 @@ In addition to the archive-wide class-structure pass, targeted `javap -p -c -con
 - Fearmonger and Distorted Envoy armor item classes are present. This targeted inspection did not establish a dedicated special ability for either.
 
 These targeted classes add useful behavior evidence but do not complete the audit of all 443 class implementations. Continue inspecting the remaining event, registry, entity, effect, spell, weapon, Curios, progression, client-rendering, and world-generation bytecode families.
+
+
+### Auric revive cooldown persistence update — 2026-12-24
+- Current source uses a 6,300-player-tick persistent cooldown counter; offline time does not decrement it. The previous absolute game-time timestamp is retained only as a migration fallback.
+- PlayerEvent.Clone copies revive/Dash/Earthen/Plague cooldown keys across player replacement; temporary Plague flight is not copied.
+- The source reference records Auric Exhaustion for 6,000 ticks after Auric Charge ends, but exact effect mechanics and icon are not yet established. The cooldown timing is implemented without guessing a status effect.
+- CI #812 passed for the cooldown-counter changes. CI #813 is pending for respawn clone handling.
