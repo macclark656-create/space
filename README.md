@@ -48,6 +48,6 @@ GitHub Actions performs dependency setup and builds the JAR.
 
 ## Verification status
 
-- **CI build:** GitHub Actions build #684 succeeded on commit `1ba7f7bba8f293a5aaab790e4a681b42564d46ff` ([run #684](https://github.com/macclark656-create/space/actions/runs/51389292951)); JAR packaging and artifact upload passed. This confirms compilation only, not gameplay.
+- **Latest CI build:** GitHub Actions run `51458243656` succeeded on current `main` commit `148b873d3007c289fc8d80d37a1999f2d1e3c26e` ([workflow run](https://github.com/macclark656-create/space/actions/runs/51458243656)). Java 21 setup, dependency fetch, resource generation/validation, Gradle build, JAR packaging, reference extraction, and JAR audit steps all passed. This confirms build/resource-pipeline success only, not gameplay.
 - In-game and multiplayer verification of armor abilities is not yet recorded.
 - See `PROGRESS.md`, `KNOWN_ISSUES.md`, and `DEVELOPMENT_ROADMAP.md` for current status.
