@@ -449,3 +449,16 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - A capeless Auric geometry file exists at the repository-root path `geo/item/armor/auric_tesla_armor_capeless.geo.json` and parses as 40 bones / 73 cubes. It is not in the active `src/main/resources/assets/ashenremnants/geo/armor/` runtime resource path. The active renderer selects `auric_tesla_armor_runtime.geo.json` (41 bones / 74 cubes), which includes the `cape` and `nutCape` bones. No runtime capeless switch is wired. Issue #3 does not expressly require capeless presentation; do not copy the root-level geometry into runtime resources or add a switch without confirming the intended use/authorization.
 - A root-level `mob_effect/auric_exhaustion.png` file also exists, but it is not under the active Ashen Remnants resource namespace. `ModEffects` has no Auric Exhaustion registration or effect class. This does not establish that the icon is an authorized Ashen Remnants asset or that the missing effect's mechanics are known. Do not wire it in speculatively.
 - No `src/test` or test directory exists in the current repository tree; the relevant workflow does not provide focused automated behavior coverage for revive persistence.
+
+
+## Auric Tesla source verification checkpoint — 2026-12-24
+
+- Confirmed `main` HEAD before this checkpoint: `e9d5253a0f8e53c9568daa9580aa4c80fe635f6d`.
+- Re-reviewed dart source, entity registration, client renderer boundary, Auric item/renderer wiring, effect registry, Auric Charge implementation, build workflow, and master Issue #3.
+- Dart target-class discrepancy is documented: Monster-only acquisition versus LivingEntity proximity/collision hits. Owner/alliance exclusions are present. No behavior change was made because exact reference parity was not available.
+- God Slayer Inferno remains **UNVERIFIED** beyond the 100-tick duration. No authorized method-level reference evidence was available in this pass.
+- Auric Exhaustion remains **UNVERIFIED/BLOCKED**: no effect registration/class; root-level icon is not an active mod resource and its authorization is unknown.
+- Master Issue #3 does not require a capeless Auric model. Active renderer continues to use the cape geometry; visual fit/glow/animation/cape behavior remain in-game **UNVERIFIED**.
+- Four Auric recipes and repair material remain **MISSING** pending verified ingredients and progression.
+- No `src/test` directory was found. No gameplay source changes or automated tests were made.
+- Documentation-only changes do not constitute gameplay completion. CI run/result is recorded separately after it is observed.
