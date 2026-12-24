@@ -26,3 +26,25 @@ Under `assets/roacw/geo/item/armor/`:
 ## Remaining verification
 
 Issue #3 is authoritative. Active sets are Catastrophe, Cataclysm, Auric Tesla, Demonshade and Exo-Tech. Do not infer a one-to-one mapping between other source names and these sets. Verify source references and approved mappings before implementation. Ashen Plate and Voidweave are excluded. Check model alignment, textures, animation binding, equipment bonuses, recipes and multiplayer in game. No build or in-game test was performed for this audit.
+
+
+## Auric God Killer Dart implementation checkpoint — 2026-12-24
+
+### Reference evidence status
+
+The following values are documented from earlier reference inspection and project notes; they were not newly re-extracted from the All Rights Reserved JAR in this session:
+
+- **CONFIRMED IN EXISTING NOTES:** eight darts per dash; initial target search radius 24 blocks; dart damage 8; launch speed 1.4; homing delay 6 ticks; maximum lifetime 200 ticks; dash cooldown 600 ticks.
+- **OWNER-SUPPLIED / RECORDED VALUE, NOT RE-AUDITED THIS SESSION:** homing turn rate 14 degrees per tick.
+- **UNVERIFIED:** God Slayer Inferno application, exact proximity-hit behavior, and any retargeting schedule/radius. These are intentionally not implemented as assumed behavior.
+
+### Ashen Remnants implementation status
+
+- **PARTIAL:** added a dedicated registered `GodKillerDartEntity` based on the existing Arrow collision/tracking implementation, with server-side homing steering after the six-tick delay, a 14-degree-per-tick steering cap, fixed eight-point hit damage, and a 200-tick lifetime.
+- **PARTIAL:** the dash now creates exactly eight custom dart entities even when no valid target is found. With no target, they travel along the player's look direction and expire normally.
+- **IMPLEMENTED IN SOURCE, NOT IN-GAME VERIFIED:** server-side target validation, owner/alliance rejection, safe clearing of stale/unavailable targets, and server-authored electric-spark trail particles. Vanilla projectile position/velocity tracking supplies client movement synchronization.
+- **APPROXIMATION:** the client renderer currently uses the vanilla arrow renderer. An original dedicated dart model and texture are still required.
+- **MISSING / UNVERIFIED:** God Slayer Inferno, proximity-hit behavior, reference retargeting behavior, and in-game collision/visual fidelity.
+- Existing Auric dash movement speed, 30-second cooldown, forward hit area, successful-hit knockback, and corrected healing calculation were left unchanged.
+
+The JAR was not re-audited during this checkpoint. Do not upgrade the full reference audit status based on this implementation.
