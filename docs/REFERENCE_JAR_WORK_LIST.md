@@ -387,3 +387,14 @@ Issue #3 currently lists the ten approved sets in this order: Catastrophe, Catac
 6. **Automated tests — NOT APPLICABLE/BLOCKED:** no `src/test` tree or established focused test framework was found. Avoid introducing a test stack solely for this checkpoint.
 
 No gameplay source was changed in this checkpoint. CI must be allowed to run on the documentation commits; its result is pending until a run is observed.
+
+
+## Auric Tesla investigation update — 2026-12-24 (CI #844)
+
+1. Build/resource validation — COMPLETE (workflow only): Actions run #844, ID 51628051069, commit d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74, concluded success. JSON/model-texture validation, Gradle build/JAR packaging, artifact exports, and JAR-content audit steps all completed. This does not verify game behavior.
+2. Auric item/progression inventory — PARTIAL: four armor pieces and Auric Codex are registered. No Auric ingot, ore, raw material, or Auric boss-drop item appears in ModItems. No Auric-specific armor material ingredient exists in the current item registry.
+3. Armor recipes — MISSING: only auric_codex.json is present among Auric recipes. Four armor-piece recipes are absent. Do not infer inputs from Exo-Tech recipes.
+4. Repair — MISSING: Auric armor material uses Ingredient.EMPTY. No supported repair ingredient or progression link has been verified.
+5. Reference dependency proof — BLOCKED/UNVERIFIED: CI artifacts include exported source item/spell reference files, but no authorized inspection of the supplied reference JAR's recipe definitions was established in this pass. Do not fill recipe gaps speculatively.
+6. Presentation — UNVERIFIED in-game: source selects the active cape model (41 bones / 74 cubes), armor texture, idle animation, and automatic glow layer. Alignment, angles, glow, animation playback, and cape appearance need Minecraft client testing.
+7. Ability uncertainties remain: God Slayer Inferno duration 100 ticks only; dart target parity unresolved; Auric Exhaustion mechanics/icon authorization unresolved. No unsupported behavior was added.
