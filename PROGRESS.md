@@ -333,3 +333,13 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Commit: `e8c57b777eb6556c049767b0909cc4115e8b5a0c`.
 - Build/CI and in-game validation have not yet been confirmed. Vanilla Arrow darts remain an approximation; custom homing dart is next.
 - Change note: `docs/change-notes/2026-12-23-auric-dash-healing-fix.md`.
+
+
+## Verified development checkpoint — 2026-12-24
+
+- Current source baseline inspected: `148b873d3007c289fc8d80d37a1999f2d1e3c26e` (before this documentation-only checkpoint).
+- **Auric Tesla — PARTIAL:** the current `ArmorAbilityHandler.auricDash` source measures health plus absorption removed and awards 10 health + 20% of that amount after a successful hit. The older fixed-16-health mismatch recorded in the 2026-12-23 audit entry is historical and was corrected by commit `e8c57b777eb6556c049767b0909cc4115e8b5a0c`.
+- **Auric God Killer Darts — APPROXIMATION:** eight vanilla Arrow entities are still spawned. The custom dart entity, homing/retargeting, proximity-hit behavior, reference lifetime, God Slayer Inferno, and dedicated visual treatment remain incomplete. Do not mark the dart implementation complete.
+- **Reference audit — PARTIAL:** the archive inventory and class-structure parse are recorded, but this session did not perform a new method-by-method JAR audit. Existing source findings remain evidence from earlier inspection, not a newly completed audit.
+- **Current CI evidence:** workflow run [51458243656](https://github.com/macclark656-create/space/actions/runs/51458243656) completed successfully for source commit `148b873d3007c289fc8d80d37a1999f2d1e3c26e`. Java 21 setup, dependency fetch, resource generation, resource validation, Gradle build, JAR packaging, reference extraction, and JAR audit steps passed. This does not establish in-game, dedicated-server, or multiplayer correctness.
+- **Work performed in this checkpoint:** refreshed the README's stale CI reference. No gameplay source code was changed in this checkpoint.
