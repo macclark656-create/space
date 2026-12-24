@@ -71,3 +71,8 @@ The JAR was not re-audited during this checkpoint. Do not upgrade the full refer
 
 - **MISSING:** no dedicated Auric Tesla helmet, chestplate, leggings, or boots recipe JSON was found in the current src/main/resources/data/ashenremnants/recipe tree; the only Auric-named recipe found was auric_codex.json. Recipe ingredients and progression unlock conditions remain UNVERIFIED and must not be guessed.
 - **SOURCE PRESENT:** all four armor item registrations, four generated item-model JSON files, four individual item textures, runtime armor geometry, base armor texture, glow mask, and client armor renderer exist. In-game fit and glow appearance remain UNVERIFIED.
+
+
+## God Killer Dart reference behavior implementation update — 2026-12-24
+
+Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify: 1.2-block proximity-hit radius; 100-tick lifetime when no target is acquired; reacquisition every 5 ticks; retarget radius grows from 10 to 40 blocks at 6 blocks/second; and God Slayer Inferno lasts 100 ticks. The current source now implements the 1.2-block proximity collision, no-target 100-tick timeout, and bounded retarget search cadence/radius growth. CI run #765 passed for the original custom model/renderer/texture on commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa. Retarget/proximity additions are newer and await CI #772. God Slayer Inferno's exact application and effect mechanics are not yet implemented because the existing audit records its duration but not enough effect behavior to reproduce safely.
