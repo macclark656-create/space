@@ -17,7 +17,7 @@
 
 ## Build checks
 - CI #783 passed for the previous source checkpoint. Java compile and JAR build passed.
-- New distance and impact changes were committed after #783. They still need their own build run.
+- CI #784, #785, and #786 passed for the new distance and impact changes. #786 checked resources, compiled Java, and built the JAR. Automated test sources are absent.
 - No game test has been done.
 
 ## Not done
