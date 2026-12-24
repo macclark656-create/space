@@ -494,3 +494,14 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Active armor geometry remains 41 bones / 74 cubes, 256×256, cape bone present. Renderer points to geometry, texture, idle animation, and glow layer; animation bone references are valid. In-game appearance remains UNVERIFIED.
 - Inferno details, dart entity-class parity, and Auric Exhaustion remain UNVERIFIED. No speculative gameplay changes.
 - No gameplay source changed and no runtime tests were run. Accessories and Earthen Paladin remain paused.
+
+
+## Auric Tesla follow-up — 2026-12-24
+
+- Exact four-piece reference armor recipe patterns and ingredients were recovered from the supplied JAR. They depend on Charged Auric Ingots, Cataclysm Ignitium/Cursium armor and Witherite Ingots, and TravelOptics mechanized exoskeleton tag entries.
+- Reference Auric repair ingredient is Cataclysm Ignitium Ingot.
+- Project integration remains BLOCKED: Auric material/ore/block/essence items are not registered, Cataclysm and TravelOptics are not declared project dependencies, and no owner-approved item mapping exists. No guessed recipes or dependencies added. Auric repair remains empty.
+- Auric Exhaustion is now registered and applied for 6,000 ticks when Auric Charge expires or is removed. Its cure set is empty. Existing 6,300-player-tick revive cooldown persistence remains intact.
+- CI #864–#870 failed because the old `getCurativeItems()` override does not exist in NeoForge 1.21.1. Replaced with `fillEffectCures` in commit `6942720eab5fea6b6abe93d5f6ccdda732368a23`. Runs #871–#876 were still in progress at the last check.
+- Active model source remains 41 bones / 74 cubes / 256×256 with cape; animation target references and renderer wiring are structurally present. In-game fit, glow, animation, and cape remain UNVERIFIED.
+- No combat-related changes from this checkpoint remain. No client/server runtime tests were performed.
