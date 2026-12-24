@@ -402,3 +402,9 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - God Slayer Inferno duration is documented as 100 ticks, but exact effect application/behavior is not described sufficiently in the current audit. It remains UNVERIFIED and is not fabricated.
 - The original dart model, renderer, and texture passed CI #765 (commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa). The retarget/proximity changes are on commit a894edaac2c64d5b229597f1fa220fba6cedaf21; CI #772 is queued.
 - No in-game, multiplayer, or dedicated-server runtime test has been performed.
+
+
+## God Killer Dart target predicate compile fix — 2026-12-24
+
+- CI #772 failed compileJava because the target predicate compared Monster directly with GodKillerDartEntity, which Java correctly rejects as incomparable types.
+- Removed that impossible comparison while retaining owner exclusion, liveness, removed-state, same-level, and alliance checks. Fix commit f0b92cd812026696ac29f441c56eabd46a746632. Follow-up CI is pending.
