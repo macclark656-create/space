@@ -98,4 +98,4 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - The 6,300-tick lockout is stored as a persistent remaining-tick counter and decremented only while the player ticks. A prior absolute game-time deadline remains as a backward-compatibility fallback.
 - PlayerEvent.Clone copies Auric revive, Auric Dash, Earthen, and Plaguebringer cooldown data to the replacement player. Active Plague flight is not copied.
 - Reference notes identify a 6,000-tick Auric Exhaustion effect after 300 ticks of Auric Charge. Exact effect behavior and original icon are not established, so no speculative effect class was retained. Timing is represented by the persistent cooldown counter.
-- CI #812 passed for the counter implementation/removal of the temporary effect stub. CI #813 is pending for PlayerEvent.Clone.
+- CI #812 passed for the counter implementation/removal of the temporary effect stub. CI #813 passed for PlayerEvent.Clone on 7f2a22d700ea420cb4b68eb4eaea96774fa5769c; resource validation, compileJava, and JAR packaging passed.
