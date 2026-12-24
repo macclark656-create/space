@@ -430,3 +430,15 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Added PlayerEvent.Clone copying for Auric revive, Auric Dash, Earthen, and Plaguebringer cooldown data; active Plague flight is not copied to the replacement player.
 - A temporary no-icon Auric Exhaustion effect stub was removed rather than shipping a speculative status effect. Existing reference notes confirm the 6,000-tick duration after 300 ticks of Auric Charge, but not enough mechanics/icon details to implement it faithfully. The cooldown timing is represented by the persistent counter.
 - CI #812 passed for the counter implementation and effect-stub removal. CI #813 passed for PlayerEvent.Clone on 7f2a22d700ea420cb4b68eb4eaea96774fa5769c; resource validation, compileJava, and JAR packaging passed. Gradle test is NO-SOURCE.
+
+
+
+## Auric Tesla source review and CI checkpoint — 2026-12-24
+
+- Live `main` HEAD: `54977757a04872f020a1c59458d1e9a9838882d4`. CI #826 (run ID `51626899925`) completed successfully; resource validation, Java 21 build setup, Gradle JAR build, and workflow audit/upload steps passed.
+- Reviewed current `GodKillerDartEntity`, `ArmorAbilityHandler`, `GodKillerDartModel`, `GodKillerDartClient`, and `ModGodKillerDarts` source. Eight custom darts spawn per Dash; initial target acquisition uses alive visible non-allied Monsters within 24 blocks; homing begins after six ticks; server-side UUID resolution, retargeting, 1.2-block proximity collision, 8.0 damage, and 200-tick maximum life are present. Client renderer registration is Dist.CLIENT-only; vanilla entity tracking is configured at one-tick updates. No in-game or dedicated-server verification is claimed.
+- God Slayer Inferno remains UNVERIFIED. Only its 100-tick duration is supported in the current reference notes. This pass did not perform a fresh authorized method-level JAR inspection; trigger, direct/proximity application, effect payload, damage/attributes, stacking/refresh, and client visuals remain unknown. It is not implemented.
+- Revive source: chestplate-only, restores 10 health, grants 300 ticks of Auric Charge, and starts a persistent 6,300-player-tick lockout. The remaining counter pauses offline and is copied by PlayerEvent.Clone. A separate five-minute Exhaustion status effect and icon are not implemented; only total lockout timing is represented.
+- Armor presentation source/assets exist: 41-bone/74-cube runtime geometry, 256x256 armor texture, four inventory icons, glow mask, renderer, idle animation. Fit, glow output, animation playback, and cape presentation remain in-game UNVERIFIED. No explicit capeless requirement was found in Issue #3.
+- Four Auric armor piece recipes remain MISSING; only `auric_codex.json` is found by the Auric recipe audit. Repair ingredient remains `Ingredient.EMPTY`. No unverified ingredients or progression IDs were added.
+- No gameplay source code changed in this checkpoint. Automated test source is absent / prior Gradle test task reported NO-SOURCE.
