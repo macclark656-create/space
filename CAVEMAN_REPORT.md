@@ -67,3 +67,14 @@
 - The armor has its own model, texture, animation, and glow layer in source.
 - The four armor crafting recipes are not in the current data recipe folder. Their materials and boss progression are not guessed.
 - The revive lockout is 5 minutes 15 seconds (6,300 game ticks), and the Auric Charge lasts 15 seconds.
+
+
+## Dart behavior update
+
+- The dart now checks close to itself for a target within 1.2 blocks and hits once.
+- If it loses its target, it looks again every 5 ticks.
+- Search starts at 10 blocks and grows by 6 blocks each second, up to 40 blocks.
+- If it never gets a target, it disappears after 100 ticks.
+- If it had a target, it can keep going up to 200 ticks while trying to find another.
+- God Slayer Inferno lasts 100 ticks in the reference notes, but the exact effect behavior is not clear enough to copy yet. It is still not implemented.
+- The custom dart shape and texture passed CI #765. The new retargeting code is waiting for its own build check.
