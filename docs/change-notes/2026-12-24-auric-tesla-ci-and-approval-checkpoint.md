@@ -127,3 +127,33 @@ The preceding source checkpoint remains the basis: Auric Exhaustion is registere
 ### Runtime and scope
 
 No Minecraft client or dedicated-server environment was available/performed in this pass. Armor fit, front/side/back presentation, glow output, idle animation, cape behavior, dedicated-server startup, and multiplayer behavior remain UNVERIFIED. Preserve all eight approved encounters and ten armor sets; Accessories remain paused; do not start Earthen Paladin until Auric Tesla is finished. No combat or projectile behavior was changed.
+
+
+## Auric Tesla continuation checkpoint — 2026-12-24 (CI #901–#906)
+
+### CI verification
+
+All six documentation-triggered GitHub Actions runs completed successfully. Each had one `build` job. Java 21 and Gradle 8.10.2 setup, dependency fetch, source inventory/resource generation, JSON/model-texture validation, JAR build, JAR upload, source/reference exports, built-JAR audit, and audit upload succeeded. Failure-only diagnostic upload was skipped because no failure occurred. No failed steps were reported.
+
+| Run | Run ID | Commit SHA | Result |
+|---:|---:|---|---|
+| 901 | 51672033529 | `21b4d44c4da8d3c05fc7f01361a4c2c8a427bd39` | SUCCESS |
+| 902 | 51672039572 | `f7417b7b6fae05cfea8c8963325deb480136357e` | SUCCESS |
+| 903 | 51672045857 | `6bcf9f5fb2c6f6bb9f603c32558487214187442e` | SUCCESS |
+| 904 | 51672052537 | `bcdb2f9bd4f67e3c26baf160ab85b03d1fc35437` | SUCCESS |
+| 905 | 51672059167 | `467ea738bbc3ab5ab23a24a28283284dcbde1c48` | SUCCESS |
+| 906 | 51672064617 | `a43dcaba724e537606bdbea88d92ac449371d9b3` | SUCCESS |
+
+These results establish CI compilation, resource validation, packaging, and workflow audit only. They do not establish client rendering, dedicated-server startup, or multiplayer behavior.
+
+### Approval and implementation gate
+
+The current Issue #3 review still records approval for armor order only. Cataclysm/TravelOptics dependencies and the complete Auric material progression remain unapproved. Four Auric armor recipes and repair ingredient remain BLOCKED; no guessed IDs, substitutes, materials, recipes, or dependencies were added.
+
+### Presentation/runtime and scope
+
+The current documented active Auric geometry/renderer/texture/animation/glow wiring remains source-inspection evidence only. No Minecraft client, dedicated-server, or multiplayer test was performed. Armor fit, front/side/back appearance, glow, idle playback, and cape behavior remain UNVERIFIED. No source gameplay, combat, or projectile behavior was changed. Accessories remain paused, and Earthen Paladin remains gated on Auric Tesla completion.
+
+### Next safe task
+
+Arrange a real Minecraft client presentation check using the current built JAR and record observations for each armor slot, all viewing angles, glow, idle animation, and cape. If no client is available, keep these items UNVERIFIED. Do not alter gameplay to compensate for unobserved visual issues.
