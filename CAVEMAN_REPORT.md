@@ -1,0 +1,33 @@
+# Cave Man Report — Auric God Killer Darts
+
+**What changed**
+- Before: Auric Dash threw 8 normal arrows.
+- Now: Auric Dash makes 8 special God Killer Dart entities.
+- Darts can turn toward a target after 6 ticks.
+- Turn limit: 14 degrees each tick.
+- Dart damage: 8.
+- Dart speed at launch: 1.4.
+- Dart lifetime: up to 200 ticks.
+- No target? Still make all 8 darts. They fly forward and disappear later.
+- Bad, dead, or missing target? Stop chasing it. Keep flying safely.
+- Dash cooldown and dash movement were left alone.
+- Dash hit, knockback, and corrected healing were left alone.
+
+**What is not finished**
+- The dart still looks like a normal Minecraft arrow. A new original model and texture are still needed.
+- God Slayer Inferno is not added because its exact behavior has not been verified.
+- Proximity-hit behavior is not added because its exact rules have not been verified.
+- Full reference JAR audit is still PARTIAL.
+
+**Checks**
+- GitHub Actions build was started by the source commits. At the time this report was written, it was queued.
+- No local Gradle build was run.
+- No Minecraft test was run.
+- Dedicated server and multiplayer behavior are not verified.
+
+**Simple status**
+- Custom dart entity: IMPLEMENTED IN SOURCE; build/runtime verification pending.
+- Eight-dart volley: IMPLEMENTED IN SOURCE; runtime verification pending.
+- Homing and lifetime: IMPLEMENTED IN SOURCE; runtime verification pending.
+- Original dart art: MISSING.
+- Inferno and proximity behavior: UNVERIFIED.
