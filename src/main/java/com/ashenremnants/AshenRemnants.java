@@ -21,6 +21,7 @@ public class AshenRemnants {
         ModSpells.SPELLS.register(modBus);
         com.ashenremnants.registry.ModRavens.ENTITIES.register(modBus);
         com.ashenremnants.registry.ModMarsCannons.ENTITIES.register(modBus);
+        com.ashenremnants.registry.ModGodKillerDarts.ENTITIES.register(modBus);
         modBus.addListener(com.ashenremnants.registry.ModRavens::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.ashenremnants.ability.MarsCannonsSessions::onServerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent event) -> com.ashenremnants.ability.MarsCannonsSessions.clear());
