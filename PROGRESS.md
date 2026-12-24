@@ -373,3 +373,10 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - CI runs #755, #756 and #757 were started for the model, renderer and texture commits respectively; their final results are pending. No local Gradle or in-game test was performed.
 - Auric armor source review: four separate inventory item models/textures exist; GeoArmorRenderer binds runtime geometry, armor texture and an auto-glow layer. The full-set Dash checks all four armor slots. Revive currently checks chestplate only, restores 10 health, grants 300 ticks of Auric Charge, and sets a 6,150-tick (5m 15s) revive lockout. These source facts are not runtime verified.
 - Remaining Auric work: verify revive/cooldown against the reference, test actual armor fit/glow and all four inventory icons in-game, verify recipes/progression, and finish the dart effect/proximity/retarget evidence audit. Full JAR method audit remains PARTIAL.
+
+
+## God Killer Dart model compile correction — 2026-12-24
+
+- CI #755 and #757 failed at compileJava because GodKillerDartModel implemented the older eight-argument renderToBuffer signature. The exact error was Model.renderToBuffer(PoseStack, VertexConsumer, int, int, int).
+- Corrected the model override and ModelPart render call to the Minecraft 1.21.1 packed-color signature. Commit: 952baea9da45018b54fc136db7764006f15aa22c.
+- Follow-up CI #761 was queued at the time of this record. Do not mark the original renderer build-verified until it passes.
