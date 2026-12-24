@@ -171,3 +171,35 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 - Runtime geometry parses as 41 bones / 74 cubes, 256×256 atlas, with cape bone. Renderer source selects that geometry, armor texture, idle animation, and `AutoGlowingGeoLayer`. The idle animation references three existing geometry bones; no missing target bone was detected. This is structural validation only; fit, visible glow, animation playback, and cape appearance remain in-game UNVERIFIED.
 - `AuricTeslaArmorItem` references its renderer only through the `@OnlyIn(Dist.CLIENT)` renderer-provider method; actual dedicated-server classloading still needs runtime testing. Dart server/client separation likewise remains source-inspected, not runtime-tested.
 - No gameplay code was changed. Recipe/repair work remains BLOCKED pending exact authorized reference recipe data and owner-approved progression material mapping.
+
+
+## Auric Tesla source confirmation — 2026-12-24
+
+### Exact reference crafting and repair data
+
+The uploaded `roacw-1.2.4.jar` contains four shaped armor recipes. All use `roacw:charged_auric_ingot` (A), `cataclysm:witherite_ingot` (S), the matching Cataclysm Ignitium piece (I), the matching Cataclysm Cursium piece (C), and a slot-specific tag (T):
+
+| Piece | Pattern | T tag |
+|---|---|---|
+| Royal helmet | `ATA / ISC / (blank)` | `roacw:craftable_with_tech_helm` |
+| Cuirass | `A A / ISC / ATA` | `roacw:craftable_with_tech_chest` |
+| Cuisses | `ATA / ISC / A A` | `roacw:craftable_with_tech_leggings` |
+| Boots | `(blank) / ISC / ATA` | `roacw:craftable_with_tech_boots` |
+
+Each T tag contains the corresponding `traveloptics:mechanized_exoskeleton_helmet/chestplate/leggings/boots` item. The reference charged-ingot recipe uses four Auric Ingots, `traveloptics:withered_excrucis`, `irons_spellbooks:lightning_bottle`, and `roacw:ascendant_spirit_essence`, producing four charged ingots. Ascendant Spirit Essence is made from `roacw:abyssal_energy`, `roacw:bitterfrost_soul`, and `roacw:ignited_fragment`. The reference also defines Auric Ingots from smelting/blasting Auric Ore, Deepslate Auric Ore, and Raw Auric Chunk, plus the related block conversions.
+
+Compiled reference armor-material initialization independently confirms the repair ingredient is Cataclysm `IGNITIUM_INGOT`.
+
+### Ashen Remnants integration status
+
+These values are source-confirmed, but recipes remain **BLOCKED**: the project currently registers no Auric Ore, Raw Auric Chunk, Auric Ingot, Charged Auric Ingot, Ascendant Spirit Essence, or Auric storage blocks. The project dependency metadata does not declare Cataclysm or TravelOptics, and the project has no approved replacement item mapping for their armor pieces or material chain. The only active Auric recipe remains the Codex recipe; it is not evidence for armor crafting. No speculative recipes or dependencies were added. Repair remains `Ingredient.EMPTY` until the Cataclysm dependency/item mapping is approved.
+
+### Auric Exhaustion implementation
+
+Reference lifecycle inspection confirms that removal or expiry of Auric Charge applies 6,000 ticks of harmful Auric Exhaustion. The reference effect has no curative items and no separate periodic damage behavior. Ashen Remnants now registers Auric Exhaustion and applies it on Auric Charge expiry/removal. The existing persistent 6,300-player-tick revive cooldown and clone persistence remain unchanged. The effect cure implementation uses NeoForge 1.21.1's `fillEffectCures` extension to clear the cure set.
+
+### Presentation source check
+
+The active runtime geometry still parses as 41 bones / 74 cubes with a 256×256 atlas and cape bone. Renderer source selects this geometry, the armor texture, the looping idle animation, and `AutoGlowingGeoLayer`. All three animation target bones exist. These are static source checks only: helmet/body/limb fit, front/side/back appearance, actual glow output, animation playback, and cape appearance remain **UNVERIFIED** pending an actual Minecraft client test. No capeless switch was added.
+
+No Minecraft client, dedicated-server, or multiplayer runtime test was available for this checkpoint.
