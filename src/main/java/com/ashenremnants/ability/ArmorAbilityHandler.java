@@ -25,6 +25,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.Comparator;
 import java.util.List;
@@ -238,6 +239,25 @@ public final class ArmorAbilityHandler {
         }
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                 "Plaguebringer jets activated! 20 seconds. Cooldown: 90 seconds."), true);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        CompoundTag original = event.getOriginal().getPersistentData();
+        CompoundTag replacement = event.getEntity().getPersistentData();
+        copyLongIfPresent(original, replacement, AURIC_REVIVE_READY);
+        copyIntIfPresent(original, replacement, AURIC_REVIVE_REMAINING);
+        copyLongIfPresent(original, replacement, AURIC_DASH_READY);
+        copyLongIfPresent(original, replacement, EARTHEN_READY);
+        copyLongIfPresent(original, replacement, PLAGUE_READY);
+    }
+
+    private static void copyLongIfPresent(CompoundTag source, CompoundTag target, String key) {
+        if (source.contains(key)) target.putLong(key, source.getLong(key));
+    }
+
+    private static void copyIntIfPresent(CompoundTag source, CompoundTag target, String key) {
+        if (source.contains(key)) target.putInt(key, source.getInt(key));
     }
 
     @SubscribeEvent
