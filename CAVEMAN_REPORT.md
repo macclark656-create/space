@@ -78,3 +78,9 @@
 - If it had a target, it can keep going up to 200 ticks while trying to find another.
 - God Slayer Inferno lasts 100 ticks in the reference notes, but the exact effect behavior is not clear enough to copy yet. It is still not implemented.
 - The custom dart shape and texture passed CI #765. The new retargeting code is waiting for its own build check.
+
+
+**Retarget build fix**
+- CI caught an invalid Java comparison between a monster and the dart itself.
+- Removed that impossible check. Owner/alliance and living-target checks stay.
+- A new build is checking the fix.
