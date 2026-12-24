@@ -43,13 +43,14 @@ Accessories remain paused. Do not expand accessory work.
 
 ### Current project state — 2026-12-24
 
-- Four Auric Tesla armor items, material, runtime geometry, texture/glow mask, GeoArmorRenderer, and four separate inventory item models/textures exist. Runtime fit, glow, and inventory presentation still need in-game verification.
+- Four Auric Tesla armor items, material, 41-bone/74-cube runtime geometry, armor texture/glow mask, GeoArmorRenderer, and four separate inventory item models/textures exist. Runtime fit, glow, and inventory presentation still need in-game verification. The older 13-bone/19-cube Blockbench draft is not the runtime geometry.
 - Auric revive is chestplate-only, restores 10 health, grants 300 ticks of Auric Charge, and uses a 6,300-tick total lockout (15 seconds charge plus 5 minutes exhaustion). Full-set Dash retains 600-tick cooldown, speed 4, forward 30-damage hit, 1.2 knockback, and corrected 10 + 20% measured-damage healing.
-- A registered custom GodKillerDartEntity now replaces the vanilla Arrow volley. Eight darts spawn; server-side steering starts after 6 ticks, uses a 14-degree-per-tick cap, deals 8 damage, and expires at 200 ticks. No-target darts expire after 100 ticks.
-- Existing reference findings are implemented in source: 1.2-block proximity hit, reacquisition every 5 ticks, retarget radius starting at 10 blocks and expanding 6 blocks/second to 40 blocks.
-- An original dart model, client renderer, and original gold/brass/cyan texture are implemented. CI #765 passed for commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa, confirming resource validation, compilation, and packaging for the visual implementation.
-- God Slayer Inferno is recorded as 100 ticks, but its exact trigger/effect mechanics remain UNVERIFIED and are not guessed.
-- No dedicated Auric Tesla armor crafting recipes were found in the current data recipe tree; only auric_codex.json was found by the Auric recipe search. Recipe ingredients/progression remain MISSING pending verified dependencies.
+- A registered custom GodKillerDartEntity replaces the vanilla Arrow volley. Eight darts spawn; server-side steering starts after 6 ticks, uses a 14-degree-per-tick cap, deals 8 damage, and expires at 200 ticks. No-target darts expire after 100 ticks.
+- Proximity checks use a 1.2-block distance; reacquisition checks every 5 ticks, starts at 10 blocks, and expands by 6 blocks/second to 40 blocks. Initial acquisition now enforces a true 24-block distance; both search paths filter by squared distance rather than only AABB bounds.
+- Original dart model, client renderer, and gold/brass/cyan texture are present. The renderer aligns the dart with projectile yaw/pitch. Server-sent electric sparks provide a trail; original electric/End Rod bursts appear on entity/block impact.
+- CI #783 passed on 841ef70e970e04950cac9a35095580af18b835cf for the previous checkpoint, including compileJava, JAR packaging, and build. The distance and impact refinements are newer and need their own CI run.
+- God Slayer Inferno is recorded as 100 ticks, but its exact trigger/effect/stacking/visual mechanics remain UNVERIFIED and are not guessed.
+- No dedicated Auric Tesla armor crafting recipes were found in the current data recipe tree; only auric_codex.json was found by the Auric recipe search. Repair ingredient is Ingredient.EMPTY. Recipe ingredients/progression remain MISSING pending verified dependencies.
 
 ### Work to do
 
@@ -57,8 +58,8 @@ Accessories remain paused. Do not expand accessory work.
 - [x] Implement an original custom God Killer Dart entity with server-authoritative targeting, homing, proximity-hit behavior, bounded lifetime, and 8 damage.
 - [x] Create original dart geometry, texture, and client renderer. CI #765 passed for this visual implementation.
 - [ ] Implement God Slayer Inferno only after its exact trigger and effect mechanics are verified.
-- [ ] Verify the eight-dart ring spawn position, actual collision behavior, target acquisition and retargeting, and all cooldowns in game.
-- [ ] Finish/refine the Auric armor model and texture, and verify the four inventory icons and glow treatment in game.
+- [ ] Verify the eight-dart ring spawn position, actual collision behavior, target acquisition and retargeting, and all cooldowns in game; the latest distance/impact source refinements still need CI.
+- [ ] Inspect and verify the current 41-bone/74-cube armor model, texture, four inventory icons, and glow treatment in game; refine only where an observed issue exists.
 - [ ] Confirm caped/capeless presentation and any approved animation.
 - [ ] Add survival recipes and repair progression only after confirming valid project dependencies. The reference recipes depend on Cataclysm content; do not introduce unresolved recipe IDs or start the Cataclysm armor early.
 - [ ] Test revive, exhaustion, charge attributes, dash, dart targeting, death/relog behavior, client rendering, dedicated-server startup, and multiplayer.
