@@ -9,7 +9,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.projectile.Arrow;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.Mth;
@@ -43,7 +42,7 @@ public class GodKillerDartEntity extends Arrow {
 
     @Override
     public void tick() {
-        if (!level().isClientSide && tickCount >= MAX_LIFETIME_TICKS - 1) {
+        if (!level().isClientSide && tickCount >= MAX_LIFETIME_TICKS) {
             discard();
             return;
         }
