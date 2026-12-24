@@ -363,3 +363,13 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - The failure was confirmed from the uploaded gradle-diagnostics artifact. Replaced the direct registration with a concrete ArrowRenderer<GodKillerDartEntity> subclass that supplies the vanilla arrow texture. This remains a visual APPROXIMATION, not original dart art.
 - Corrected the lifetime boundary from 199 to 200 ticks so the entity receives its full configured maximum lifetime.
 - Follow-up build after the renderer correction is pending. Do not treat the custom dart source as build-verified until that run completes successfully.
+
+
+## Original God Killer Dart visuals — 2026-12-24
+
+- Replaced the interim vanilla arrow renderer with an original client model and renderer. Added shaft, pointed head, and crossed fins, with the model layer registered client-side.
+- Added a new independently authored 32×16 gold/brass/cyan texture under src/main/resources/assets/ashenremnants/textures/entity/projectile/god_killer_dart.png. Did not reuse the root-level reference-shaped dart assets.
+- CI run #754 passed on 867f36cc74a336dfa7a12b77d152db6207ac6e93 (resource validation, Java compilation, JAR packaging, asset inventory and JAR audit all passed). This run predates the original model and texture.
+- CI runs #755, #756 and #757 were started for the model, renderer and texture commits respectively; their final results are pending. No local Gradle or in-game test was performed.
+- Auric armor source review: four separate inventory item models/textures exist; GeoArmorRenderer binds runtime geometry, armor texture and an auto-glow layer. The full-set Dash checks all four armor slots. Revive currently checks chestplate only, restores 10 health, grants 300 ticks of Auric Charge, and sets a 6,150-tick (5m 15s) revive lockout. These source facts are not runtime verified.
+- Remaining Auric work: verify revive/cooldown against the reference, test actual armor fit/glow and all four inventory icons in-game, verify recipes/progression, and finish the dart effect/proximity/retarget evidence audit. Full JAR method audit remains PARTIAL.
