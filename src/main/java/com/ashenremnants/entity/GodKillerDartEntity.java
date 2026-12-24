@@ -89,7 +89,10 @@ public class GodKillerDartEntity extends Arrow {
             double radius = Math.min(RETARGET_START_RADIUS
                     + elapsed * RETARGET_RADIUS_GROWTH_PER_TICK, RETARGET_MAX_RADIUS);
             AABB search = getBoundingBox().inflate(radius);
-            target = server.getEntitiesOfClass(Monster.class, search, this::isValidTarget)
+            double radiusSquared = radius * radius;
+            target = server.getEntitiesOfClass(Monster.class, search,
+                            candidate -> isValidTarget(candidate)
+                                    && distanceToSqr(candidate) <= radiusSquared)
                     .stream().min((a, b) -> Double.compare(distanceToSqr(a), distanceToSqr(b)))
                     .orElse(null);
             if (target != null) {
@@ -175,13 +178,25 @@ public class GodKillerDartEntity extends Arrow {
         if (hit instanceof LivingEntity living && living.isAlive()
                 && hit != getOwner()
                 && (!(getOwner() instanceof LivingEntity owner) || !owner.isAlliedTo(living))) {
-            living.hurt(damageSources().arrow(this, getOwner()), HIT_DAMAGE);
+            boolean damaged = living.hurt(damageSources().arrow(this, getOwner()), HIT_DAMAGE);
+            if (damaged && level() instanceof ServerLevel server) {
+                Vec3 impact = living.getBoundingBox().getCenter();
+                server.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                        impact.x, impact.y, impact.z, 12, 0.18, 0.18, 0.18, 0.025);
+                server.sendParticles(ParticleTypes.END_ROD,
+                        impact.x, impact.y, impact.z, 4, 0.10, 0.10, 0.10, 0.01);
+            }
         }
         discard();
     }
 
     @Override
     protected void onHitBlock(net.minecraft.world.phys.BlockHitResult result) {
+        if (!level().isClientSide && level() instanceof ServerLevel server) {
+            Vec3 impact = result.getLocation();
+            server.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                    impact.x, impact.y, impact.z, 8, 0.12, 0.12, 0.12, 0.02);
+        }
         discard();
     }
 }
