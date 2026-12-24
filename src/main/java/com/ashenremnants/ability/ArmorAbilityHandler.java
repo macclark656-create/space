@@ -36,7 +36,7 @@ import java.util.List;
 @EventBusSubscriber(modid = AshenRemnants.MODID)
 public final class ArmorAbilityHandler {
     private static final String AURIC_REVIVE_READY = "ashenremnants_auric_revive_ready";
-    private static final String AURIC_CHARGE_TRACKED = "ashenremnants_auric_charge_tracked";
+    private static final String AURIC_REVIVE_REMAINING = "ashenremnants_auric_revive_remaining";
     private static final String AURIC_DASH_READY = "ashenremnants_auric_dash_ready";
     private static final String EARTHEN_READY = "ashenremnants_earthen_ready";
     private static final String PLAGUE_READY = "ashenremnants_plague_ready";
@@ -94,14 +94,13 @@ public final class ArmorAbilityHandler {
         if (!player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.AURIC_TESLA_CHESTPLATE.get())) return;
 
         CompoundTag data = player.getPersistentData();
-        startAuricExhaustionIfChargeEnded(player, data);
         long now = now(player);
         if (player.hasEffect(ModEffects.AURIC_CHARGE)
-                || player.hasEffect(ModEffects.AURIC_EXHAUSTION)
+                || data.getInt(AURIC_REVIVE_REMAINING) > 0
                 || data.getLong(AURIC_REVIVE_READY) > now) return;
 
+        data.putInt(AURIC_REVIVE_REMAINING, (int) AURIC_REVIVE_COOLDOWN);
         data.putLong(AURIC_REVIVE_READY, now + AURIC_REVIVE_COOLDOWN);
-        data.putBoolean(AURIC_CHARGE_TRACKED, true);
         player.setHealth(10.0F);
         player.addEffect(new MobEffectInstance(ModEffects.AURIC_CHARGE, 300, 0, false, true, true));
         if (player.level() instanceof ServerLevel level) {
@@ -245,8 +244,10 @@ public final class ArmorAbilityHandler {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide()) return;
         CompoundTag data = player.getPersistentData();
-
-        startAuricExhaustionIfChargeEnded(player, data);
+        int reviveRemaining = data.getInt(AURIC_REVIVE_REMAINING);
+        if (reviveRemaining > 0) {
+            data.putInt(AURIC_REVIVE_REMAINING, reviveRemaining - 1);
+        }
 
         long now = now(player);
         long until = data.getLong(PLAGUE_UNTIL);
@@ -302,17 +303,6 @@ public final class ArmorAbilityHandler {
             Vec3 initial = target.getEyePosition().subtract(bee.position()).normalize().scale(0.8);
             bee.setDeltaMovement(initial);
             level.addFreshEntity(bee);
-        }
-    }
-
-    private static void startAuricExhaustionIfChargeEnded(ServerPlayer player, CompoundTag data) {
-        // The reference starts a five-minute exhaustion effect when the 15-second Charge ends.
-        // The persistent deadline remains as a secondary guard; the effect also preserves the
-        // lockout across logout because active potion effects pause while the player is offline.
-        if (data.getBoolean(AURIC_CHARGE_TRACKED) && !player.hasEffect(ModEffects.AURIC_CHARGE)) {
-            data.putBoolean(AURIC_CHARGE_TRACKED, false);
-            player.addEffect(new MobEffectInstance(ModEffects.AURIC_EXHAUSTION,
-                    20 * 60 * 5, 0, false, true, true));
         }
     }
 
