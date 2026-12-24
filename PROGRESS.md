@@ -393,3 +393,12 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Confirmed four Auric Tesla armor items are registered and each has a separate inventory model and texture. The armor item class uses the Auric Tesla material and durability multiplier 45; the renderer binds the runtime geometry, armor texture, idle animation, and automatic glow layer.
 - Repository resource-tree check found only auric_codex.json under the Auric recipe name search. Dedicated Auric Tesla armor crafting recipes were not found in src/main/resources/data/ashenremnants/recipe; mark armor recipes MISSING pending source recipe evidence and progression mapping. Do not invent recipe ingredients.
 - Corrected the revive lockout arithmetic in this log: 20 × (15 + 60 × 5) = 6,300 ticks = 315 seconds = 5 minutes 15 seconds.
+
+
+## God Killer Dart retargeting and proximity behavior — 2026-12-24
+
+- Existing reference audit records 1.2-block proximity-hit radius, 100-tick no-target lifetime, retarget search growth from 10 to 40 blocks at 6 blocks/second, and reacquisition every 5 ticks. These previously documented values were used; no new constants were invented.
+- Implemented server-side proximity hit checks, one-hit discard behavior, bounded reacquisition radius growth, five-tick reacquisition cadence, and 100-tick expiry when no target is acquired. A dart that had a target and loses it can reacquire within the growing 10–40 block radius.
+- God Slayer Inferno duration is documented as 100 ticks, but exact effect application/behavior is not described sufficiently in the current audit. It remains UNVERIFIED and is not fabricated.
+- The original dart model, renderer, and texture passed CI #765 (commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa). The retarget/proximity changes are on commit a894edaac2c64d5b229597f1fa220fba6cedaf21; CI #772 is queued.
+- No in-game, multiplayer, or dedicated-server runtime test has been performed.
