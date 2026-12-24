@@ -462,3 +462,14 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - Four Auric recipes and repair material remain **MISSING** pending verified ingredients and progression.
 - No `src/test` directory was found. No gameplay source changes or automated tests were made.
 - Documentation-only changes do not constitute gameplay completion. CI run/result is recorded separately after it is observed.
+
+
+## Auric Tesla investigation update — 2026-12-24
+
+- CI #844: GitHub Actions run 51628051069 on commit d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74 completed with SUCCESS. Resource validation and Gradle JAR build passed, and all later workflow audit/export/upload steps completed. This is build evidence only.
+- Registered Auric content: four Auric Tesla armor items and Auric Codex. No Auric ingot, ore, raw Auric material, or Auric boss-drop item was found in ModItems.
+- Recipes: only Auric Codex recipe exists. Four armor-piece recipes remain MISSING.
+- Repair: ModArmorMaterials.AURIC_TESLA uses Ingredient.EMPTY; repair ingredient remains MISSING.
+- Why no recipe was added: exact reference recipe dependencies were not verified through an authorized inspection method. Exo materials/core were not repurposed as guesses.
+- Visuals: active renderer wiring is confirmed in source, but fit, glow, animation, and cape behavior remain UNVERIFIED in a running client.
+- Next blocker: obtain authorized, inspectable reference recipe evidence or explicit owner-approved Auric material/progression definitions before implementing recipes/repair. Auric remains unfinished; do not begin Earthen Paladin.
