@@ -101,6 +101,7 @@
   "key.ashenremnants.earthen_pulse": "Earthen Paladin Protection",
   "key.ashenremnants.plague_boost": "Plaguebringer Jet Boost",
   "effect.ashenremnants.auric_charge": "Auric Charge",
+  "effect.ashenremnants.auric_exhaustion": "Auric Exhaustion",
   "effect.ashenremnants.earthen_protection": "Earthen Protection",
   "effect.ashenremnants.earthen_ally": "Earthen Protection (Ally)",
   "tooltip.ashenremnants.earthen_paladin_ability": "Full set: Press B to activate Earthen Protection. You gain 50% more armor and toughness but move 30% slower for 15 seconds. Nearby players gain 25% more armor and toughness. Cooldown: 60 seconds.",
