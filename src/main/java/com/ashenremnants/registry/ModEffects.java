@@ -4,7 +4,6 @@ import com.ashenremnants.AshenRemnants;
 import com.ashenremnants.effect.AuricChargeEffect;
 import com.ashenremnants.effect.AuricExhaustionEffect;
 import com.ashenremnants.effect.DreadEffect;
-import com.ashenremnants.effect.GodSlayerInfernoEffect;
 import com.ashenremnants.effect.PlagueEffect;
 import com.ashenremnants.effect.PestilenceCloakBuffEffect;
 import com.ashenremnants.effect.EarthenProtectionEffect;
@@ -31,9 +30,6 @@ public final class ModEffects {
 
     public static final DeferredHolder<MobEffect, AuricExhaustionEffect> AURIC_EXHAUSTION =
             EFFECTS.register("auric_exhaustion", AuricExhaustionEffect::new);
-
-    public static final DeferredHolder<MobEffect, GodSlayerInfernoEffect> GOD_SLAYER_INFERNO =
-            EFFECTS.register("god_slayer_inferno", GodSlayerInfernoEffect::new);
 
     public static final DeferredHolder<MobEffect, EarthenProtectionEffect> EARTHEN_PROTECTION =
             EFFECTS.register("earthen_protection", EarthenProtectionEffect::new);
