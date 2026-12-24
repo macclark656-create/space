@@ -60,3 +60,10 @@
 - The model method was fixed, but the renderer was still calling the old method shape.
 - The renderer now passes one packed color value in the Minecraft 1.21.1 format.
 - CI run #765 is checking this latest fix.
+
+
+**Auric armor check**
+- Four armor pieces exist, with four separate inventory pictures.
+- The armor has its own model, texture, animation, and glow layer in source.
+- The four armor crafting recipes are not in the current data recipe folder. Their materials and boss progression are not guessed.
+- The revive lockout is 5 minutes 15 seconds (6,300 game ticks), and the Auric Charge lasts 15 seconds.
