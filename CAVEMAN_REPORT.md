@@ -31,3 +31,10 @@
 - Homing and lifetime: IMPLEMENTED IN SOURCE; runtime verification pending.
 - Original dart art: MISSING.
 - Inferno and proximity behavior: UNVERIFIED.
+
+
+**Build update**
+- The first CI build found a renderer compile error: ArrowRenderer is abstract.
+- The renderer now has a concrete subclass that supplies the vanilla arrow texture.
+- The dart lifetime boundary was corrected to allow the full 200 ticks.
+- The next CI result is still pending. Do not call this build passed yet.
