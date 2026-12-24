@@ -48,3 +48,9 @@
 - CI #754 passed before these art changes. CI #755, #756 and #757 are checking the new model, renderer, and texture. They were not finished at the last check.
 - No Minecraft game test has happened yet.
 - Inferno, close-range hit rules, and chasing a new target are still not verified.
+
+
+**Build fix**
+- CI found the new dart model was using an older Minecraft render method.
+- The method was changed to the Minecraft 1.21.1 version.
+- New CI run #761 is checking the fix. It has not passed yet.
