@@ -60,7 +60,7 @@ Accessories remain paused. Do not expand accessory work.
 - [ ] Implement God Slayer Inferno only after its exact trigger and effect mechanics are verified.
 - [ ] Verify the eight-dart ring spawn position, actual collision behavior, target acquisition and retargeting, and all cooldowns in game; the latest distance/impact source refinements still need CI.
 - [ ] Inspect and verify the current 41-bone/74-cube armor model, texture, four inventory icons, and glow treatment in game; refine only where an observed issue exists.
-- [ ] Confirm caped/capeless presentation and any approved animation.
+- [ ] Verify the current cape geometry and looping decorative idle animation in-game; implement a capeless runtime switch only if the approved presentation requires it.
 - [ ] Add survival recipes and repair progression only after confirming valid project dependencies. The reference recipes depend on Cataclysm content; do not introduce unresolved recipe IDs or start the Cataclysm armor early.
 - [ ] Test revive, exhaustion, charge attributes, dash, dart targeting, death/relog behavior, client rendering, dedicated-server startup, and multiplayer.
 
