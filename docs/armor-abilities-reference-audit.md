@@ -92,3 +92,10 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - Auric armor: four items, individual pixel-art inventory icons, 41-bone/74-cube runtime geometry, 256×256 armor texture, cyan glow mask, renderer, and a looping idle animation with small mask/pauldron rotations are present. The current runtime geometry includes a cape bone; a capeless runtime switch is not implemented. In-game fit, icon appearance, animation playback, and emissive output remain UNVERIFIED.
 - Crafting/progression: no Auric armor piece recipes were found; auric_codex.json is the only Auric-named recipe in the current recipe tree. Repair ingredient is empty. Materials and progression remain MISSING/UNVERIFIED until approved dependencies are established.
 - Runtime testing: no in-game, dedicated-server, or multiplayer verification has been performed.
+
+
+### Auric revive lockout persistence — 2026-12-24
+- The 6,300-tick lockout is stored as a persistent remaining-tick counter and decremented only while the player ticks. A prior absolute game-time deadline remains as a backward-compatibility fallback.
+- PlayerEvent.Clone copies Auric revive, Auric Dash, Earthen, and Plaguebringer cooldown data to the replacement player. Active Plague flight is not copied.
+- Reference notes identify a 6,000-tick Auric Exhaustion effect after 300 ticks of Auric Charge. Exact effect behavior and original icon are not established, so no speculative effect class was retained. Timing is represented by the persistent cooldown counter.
+- CI #812 passed for the counter implementation/removal of the temporary effect stub. CI #813 is pending for PlayerEvent.Clone.
