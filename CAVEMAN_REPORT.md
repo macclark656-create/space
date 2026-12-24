@@ -34,3 +34,12 @@
 - God Slayer Inferno: UNVERIFIED.
 - Auric armor recipes: MISSING.
 - Game testing: UNVERIFIED.
+
+**Armor look check**
+- The real runtime armor model has 41 bones and 74 cubes.
+- The armor texture is 256 by 256.
+- Four separate inventory pictures exist.
+- A cyan glow mask exists and the renderer has a glow layer.
+- A small idle animation moves mask and shoulder details.
+- The current model includes a cape. A capeless switch is not connected.
+- The game still needs to be opened to check how all this looks.
