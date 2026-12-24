@@ -15,7 +15,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Arrow;
+import com.ashenremnants.entity.GodKillerDartEntity;
+import com.ashenremnants.registry.ModGodKillerDarts;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.tags.DamageTypeTags;
@@ -158,18 +159,21 @@ public final class ArmorAbilityHandler {
 
         Monster target = level.getEntitiesOfClass(Monster.class,
                         player.getBoundingBox().inflate(24.0),
-                        mob -> mob.isAlive() && mob.hasLineOfSight(player))
+                        mob -> mob.isAlive() && mob.hasLineOfSight(player) && !player.isAlliedTo(mob))
                 .stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
-        if (target == null) return;
+        // Always create the complete eight-dart volley. If no valid target is
+        // available, the darts launch along the player's look direction and
+        // safely expire rather than silently suppressing the ability's volley.
         for (int i = 0; i < 8; i++) {
             double angle = Math.PI * 2.0 * i / 8.0;
             Vec3 offset = right.scale(Math.cos(angle) * 0.5)
                     .add(0, Math.sin(angle) * 0.5, 0);
-            Arrow dart = new Arrow(net.minecraft.world.entity.EntityType.ARROW, level);
+            GodKillerDartEntity dart = new GodKillerDartEntity(ModGodKillerDarts.GOD_KILLER_DART.get(), level);
             dart.setOwner(player);
             dart.setPos(center.add(offset));
             dart.setBaseDamage(8.0);
-            Vec3 aim = target.getEyePosition().subtract(dart.position()).normalize();
+            dart.setHomingTarget(target);
+            Vec3 aim = target == null ? look : target.getEyePosition().subtract(dart.position()).normalize();
             dart.shoot(aim.x, aim.y, aim.z, 1.4F, 0.0F);
             level.addFreshEntity(dart);
         }
