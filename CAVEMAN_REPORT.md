@@ -94,3 +94,16 @@
 - We could not verify the reference armor recipe ingredients through an authorized inspection method, so we did not make up recipes.
 - The active cape model, texture, glow layer, and idle animation are wired in code. Whether they line up and look right needs a real Minecraft client test.
 - God Slayer Inferno, dart target parity, and Auric Exhaustion still have unknown reference details. No guesses were added.
+
+
+
+## New simple check — 2026-12-24
+
+- **Build #844: PASS.** The mod JAR built and resource checks passed. GitHub says the whole run finished successfully. No failed steps showed up.
+- **Armor recipes: NOT DONE.** Four Auric armor recipes are missing. Only the Auric Codex recipe exists. We found no registered Auric ingot/raw item or Auric loot drop in the checked files.
+- **Repair: NOT DONE.** The armor still has no repair ingredient. The code says `Ingredient.EMPTY`.
+- **Do not guess.** The Codex recipe uses echo shards, books, and Exo Mechs Core. That does not prove what the armor needs.
+- **Armor model files: PRESENT.** The live model has 41 bones and 74 cubes. It has a cape. The renderer connects the texture, idle animation, and glow layer.
+- **Looks in game: NOT CHECKED.** We still need to open Minecraft and check fit, glow, animation, and cape.
+- **Mystery effects: UNKNOWN.** God Slayer Inferno only has a known 100-tick duration. Dart target rules and Auric Exhaustion are not fully known. No guesses were added.
+- **Game/server tests: NOT DONE.** A successful build does not prove the mod works in a real game or on a dedicated server.
