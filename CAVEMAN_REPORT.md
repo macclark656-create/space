@@ -38,3 +38,13 @@
 - The renderer now has a concrete subclass that supplies the vanilla arrow texture.
 - The dart lifetime boundary was corrected to allow the full 200 ticks.
 - The next CI result is still pending. Do not call this build passed yet.
+
+
+## New dart art update — 2026-12-24
+
+- Dart no longer uses the Minecraft arrow model.
+- It now has its own small dart shape: long body, pointed tip, and four fins.
+- It has a new gold/brass and cyan texture made for this project.
+- CI #754 passed before these art changes. CI #755, #756 and #757 are checking the new model, renderer, and texture. They were not finished at the last check.
+- No Minecraft game test has happened yet.
+- Inferno, close-range hit rules, and chasing a new target are still not verified.
