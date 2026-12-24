@@ -630,3 +630,12 @@ The preceding source checkpoint remains the basis: Auric Exhaustion is registere
 ### Runtime and scope
 
 No Minecraft client or dedicated-server environment was available/performed in this pass. Armor fit, front/side/back presentation, glow output, idle animation, cape behavior, dedicated-server startup, and multiplayer behavior remain UNVERIFIED. Preserve all eight approved encounters and ten armor sets; Accessories remain paused; do not start Earthen Paladin until Auric Tesla is finished. No combat or projectile behavior was changed.
+
+
+## Auric Tesla animation-resource validation — 2026-12-24
+
+- Added a CI resource check that verifies every bone channel in the active `auric_tesla_armor.animation.json` exists in the runtime geometry selected for Auric Tesla.
+- This closes a validation gap: valid JSON and valid geometry hierarchy alone do not detect animation channels aimed at nonexistent model bones.
+- Static audit found the active idle animation's three targets (`maskDecor`, `pauldronDecorTilt`, `pauldronDecorTilt2`) are present in the 41-bone runtime geometry. A separate detail animation file targets `visor`, which is not present in the runtime geometry; it is not selected by the active renderer and is not part of the active idle binding. Keep that file unbound unless its model mapping is intentionally corrected.
+- Commit: `e1b29b81a07f52ffcab4ac9be68e44e0f11519c8` (`build: validate Auric Tesla animation bone targets`).
+- CI for this new commit has not yet appeared at the time of this entry. No Minecraft client, dedicated-server, or multiplayer test was performed.
