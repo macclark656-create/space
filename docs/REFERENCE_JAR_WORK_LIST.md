@@ -43,7 +43,7 @@ Accessories remain paused. Do not expand accessory work.
 
 ### Current project state — 2026-12-24
 
-- Four Auric Tesla armor items, material, 41-bone/74-cube runtime geometry, armor texture/glow mask, GeoArmorRenderer, and four separate inventory item models/textures exist. Runtime fit, glow, and inventory presentation still need in-game verification. The older 13-bone/19-cube Blockbench draft is not the runtime geometry.
+- Four Auric Tesla armor items, material, 41-bone/74-cube runtime geometry, 256×256 armor texture, cyan glow mask, GeoArmorRenderer, looping decorative idle animation, and four separate pixel-art inventory item models/textures exist. Runtime fit, glow, animation, and inventory presentation still need in-game verification. The older 13-bone/19-cube Blockbench draft is not the runtime geometry. The active runtime geometry includes a cape bone; no capeless runtime switch is wired.
 - Auric revive is chestplate-only, restores 10 health, grants 300 ticks of Auric Charge, and uses a 6,300-tick total lockout (15 seconds charge plus 5 minutes exhaustion). Full-set Dash retains 600-tick cooldown, speed 4, forward 30-damage hit, 1.2 knockback, and corrected 10 + 20% measured-damage healing.
 - A registered custom GodKillerDartEntity replaces the vanilla Arrow volley. Eight darts spawn; server-side steering starts after 6 ticks, uses a 14-degree-per-tick cap, deals 8 damage, and expires at 200 ticks. No-target darts expire after 100 ticks.
 - Proximity checks use a 1.2-block distance; reacquisition checks every 5 ticks, starts at 10 blocks, and expands by 6 blocks/second to 40 blocks. Initial acquisition now enforces a true 24-block distance; both search paths filter by squared distance rather than only AABB bounds.
