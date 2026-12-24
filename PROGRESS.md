@@ -355,3 +355,11 @@ Updated `scripts/validate_resources.py` to recognize `roacw:` as an external tex
 - **Preserved:** Auric dash speed, 600-tick cooldown, forward hit area, 30-damage dash hit, knockback, and corrected 10 + 20% measured-damage healing.
 - **Validation:** no local Gradle build or in-game test was possible in this environment. GitHub Actions must validate the pushed source. Dedicated-server and multiplayer runtime behavior remain UNVERIFIED.
 - **Reference audit:** remains PARTIAL; no claim of a complete method-by-method JAR audit.
+
+
+## Auric dart CI compile correction — 2026-12-24
+
+- GitHub Actions run #750 (51622842316) checked source commit c9e93fd6f2163a3903a642ce9e31c0bb78fda410. Resource validation passed; compileJava failed because ArrowRenderer is abstract and cannot be used as a constructor reference.
+- The failure was confirmed from the uploaded gradle-diagnostics artifact. Replaced the direct registration with a concrete ArrowRenderer<GodKillerDartEntity> subclass that supplies the vanilla arrow texture. This remains a visual APPROXIMATION, not original dart art.
+- Corrected the lifetime boundary from 199 to 200 ticks so the entity receives its full configured maximum lifetime.
+- Follow-up build after the renderer correction is pending. Do not treat the custom dart source as build-verified until that run completes successfully.
