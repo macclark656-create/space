@@ -59,3 +59,14 @@ Reference: owner-supplied `roacw-1.2.4.jar` (local inspection only; the JAR decl
 
 ## Follow-up JAR audit — 2026-12-23\n\nThe reference work list is consolidated in `docs/REFERENCE_JAR_WORK_LIST.md`. Additional direct archive inspection confirmed the Plaguebringer custom bee-wave constants (1–3 bees, 100-tick interval, 2-block spawn radius, 24-block target search), the client jetpack controller, and dedicated canister/flight visual-effects class. It also confirmed the God Killer Dart's 1.2-block proximity-hit radius, 100-tick no-target lifetime, 10-to-40-block retarget search growth, 5-tick reacquisition interval, and 100-tick God Slayer Inferno duration.\n\nThe exact owner work order is: Auric Tesla, Earthen Paladin, Plaguebringer, Arsenal T1, Mars / Exo-Tech, Fearmonger, Distorted Envoy, Catastrophe, Cataclysm, Demonshade. Catastrophe, Cataclysm, and Demonshade are the final three.\n\n## Source integrity
 No reference JAR source code or proprietary assets were copied into Ashen Remnants. This audit records behavior/constants only.
+
+
+## Auric Tesla implementation correction — 2026-12-24
+
+The earlier implementation-status bullets above are historical and superseded by this checkpoint:
+
+- **IMPLEMENTED IN SOURCE:** the custom GodKillerDartEntity replaced the Arrow volley; eight darts are spawned, with 8 damage, 1.4 launch speed, 6-tick homing delay, 14-degree steering cap, and 200-tick maximum life.
+- **IMPLEMENTED IN SOURCE:** the original custom dart model, client renderer, and independently authored texture are present. CI #765 passed on commit ecbd94eecc6b86d23b7496429d5eea5fedd77ffa for this model/renderer/texture implementation. This proves compile/package/resource validation only.
+- **IMPLEMENTED IN SOURCE, CI PENDING:** 1.2-block proximity hit, 100-tick timeout when no target is acquired, reacquisition every 5 ticks, and retarget radius growth from 10 to 40 blocks at 6 blocks/second. These use the additional direct-archive findings already recorded above. Latest code commit at this checkpoint: a894edaac2c64d5b229597f1fa220fba6cedaf21; CI #772 is in progress.
+- **UNVERIFIED / NOT IMPLEMENTED:** God Slayer Inferno is documented as a 100-tick effect, but this audit does not currently establish its exact trigger, damage/attribute behavior, stacking, or visual rules. Do not create a guessed effect implementation.
+- **UNVERIFIED:** client in-game appearance, actual projectile collision feel, dedicated-server startup, multiplayer sync, and runtime retargeting.
