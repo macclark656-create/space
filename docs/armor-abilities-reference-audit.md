@@ -155,3 +155,14 @@ The earlier paragraphs above describing vanilla Arrow stand-ins and a missing cu
 - God Killer Dart remains unchanged. Acquisition uses Monster while proximity/collision accepts LivingEntity; no exact reference evidence resolves that difference. Server-authoritative target/damage logic and client renderer separation are source-inspected, but dedicated-server and multiplayer behavior remain UNVERIFIED.
 - Revive remains chestplate-only, 10 health restored, 300-tick Auric Charge, persistent 6,300-player-tick lockout copied through PlayerEvent.Clone. No separate Auric Exhaustion effect is registered. Root-level icon assets do not establish asset authorization or mechanics.
 - No test framework was introduced; repository has no test source tree and prior Gradle test output reported NO-SOURCE.
+
+
+## Auric lifecycle follow-up — 2026-12-24
+
+- The reference JAR's Auric Charge lifecycle applies 6,000 ticks of harmful Auric Exhaustion when Charge expires or is removed.
+- The reference Exhaustion effect has no curative items and no separate periodic damage behavior.
+- Ashen Remnants now registers `auric_exhaustion` and applies it from both NeoForge effect-expiry and effect-removal events. Its cure set is cleared through NeoForge 1.21.1 `fillEffectCures`.
+- Existing chestplate-only revive behavior, 300-tick Auric Charge, persistent 6,300-player-tick cooldown, and PlayerEvent.Clone persistence were preserved.
+- No projectile/combat behavior changes remain from this checkpoint. Other unverified abilities are not marked complete.
+- The Exhaustion icon is not wired into active resources: root-level image files are not treated as approved runtime assets without provenance confirmation.
+- No in-game, dedicated-server, or multiplayer test was performed.
