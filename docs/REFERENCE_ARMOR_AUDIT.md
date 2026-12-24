@@ -148,3 +148,14 @@ Existing direct-JAR findings in docs/armor-abilities-reference-audit.md specify:
 - ModArmorMaterials.AURIC_TESLA currently uses Ingredient.EMPTY as its repair ingredient. No verified Auric repair material or progression dependency was found in active registered items/recipes. Do not substitute Exo Alloy or Exo Mechs Core without an explicit source-backed requirement.
 - Source export artifacts from run #844 were created, but this review did not establish an authorized way to inspect the reference JAR's armor recipe definitions. Reference recipe dependencies remain UNVERIFIED/BLOCKED, not guessed.
 - Runtime geometry/texture/glow-mask/animation/renderer remain source-wired as documented above. Alignment, front/side/back appearance, glow output, idle playback, and cape behavior remain UNVERIFIED until tested in a Minecraft client.
+
+
+
+## Auric Tesla continuation checkpoint — 2026-12-24 (CI #844 and crafting audit)
+
+- GitHub Actions run #844 (run ID `51628051069`) completed with conclusion **success** on commit `d4d47d810d5b2b1ddb07eb9f75b7d8660d701b74`. Java 21/Gradle setup, resource validation, JAR build/upload, and audit steps passed. No failed job steps were reported. This is build verification only, not runtime verification.
+- Rechecked Auric registrations and materials. Four armor items are registered. `ModArmorMaterials.AURIC_TESLA` retains protection 13/18/16/13, enchantability 18, toughness 10, and `Ingredient.EMPTY` repair ingredient.
+- `ModItems` contains no Auric ingot, raw Auric material, or Auric ore item registration. The recipe tree contains only `auric_codex.json` among Auric-named recipes. That codex recipe uses echo shards, books, and `ashenremnants:exo_mechs_core`; it is not evidence for armor crafting or repair.
+- Boss progression source tracks the eight Ashen Remnants encounter stages, but the inspected boss event/progression classes do not define Auric material drops. No loot-table files were present in the resource tree. Exact reference armor ingredients and a corresponding project progression material remain unverified; do not invent them.
+- Active runtime geometry was parsed from `src/main/resources/assets/ashenremnants/geo/armor/auric_tesla_armor_runtime.geo.json`: 41 bones, 74 cubes, 256×256 atlas, and a cape bone. Renderer source selects this geometry, the active armor texture, the looping idle animation, and `AutoGlowingGeoLayer`. Asset/source presence is confirmed; fit, glow output, animation playback, and cape behavior remain in-game UNVERIFIED.
+- No change to armor recipes, repair material, ability mechanics, or runtime presentation was made in this checkpoint. God Slayer Inferno remains UNVERIFIED beyond its 100-tick duration; dart Monster/LivingEntity target parity remains UNVERIFIED; Auric Exhaustion remains unregistered and unsupported by verified mechanics/asset authorization.
